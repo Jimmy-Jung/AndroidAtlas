@@ -2,6 +2,7 @@
 package org.androidatlas.music
 
 import android.content.ComponentName
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -26,7 +27,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val connected = controller
             if (connected == null) Text(message, Modifier.safeDrawingPadding())
-            else MusicScreen(connected, "세션 ${connected.sessionExtras.getString("key")}")
+            else MusicScreen(connected, "세션 ${connected.sessionExtras.getString("key")}") {
+                connected.stop()
+                connected.clearMediaItems()
+                stopService(Intent(this, MusicService::class.java))
+                finishAndRemoveTask()
+            }
         }
     }
 
