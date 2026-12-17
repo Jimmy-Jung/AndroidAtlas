@@ -10,6 +10,8 @@ import androidx.compose.runtime.LaunchedEffect
 fun Classroom(
     lecture: Lecture,
     notes: NoteStore,
+    desk: QuestionDesk,
+    switchTo: (String) -> Unit,
     target: Note?,
     onArrived: () -> Unit,
     review: (Note) -> Unit,
@@ -25,4 +27,5 @@ fun Classroom(
     }
     VideoPanel(player)
     NotePanel(lecture.id, player, notes, review)
+    QuestionPanel(lecture.id, desk, switchTo)
 }

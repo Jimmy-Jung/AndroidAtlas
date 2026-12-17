@@ -25,16 +25,19 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val catalog = Catalog(FileStore(filesDir), ::sampleLectures)
+        val notes = NoteDatabase.open(applicationContext).notes()
+        val questions = QuestionFile(filesDir)
         setContent {
             MaterialTheme(lightColorScheme(primary = Color(0xff006859))) {
-                Surface(Modifier.fillMaxSize()) { StudyRoom(catalog, NoteDatabase.open(applicationContext).notes()) }
+                Surface(Modifier.fillMaxSize()) { StudyRoom(catalog, notes, questions) }
             }
         }
     }
 }
 
 @Composable
-private fun StudyRoom(catalog: Catalog, notes: NoteStore) {
+private fun StudyRoom(catalog: Catalog, notes: NoteStore, questions: QuestionStore) {
+    val desk = remember(questions) { QuestionDesk(questions) }
     var target by remember { mutableStateOf<Note?>(null) }
     var online by remember { mutableStateOf(false) }
     var shelf by remember { mutableStateOf(Shelf()) }
@@ -56,6 +59,14 @@ private fun StudyRoom(catalog: Catalog, notes: NoteStore) {
         }
     }
 
+    fun select(id: String) {
+        if (busy || shelf.lectures.none { it.id == id }) return
+        scope.launch {
+            update("강의 $id 선택") { catalog.select(id) }
+        }
+    }
+
+    ReceiveQuestions(shelf.selectedId, desk)
     LaunchedEffect(catalog) {
         update("저장 목록을 확인했습니다.") { catalog.refresh(false) }
     }
@@ -85,11 +96,7 @@ private fun StudyRoom(catalog: Catalog, notes: NoteStore) {
             val selected = shelf.selectedId == lecture.id
             OutlinedButton(
                 enabled = !busy,
-                onClick = {
-                    scope.launch {
-                        update("강의 ${lecture.id} 선택") { catalog.select(lecture.id) }
-                    }
-                },
+                onClick = { select(lecture.id) },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.outlinedButtonColors(
                     containerColor = if (selected) Color(0xffc8f5e5) else Color.Transparent,
@@ -102,7 +109,7 @@ private fun StudyRoom(catalog: Catalog, notes: NoteStore) {
         shelf.detail?.let { lecture ->
             HorizontalDivider()
             key(lecture.id) {
-                Classroom(lecture, notes, target, onArrived = { target = null }) { note ->
+                Classroom(lecture, notes, desk, ::select, target, onArrived = { target = null }) { note ->
                     if (!busy && shelf.lectures.any { it.id == note.lectureId }) {
                         scope.launch {
                             val opened = update("북마크로 이동했습니다.") {
