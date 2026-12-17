@@ -1,0 +1,41 @@
+# JunyoungJung · 2026-12-17
+project = "p12"
+folder = "StreamChat"
+package = "org.androidatlas.chat"
+variant = "compose"
+title = "AI 채팅"
+goal = "가상 수업의 질문에 돌아오는 사건을 턴별로 한 번씩 표시하고 같은 질문을 이어 받는다."
+challenge = "다른 턴의 같은 번호가 현재 답에 들어오지 않는지 확인한다."
+
+[[steps]]
+id = "p12-1"
+title = "첫 문구가 3번으로 오는 이유 찾기"
+topics = ["v10-5"]
+start = "서버 없는 세 사건 연습을 마치고 교재 질문을 준비한다."
+actions = ["V4 서버 실행", "질문 보내기", "자막 조회와 교재 검색 뒤 문장 확인", "완료 기록 비교"]
+expect = "교재 42쪽을 문구가 3번에서 나타나고 13번으로 완료된다."
+recovery = "가상 기기에서 debug 앱을 실행하고 18042 포트의 서버를 확인한 뒤 이어 받는다."
+shots = [{id="p12-first",surface="emulator",label="교재 42쪽을 표시한 3번"}, {id="p12-complete",surface="emulator",label="같은 턴의 13번 완료"}]
+clips = [{id="p12-stream",surface="emulator",label="질문 접수부터 완료 확인까지"}]
+
+[[steps]]
+id = "p12-2"
+title = "4번을 받고도 2번에 멈추기"
+topics = ["v18-2"]
+start = "순번이 연속인 경우만 확인한 상태에서 서버 없는 입력을 추가한다."
+actions = ["JVM에서 1·2·2·4 전달", "누락 실험 실행", "이어 받기", "완료 본문 대조"]
+expect = "4번이 도착해도 2번을 유지한다. 같은 턴의 3번부터 다시 받아 첫 문구와 다음 문구가 한 번씩 나온다."
+recovery = "일반 질문을 보냈다면 앱을 종료 후 다시 실행해 누락 실험을 선택한다."
+shots = [{id="p12-gap",surface="emulator",label="중복 2번과 누락 3번 판정"}, {id="p12-replay",surface="emulator",label="같은 턴의 3번과 4번 반영"}, {id="p12-restored",surface="emulator",label="누락을 채운 문장"}]
+clips = [{id="p12-retry",surface="emulator",label="순번이 비었을 때 이어 받기"}]
+
+[[steps]]
+id = "p12-3"
+title = "홈에서 돌아와 같은 턴 이어 받기"
+topics = ["v08-5"]
+start = "일반 질문을 보낼 수 있는 새 화면에서 서버를 실행한다."
+actions = ["질문 보내기", "첫 문구 뒤 홈 이동", "같은 앱 복귀", "재구독과 완료 기록 대조"]
+expect = "3번 뒤 구독이 끝나고 같은 턴을 after=3으로 다시 요청해 13번에 완료한다."
+recovery = "서버에 첫 구독만 남았다면 홈 화면에 더 길게 머물고 앱을 종료하지 않은 채 복귀한다."
+shots = [{id="p12-resumed",surface="emulator",label="구독 종료 후 같은 턴에 재연결"}, {id="p12-final",surface="emulator",label="복귀한 턴에서 13번 완료"}]
+clips = [{id="p12-home",surface="emulator",label="첫 문구 뒤 홈 이동과 자동 복귀"}]
