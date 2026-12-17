@@ -1,0 +1,15 @@
+WEBVTT
+
+NOTE JunyoungJung · 2026-12-17
+
+00:00:00.000 --> 00:00:03.000
+Phone and Tablet에서 Empty Activity를 고릅니다.
+
+00:00:03.000 --> 00:00:06.000
+이름과 패키지, 최소 SDK 항목을 찾습니다.
+
+00:00:06.000 --> 00:00:10.000
+HelloAndroid와 org.androidatlas.hello를 입력합니다.
+
+00:00:10.000 --> 00:00:13.000
+동기화 후 app과 실행 대상이 보입니다.

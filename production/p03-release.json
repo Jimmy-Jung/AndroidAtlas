@@ -1,0 +1,372 @@
+{
+  "author": "JunyoungJung",
+  "date": "2026-12-17",
+  "clips": {
+    "p03-parse": {
+      "title": "0과 빈칸을 구별하고 다시 입력하기",
+      "seconds": 8,
+      "note": "입력을 해석하는 단계입니다. 입력란 아래에서 숫자와 안내 문구가 바뀌는 순서를 보세요."
+    },
+    "p03-select": {
+      "title": "두 줄의 단위 따로 바꾸기",
+      "seconds": 6,
+      "note": "단위를 고르는 단계입니다. 위아래 선택을 바꿔도 입력한 100은 그대로입니다."
+    },
+    "p03-convert": {
+      "title": "같은 100으로 두 방향 확인하기",
+      "seconds": 11,
+      "note": "세 번째 단계의 에뮬레이터입니다. abc를 누르면 직전의 10000 cm가 사라집니다."
+    },
+    "p03-round": {
+      "title": "실패한 테스트에서 반올림 코드 찾기",
+      "seconds": 27,
+      "note": "브라우저에서 두 번의 실행으로 만든 Gradle 보고서와 각 버전의 소스를 차례로 열었습니다. 실패한 줄과 수정 후 통과한 개수를 확인하세요."
+    }
+  },
+  "files": {
+    "book/assets/p03-empty.jpg": {
+      "bytes": 73376,
+      "sha256": "00630faed76fbbfac29bc6b72cef61808ae40cfa27efa47fee9742601d51dd00"
+    },
+    "book/assets/p03-failure.jpg": {
+      "bytes": 99001,
+      "sha256": "d5cce3e0a7ea2b20e9d6264c6516e8683aea9cb3e362d4c33ea415f62d1cfb1b"
+    },
+    "book/assets/p03-invalid.jpg": {
+      "bytes": 97262,
+      "sha256": "8b5ee27594ee9cc89865b7b6efc9ca36a0fe3948333645f0aef7bc8026344451"
+    },
+    "book/assets/p03-meter.jpg": {
+      "bytes": 85187,
+      "sha256": "3618d315a1aa698e0050f4c0000b231ece6337b67cdc87b5f5bd188a8abf0d27"
+    },
+    "book/assets/p03-rounded.jpg": {
+      "bytes": 88374,
+      "sha256": "27127f8bdce8415814c86d3db3f210d0f5d069980c8dd9ff31feed30f79c2be0"
+    },
+    "book/assets/p03-units.jpg": {
+      "bytes": 87364,
+      "sha256": "a14b579c4dddf270708933332ef238072bb662464c76c52081950ecd8807e303"
+    },
+    "book/practice/p03/solution/.gitignore": {
+      "bytes": 225,
+      "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
+    },
+    "book/practice/p03/solution/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p03/solution/app/build.gradle.kts": {
+      "bytes": 1639,
+      "sha256": "8b00bfe19a6cb3e39ea93d4851689838fd3acf3808373b6de4ad1d1a33f4a527"
+    },
+    "book/practice/p03/solution/app/src/main/AndroidManifest.xml": {
+      "bytes": 1055,
+      "sha256": "88528503c5ebb5a49915298d43cc442f0eaae8bbe32e22ff083b185a352364ce"
+    },
+    "book/practice/p03/solution/app/src/main/java/org/androidatlas/length/Controls.kt": {
+      "bytes": 5496,
+      "sha256": "484399a678320c9999b92e64a5c231016854efeb8397606805622e1dedd29490"
+    },
+    "book/practice/p03/solution/app/src/main/java/org/androidatlas/length/Conversion.kt": {
+      "bytes": 843,
+      "sha256": "8a3548745d19b4a9a40f7dffd6d5ef3f5ec1577b6e094acd426f2f58e74ac7d2"
+    },
+    "book/practice/p03/solution/app/src/main/java/org/androidatlas/length/MainActivity.kt": {
+      "bytes": 1033,
+      "sha256": "70cd596445d99fba5a2c009a38ed7878f3b69ddfbf0076a9f43dc1fd928e9a87"
+    },
+    "book/practice/p03/solution/app/src/main/keepRules/rules.keep": {
+      "bytes": 418,
+      "sha256": "cd9f36ade2d8604e1b7cf24eff5b171f9c0816c0aa013ba7eb55be4fe2e1dac7"
+    },
+    "book/practice/p03/solution/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p03/solution/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p03/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p03/solution/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p03/solution/app/src/main/res/values/strings.xml": {
+      "bytes": 147,
+      "sha256": "b3976c94c66e571a1425723546696e43edfc3ad93d695adac4d7bd91d405129d"
+    },
+    "book/practice/p03/solution/app/src/main/res/values/themes.xml": {
+      "bytes": 151,
+      "sha256": "a07fdddf70937ee27671dbcd482c6ac1859b8d07f14d9548dd8e7ee58c9dad25"
+    },
+    "book/practice/p03/solution/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p03/solution/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p03/solution/app/src/test/java/org/androidatlas/length/ConversionTest.kt": {
+      "bytes": 1535,
+      "sha256": "8ecd616b6f9b08c3af878f64427b74c85ca69c1936543353190b613008f768bf"
+    },
+    "book/practice/p03/solution/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p03/solution/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p03/solution/gradle/libs.versions.toml": {
+      "bytes": 1749,
+      "sha256": "663370706894668c06245c268f5441bc9252d11afb44330f593af443e2746a44"
+    },
+    "book/practice/p03/solution/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p03/solution/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p03/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p03/solution/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p03/solution/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p03/solution/settings.gradle.kts": {
+      "bytes": 620,
+      "sha256": "eaeac5093f9e75777609b19097da55135c15de3f1669fd19262af4b8dda71e86"
+    },
+    "book/practice/p03/starter/.gitignore": {
+      "bytes": 225,
+      "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
+    },
+    "book/practice/p03/starter/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p03/starter/app/build.gradle.kts": {
+      "bytes": 1639,
+      "sha256": "8b00bfe19a6cb3e39ea93d4851689838fd3acf3808373b6de4ad1d1a33f4a527"
+    },
+    "book/practice/p03/starter/app/src/main/AndroidManifest.xml": {
+      "bytes": 1055,
+      "sha256": "88528503c5ebb5a49915298d43cc442f0eaae8bbe32e22ff083b185a352364ce"
+    },
+    "book/practice/p03/starter/app/src/main/java/org/androidatlas/length/Controls.kt": {
+      "bytes": 5496,
+      "sha256": "484399a678320c9999b92e64a5c231016854efeb8397606805622e1dedd29490"
+    },
+    "book/practice/p03/starter/app/src/main/java/org/androidatlas/length/MainActivity.kt": {
+      "bytes": 787,
+      "sha256": "acc4050a71e6a3c818e694238557e83c1ce490ac16099db6297e2c5e997d13d2"
+    },
+    "book/practice/p03/starter/app/src/main/keepRules/rules.keep": {
+      "bytes": 418,
+      "sha256": "cd9f36ade2d8604e1b7cf24eff5b171f9c0816c0aa013ba7eb55be4fe2e1dac7"
+    },
+    "book/practice/p03/starter/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p03/starter/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p03/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p03/starter/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p03/starter/app/src/main/res/values/strings.xml": {
+      "bytes": 147,
+      "sha256": "b3976c94c66e571a1425723546696e43edfc3ad93d695adac4d7bd91d405129d"
+    },
+    "book/practice/p03/starter/app/src/main/res/values/themes.xml": {
+      "bytes": 151,
+      "sha256": "a07fdddf70937ee27671dbcd482c6ac1859b8d07f14d9548dd8e7ee58c9dad25"
+    },
+    "book/practice/p03/starter/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p03/starter/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p03/starter/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p03/starter/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p03/starter/gradle/libs.versions.toml": {
+      "bytes": 1749,
+      "sha256": "663370706894668c06245c268f5441bc9252d11afb44330f593af443e2746a44"
+    },
+    "book/practice/p03/starter/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p03/starter/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p03/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p03/starter/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p03/starter/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p03/starter/settings.gradle.kts": {
+      "bytes": 620,
+      "sha256": "eaeac5093f9e75777609b19097da55135c15de3f1669fd19262af4b8dda71e86"
+    },
+    "media/p03-convert.mp4": {
+      "bytes": 138073,
+      "sha256": "15ad75dcf5b8f4ba50887b2ac03c480f1dafa2b30a6661c995761dcd02e8cb91"
+    },
+    "media/p03-convert.vtt": {
+      "bytes": 507,
+      "sha256": "a658b94dfdb3a15a81922e1277f89f10998ea70e81682f851edf8f9d448dd790"
+    },
+    "media/p03-parse.mp4": {
+      "bytes": 79471,
+      "sha256": "7e7d77ebdbe5fc8611a3bf6f47a3b730d1d6c2ee8290ee921b614b5c5e512067"
+    },
+    "media/p03-parse.vtt": {
+      "bytes": 366,
+      "sha256": "4c153c52e8fcf3d254e8fe416ea57923dbef93c54d692fb8717884d689b77fbe"
+    },
+    "media/p03-round.mp4": {
+      "bytes": 1556664,
+      "sha256": "197129de7e56d8d448f728e00bd6c9693868b3ccce0d0fe0931961ed005c9673"
+    },
+    "media/p03-round.vtt": {
+      "bytes": 653,
+      "sha256": "f817790ef40c9e57f2befb212a7a1f23bfc6b6e86ba3041853b4e0f88bb833d8"
+    },
+    "media/p03-select.mp4": {
+      "bytes": 54425,
+      "sha256": "84018c407405e7c6e6f35623b1642fdbcb6798705ecbb3e29d4e6ef8f1701d93"
+    },
+    "media/p03-select.vtt": {
+      "bytes": 263,
+      "sha256": "7cdda2a9106b600f4743820300c6950f9030f77f99c28c911700201c0dfede1b"
+    }
+  }
+}

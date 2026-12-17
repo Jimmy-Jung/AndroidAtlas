@@ -1,0 +1,130 @@
+/* JunyoungJung · 2026-12-17 */
+.aa-tools, .aa-film {
+  --accent: #116a57;
+  color: #163038;
+  background: #f1f7f5;
+  border: 1px solid #cbe1d9;
+  border-radius: 12px;
+  margin: 1rem 0 1.6rem;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow: hidden;
+}
+.aa-tools, .aa-film summary {
+  display: flex;
+  gap: .5rem 1rem;
+  align-items: center;
+  padding: .85rem 1rem;
+}
+.aa-tools { flex-wrap: wrap; }
+.aa-tools b, .aa-film strong { margin-right: auto; }
+.aa-tools a[href] { color: var(--accent); font-weight: 650; white-space: nowrap; }
+.aa-film summary { cursor: pointer; list-style: none; }
+.aa-film summary::-webkit-details-marker { display: none; }
+.aa-film summary::before {
+  content: '▶'; font-size: .85em; color: white; background: var(--accent);
+  display: grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: 50%;
+}
+.aa-film[open] summary::before { content: '−'; }
+.aa-film summary span { font-variant-numeric: tabular-nums; }
+.aa-film video { width: 100%; aspect-ratio: 8 / 5; max-height: 70vh; display: block; background: #16191d; }
+.aa-film video[data-clip="launch"] { aspect-ratio: 1; }
+article[data-book-id^="p01-"] .aa-film video { aspect-ratio: 1; background: #122023; }
+article[data-book-id^="p02-"] .aa-film video { aspect-ratio: 3 / 4; background: #102833; }
+article[data-book-id^="p03-"] .aa-film video { aspect-ratio: 9 / 13; background: #f6f8f5; }
+article[data-book-id^="p03-"] .aa-film video[data-clip="p03-round"] { aspect-ratio: 30 / 19; }
+article[data-book-id^="p04-"] .aa-film video { aspect-ratio: 9 / 11; background: #f2f5fa; }
+article[data-book-id^="p04-"] img[src*="p04-"]:not([src$="p04-rows.jpg"], [src$="p04-draft.jpg"]) {
+  display: block; width: min(100%, 420px); margin-inline: auto;
+}
+article[data-book-id^="p03-"] img[src*="p03-"]:not([src$="p03-failure.jpg"]),
+article img:is([src$="p02-keys.jpg"], [src$="p02-error.jpg"]) {
+  display: block; width: min(100%, 360px); margin-inline: auto;
+}
+article[data-book-id^="p01-"] img[src$="p01-cheer.jpg"],
+article[data-book-id^="p01-"] img[src$="p01-layout.jpg"] {
+  display: block; width: min(100%, 440px); margin-inline: auto;
+}
+.aa-film video::cue { font-size: 80%; }
+.aa-film p:last-child { margin: 0; padding: .8rem 1rem; color: #375e55; font-size: .85rem; }
+article:has(.aa-tools) img[src$="/preview.jpg"] { width: min(100%, 240px); height: auto; }
+article:has(.aa-tools) .atlas-code figcaption {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
+  justify-content: space-between; overflow-wrap: anywhere;
+}
+pre .language-xml .hljs-name { color: var(--keyword); }
+pre .language-kotlin .hljs-attr { color: #8d431b; }
+pre .language-kotlin .hljs-type { color: #086375; }
+
+/* 단계와 비교 항목은 본문과 기초 지식 팝업에서 같은 폭 규칙을 쓴다. */
+:is(.atlas-steps, .atlas-comparison, .atlas-branch) .drawing {
+  padding: 0;
+  background: transparent;
+  font-size: max(15px, var(--text-size, 16px) - 1px);
+  line-height: 1.6;
+}
+.atlas-steps .ladder { margin: 0; padding: 0; }
+.atlas-steps .ladder li {
+  font-size: inherit;
+  line-height: inherit;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 0 14px;
+  padding: 0 0 1.15em;
+}
+.atlas-steps .ladder li:last-child { padding-bottom: 0; }
+.atlas-steps .ladder li::before { grid-row: 1; font-size: 15px; }
+.atlas-steps .ladder li:not(:last-child)::after { top: 15px; }
+.atlas-steps .ladder span { white-space: pre-line; text-wrap: pretty; }
+.atlas-steps .ladder span::first-line {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.9;
+}
+.atlas-comparison .atlas-comparison-subject {
+  padding: .55em .8em;
+  background: var(--surface);
+  margin: 0;
+  text-align: left;
+}
+.atlas-comparison .token-table, .atlas-branch .branches {
+  display: block;
+  text-align: left;
+}
+.atlas-comparison .token-table > div, .atlas-branch .branches > div {
+  display: grid;
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  gap: .3em 1.2em;
+  padding: .85em .8em;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.atlas-comparison .token-table > div + div, .atlas-branch .branches > div + div {
+  border-top: 1px solid var(--line);
+}
+.atlas-comparison .token-table :is(b, strong), .atlas-branch .branches :is(dt, dd) {
+  padding: 0;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
+  text-wrap: pretty;
+}
+.atlas-comparison .token-table strong { font-weight: 400; }
+.atlas-comparison .token-table strong::before { content: none; }
+@container (max-width: 32rem) {
+  .atlas-comparison .token-table > div, .atlas-branch .branches > div {
+    grid-template-columns: 1fr;
+    padding-inline: .2em;
+  }
+  .atlas-steps .ladder li { column-gap: 10px; }
+}
+
+.atlas-code figcaption button {
+  font: inherit; font-weight: 650; background: #e4f2ed; color: #145746;
+  border-radius: 6px; padding: .45rem .8rem; cursor: pointer;
+}
+@media (max-width: 480px) {
+  .aa-tools b { width: 100%; }
+  .aa-film summary { gap: .55rem; }
+}

@@ -1,0 +1,52 @@
+# JunyoungJung · 2026-12-17
+project = "p02"
+folder = "KeyCalc"
+package = "org.androidatlas.calculator"
+variant = "compose"
+title = "정수 계산기"
+goal = "두 정수를 계산하고 회전 뒤에도 입력을 마친다. 다섯 화면에 같은 키 순서를 재생한다."
+challenge = "한 글자 지우기를 더해 123에서 두 번 누르면 1을 표시한다."
+
+[[steps]]
+id = "p02-1"
+title = "키 입력을 이어서 식 만들기"
+topics = ["v08-3", "v03-3"]
+start = "KeyCalc 시작본은 마지막으로 누른 키 한 개만 표시한다."
+actions = ["1과 2를 차례로 입력", "press 작성 후 display에 반환값 연결", "12+3 입력"]
+expect = "키를 누를 때마다 1, 12, 12 +, 12 + 3이 보인다."
+recovery = "3만 보이면 display에 key를 그대로 대입한 줄을 확인한다."
+shots = [{id="p02-keys",surface="emulator",label="16개 버튼과 12 + 3"}]
+clips = [{id="p02-input",surface="emulator",label="12 + 3을 만드는 네 번의 입력"}]
+
+[[steps]]
+id = "p02-2"
+title = "정수 계산과 0 나눗셈 검사"
+topics = ["v03-2","v18-1"]
+start = "두 정수를 입력할 수 있다."
+actions = ["calculate와 등호 분기 추가", "합계와 0 나눗셈 확인", "C로 복귀", "로컬 테스트 실행"]
+expect = "15와 오류를 차례로 확인하고 초기화 후 0으로 복귀한다."
+recovery = "등호를 무시하면 숫자 판정에 앞서 계산 분기를 넣는다."
+shots = [{id="p02-error",surface="emulator",label="0으로 나눌 때의 오류와 C 키"},{id="p02-tests",surface="browser",label="Gradle 로컬 단위 테스트 결과 보고서"}]
+clips = [{id="p02-calc",surface="emulator",label="합계와 오류에서 초기화"}]
+
+[[steps]]
+id = "p02-3"
+title = "회전 전후의 입력 복원"
+topics = ["v06-2","v08-2"]
+start = "remember 상태에서 12 +를 입력한다."
+actions = ["가로로 회전하고 onCreate 확인", "rememberSaveable로 교체", "다시 회전하고 3 = 입력"]
+expect = "같은 입력이 화면에 남아 결과 15를 얻는다."
+recovery = "회전으로 Activity가 다시 만들어졌는지 Logcat을 확인한다."
+shots = [{id="p02-rotate",surface="emulator",label="가로 화면에서 유지된 12 +"}]
+clips = [{id="p02-turn",surface="emulator",label="세로에서 가로로 돌린 뒤 다시 세로에서 계산"}]
+
+[[steps]]
+id = "p02-4"
+title = "같은 키를 다섯 화면에서 비교"
+topics = ["v04-2","v07-1"]
+start = "Compose 완성본에서 공통 입력표를 검증했다."
+actions = ["Java와 Kotlin의 같은 XML 열기", "세 Android 앱의 호출 위치 확인", "SwiftUI와 UIKit에서 같은 키 입력"]
+expect = "다섯 화면 모두 합계, 오류, 초기화, 반복 입력을 같은 순서로 보여 준다."
+recovery = "표시가 다르면 누른 키, 이전 표시, 반환값 순으로 확인한다."
+shots = [{id="p02-xml",surface="emulator",label="같은 XML 버튼으로 입력한 Java와 Kotlin 결과"},{id="p02-ios",surface="simulator",label="SwiftUI와 UIKit의 덧셈 표시"}]
+clips = [{id="p02-compare",surface="emulator",label="Android 세 구현에서 같은 키 입력과 중단점 비교"}]
