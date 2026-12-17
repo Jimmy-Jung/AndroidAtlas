@@ -21,13 +21,42 @@ class PhotoModel(app: Application) : AndroidViewModel(app) {
     var busy by mutableStateOf(true)
         private set
 
+    var ink by mutableStateOf(Ink())
+        private set
+
     private val opening = viewModelScope.launch {
         diary = withContext(Dispatchers.IO) {
             restore {
                 if (file.exists()) readPhoto(resolver, Uri.fromFile(file).toString()) else null
             }
         }
+        if (diary.photo != null) loadInk()
         busy = false
+    }
+
+    private suspend fun loadInk() {
+        ink = try {
+            withContext(Dispatchers.IO) { InkFile(file).read() }
+        } catch (_: IOException) {
+            diary = diary.copy(message = "획을 읽을 수 없습니다. 새로 그리면 덮어씁니다.")
+            Ink()
+        }
+    }
+
+    fun change(next: Ink) {
+        if (busy || diary.photo == null) return
+        busy = true
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { InkFile(file).save(next) }
+                ink = next
+                diary = diary.copy(message = "획을 저장했습니다.")
+            } catch (_: IOException) {
+                diary = diary.copy(message = "획 저장 실패. 저장 공간을 확인하고 다시 시도하세요.")
+            } finally {
+                busy = false
+            }
+        }
     }
 
     fun pick(uri: String?) {
@@ -37,6 +66,10 @@ class PhotoModel(app: Application) : AndroidViewModel(app) {
             val current = diary
             diary = withContext(Dispatchers.IO) {
                 current.pick(uri) { readPhoto(resolver, it).also(::save) }
+            }
+            if (diary.photo !== current.photo) {
+                ink = Ink()
+                loadInk()
             }
             busy = false
         }
