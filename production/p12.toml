@@ -39,3 +39,25 @@ expect = "3번 뒤 구독이 끝나고 같은 턴을 after=3으로 다시 요청
 recovery = "서버에 첫 구독만 남았다면 홈 화면에 더 길게 머물고 앱을 종료하지 않은 채 복귀한다."
 shots = [{id="p12-resumed",surface="emulator",label="구독 종료 후 같은 턴에 재연결"}, {id="p12-final",surface="emulator",label="복귀한 턴에서 13번 완료"}]
 clips = [{id="p12-home",surface="emulator",label="첫 문구 뒤 홈 이동과 자동 복귀"}]
+
+[[steps]]
+id = "p12-4"
+title = "3번에서 직접 중지하고 돌아오기"
+topics = ["v09-4"]
+start = "홈에서 복귀하면 같은 질문을 이어 받는 앱을 준비한다."
+actions = ["첫 문구까지 수신", "중지 누르기", "서버 취소 확인", "홈 이동 후 복귀"]
+expect = "취소 확인 후 복귀해도 3번과 첫 문구가 남고 같은 턴을 다시 구독하지 않는다."
+recovery = "서버 취소 미확인이라면 같은 서버를 다시 켜고 취소 다시 요청을 누른다."
+shots = [{id="p12-stopped",surface="emulator",label="서버 취소 확인 뒤 복귀한 3번"}]
+clips = [{id="p12-stop",surface="emulator",label="직접 중지한 뒤 홈에서 돌아오기"}]
+
+[[steps]]
+id = "p12-5"
+title = "두 턴의 4번이 만날 때"
+topics = ["v18-2"]
+start = "교재 질문의 3번에서 중지를 확인한다."
+actions = ["다음 질문으로 안녕 전송", "이전 턴의 4번 입력 재현", "현재 턴의 완료와 본문 대조"]
+expect = "이전 턴 4번 문구는 빠지고 새 질문의 4번 완료만 남는다."
+recovery = "안녕을 보내지 못했다면 중지한 턴의 서버 확인과 마지막 연속 번호를 확인한다."
+shots = [{id="p12-next",surface="emulator",label="다른 턴의 4번을 제외하고 새 질문 완료"}]
+clips = [{id="p12-late",surface="emulator",label="이전 문구를 제외하고 새 답변 완료하기"}]
