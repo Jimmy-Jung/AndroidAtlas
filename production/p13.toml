@@ -39,3 +39,14 @@ expect = "B의 필기는 비어 있고 A 30000 행만 수정된다. A 북마크�
 recovery = "선택한 행의 ID와 밀리초를 복합 키, 상세 화면, pauseAt 인자에서 비교한다."
 shots = [{id="p13-edit",surface="emulator",label="수정한 A 메모와 한 획, 북마크"},{id="p13-empty-b",surface="emulator",label="같은 30초에서 B의 빈 필기"},{id="p13-jump",surface="emulator",label="B에서 복습 목록을 열어 이동한 A의 30초와 필기"}]
 clips = [{id="p13-notes",surface="emulator",label="두 획 저장과 수정, B 비교부터 재실행 후 A 30초로 복습하기까지"}]
+
+[[steps]]
+id = "p13-4"
+title = "질문과 재연결"
+topics = ["v10-5"]
+start = "A와 B를 동기화했다. 아직 질문이 없다. A의 필기 아래에서 시작한다."
+actions = ["A 질문에서 1번 수신 후 B로 이동", "B에서 A의 2번과 누락 기록을 확인한 뒤 B 질문", "A를 다시 열어 2번 뒤부터 재연결", "A의 다음 질문을 중지하고 앱을 재실행해 두 강의 대조"]
+expect = "B에는 B의 답만 보인다. A의 첫 답은 4번까지 한 번씩 이어지고 두 번째 답은 중지된 채 남는다."
+recovery = "이벤트에서 화면 B와 A1 수신 2 순서를 비교하고, 재연결 직전의 강의와 턴, 마지막 연속 순번을 확인한다."
+shots = [{id="p13-delay",surface="emulator",label="B 화면에 도착한 A 이벤트와 비어 있는 B 대화"},{id="p13-answer",surface="emulator",label="B의 답과 두 강의의 이벤트 순서"},{id="p13-stopped",surface="emulator",label="재실행 후 A에서 복구된 첫 답과 중지한 다음 턴"}]
+clips = [{id="p13-dialogue",surface="emulator",label="A의 지연 수신과 B의 질문, A의 재연결과 중지 후 재실행"}]
