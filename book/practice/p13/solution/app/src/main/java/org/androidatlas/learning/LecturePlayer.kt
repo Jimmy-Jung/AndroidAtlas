@@ -43,17 +43,21 @@ class LecturePlayer(val video: Player, private val progress: Progress) {
     }
 }
 
+fun localProgress(context: Context, id: String, name: String = "progress"): Progress {
+    val prefs = context.getSharedPreferences(name, Context.MODE_PRIVATE)
+    return Progress(
+        id,
+        read = { key -> prefs.getLong(key, -1L).takeIf { it >= 0 } },
+        write = { key, ms -> prefs.edit().putLong(key, ms).apply() },
+    )
+}
+
 @Composable
 fun rememberLecturePlayer(id: String): LecturePlayer {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val player = remember(id, context, lifecycle) {
-        val prefs = context.getSharedPreferences("progress", Context.MODE_PRIVATE)
-        val progress = Progress(
-            id,
-            read = { key -> prefs.getLong(key, -1L).takeIf { it >= 0 } },
-            write = { key, ms -> prefs.edit().putLong(key, ms).apply() },
-        )
+        val progress = localProgress(context, id)
         val video = ExoPlayer.Builder(context).build()
         video.setMediaItem(lectureItem(id), progress.savedMs ?: 0L)
         LecturePlayer(video, progress)
