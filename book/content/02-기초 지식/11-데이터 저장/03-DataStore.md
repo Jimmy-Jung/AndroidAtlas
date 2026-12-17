@@ -3,7 +3,7 @@
 id: v11-2
 title: DataStore의 키와 처음 읽는 값
 summary: 파일, 키, 기본값을 구별하고 비동기 갱신 뒤 어느 시점의 값을 읽는지 추적합니다.
-applications: [p11-4]
+applications: [p05-4, p11-4]
 ---
 
 영상 A에서 30초를 저장했습니다. 처음 연 B도 30초부터 시작한다면 저장이 실패한 걸까요? 저장소가 마지막에 써 둔 숫자를 정확히 읽어도 이런 일이 벌어집니다. 모든 영상이 같은 키를 사용하면 그렇습니다.
@@ -36,4 +36,4 @@ end: "private fun key(id:"
 
 영상 실험실은 메인 스레드에서 즉시 저장 작업을 시작하고 읽기와 쓰기가 같은 `Mutex`를 통과하게 합니다. 먼저 들어간 쓰기가 끝나야 다음 읽기가 진행됩니다. 동영상 재생 내내 잠그지는 않습니다. 읽기가 실패한 경우에는 화면에 안내하고 처음부터 엽니다. 다른 앱이라면 읽기 실패를 ‘기록 없음’으로 취급하고 기존 값을 덮어써도 되는지 먼저 결정하세요.
 
-[Preferences DataStore 공식 안내](https://developer.android.com/topic/libraries/architecture/datastore) · [P11 4단계로 돌아가기](#book/p11-4)
+[Preferences DataStore 공식 안내](https://developer.android.com/topic/libraries/architecture/datastore) · [P11 4단계로 돌아가기](#book/p11-4) · [P05 4단계로 돌아가기](#book/p05-4)
