@@ -11,12 +11,34 @@
       "title": "새해 지출을 더하고 12월로 돌아오기",
       "seconds": 10,
       "note": "내역의 번호와 월 합계를 함께 살펴보세요."
+    },
+    "p06-edit": {
+      "title": "금액을 고치고 월말 지출 삭제하기",
+      "seconds": 19,
+      "note": "수정한 거래의 번호와 다음 달에 남은 금액을 보세요."
+    },
+    "p06-transfer": {
+      "title": "첫 이체 뒤 입금 실패 재현하기",
+      "seconds": 10,
+      "note": "실패 직전과 직후의 두 잔액과 기록 번호를 대조하세요."
     }
   },
   "files": {
+    "book/assets/p06-boundary.jpg": {
+      "bytes": 64781,
+      "sha256": "b76b31c6485312627ee7976e1b2e2022704200e5495e5900f234b3060e78c354"
+    },
     "book/assets/p06-december.jpg": {
       "bytes": 67663,
       "sha256": "7a4d0c832483e58502bacfb148dd8abc175b9627507c59d6d9e4619cd0e53233"
+    },
+    "book/assets/p06-deleted.jpg": {
+      "bytes": 71276,
+      "sha256": "9eea46946d49d0fa45babf4b6b8d4559b9902bf2638eee9fdf9975e52317f09a"
+    },
+    "book/assets/p06-edited.jpg": {
+      "bytes": 80306,
+      "sha256": "3faf942d42b16675c5ce6aa2e70d209f1738593f4e096e53f374097053f23919"
     },
     "book/assets/p06-invalid.jpg": {
       "bytes": 58421,
@@ -26,6 +48,10 @@
       "bytes": 62664,
       "sha256": "49e7ccff0a1d72cb54a3bc09f8febc2e96475e6422b5bd3d6d0fe5064e9b88ac"
     },
+    "book/assets/p06-paid.jpg": {
+      "bytes": 82678,
+      "sha256": "a8f5160c0c8ba935c504223d22481b5b3534fd0fe976907a32455a8af0443ff8"
+    },
     "book/assets/p06-pair.jpg": {
       "bytes": 65270,
       "sha256": "6bf56a5382497d3c7b719e8197b19f8a4a427c266914726c9e9a1daf6d886f02"
@@ -33,6 +59,10 @@
     "book/assets/p06-return.jpg": {
       "bytes": 67584,
       "sha256": "63ed973c7dcf3a7f4130456bd9e0addfb98afdd0e7ab64b059185cb380b9dd98"
+    },
+    "book/assets/p06-rollback.jpg": {
+      "bytes": 85584,
+      "sha256": "a8b97531e34076b46af4f1e10dff80d80687869a10f505a64a10f12564bd7078"
     },
     "book/practice/p06/solution/.gitignore": {
       "bytes": 225,
@@ -46,17 +76,29 @@
       "bytes": 1987,
       "sha256": "71f5d6b95ca6af6e46c99e588cf3fea8ff4e5d4c8317072b4e6e5099c4cdf5ea"
     },
+    "book/practice/p06/solution/app/src/androidTest/java/org/androidatlas/ledger/ExpenseTest.kt": {
+      "bytes": 2313,
+      "sha256": "981155e311fef0d5d167eae4e96432ff548da4ef91e66fa87734b0e21325bcb8"
+    },
+    "book/practice/p06/solution/app/src/androidTest/java/org/androidatlas/ledger/TransferTest.kt": {
+      "bytes": 1744,
+      "sha256": "c1fa9fac1b29001ce5ecde6d22421a0c0d2e650c89eb4adee4b7f2fd1169b538"
+    },
     "book/practice/p06/solution/app/src/main/AndroidManifest.xml": {
       "bytes": 1056,
       "sha256": "ccd408b3e5d57bd5e4606b80d6596090fad57e4afeb44fd833fc3a34197765cb"
     },
+    "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/Expenses.kt": {
+      "bytes": 545,
+      "sha256": "b0937dffa800e78885e73e621b1f1cca4baf9b93800eb844d337a7623004e80b"
+    },
     "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/LedgerDb.kt": {
-      "bytes": 1080,
-      "sha256": "03ce5de39b5889a1a99541b47f450710bfa4468d7b3c3f2b2201ca554ab48e7d"
+      "bytes": 1279,
+      "sha256": "26967d854c471931594c4c8ba1545f642ec7356c2f89fc3eed88e496dd4c2e7d"
     },
     "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/MainActivity.kt": {
-      "bytes": 4874,
-      "sha256": "943d79a2e25cb3f04f947e8ed9468fd4c01531deadd12ccfdc0e19064fb74a8d"
+      "bytes": 7379,
+      "sha256": "012df0438538916391df3674ccd0bcc3af7c26c89530990ace54ef6912be459c"
     },
     "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/Month.kt": {
       "bytes": 414,
@@ -65,6 +107,14 @@
     "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/Save.kt": {
       "bytes": 271,
       "sha256": "b17e0441f3c5a207ae68cc75f19cf191e5611850da096e2a6067b8a18aa8ef5e"
+    },
+    "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/TransferDb.kt": {
+      "bytes": 1103,
+      "sha256": "64617ab77177cf527be3767f20082594b90774c2f57691c2e2a25cfd86b405c7"
+    },
+    "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/TransferPanel.kt": {
+      "bytes": 2895,
+      "sha256": "82cdef35fefe6c997853c873520d413b3634ae3fd0972412b80e76655f49f8c6"
     },
     "book/practice/p06/solution/app/src/main/java/org/androidatlas/ledger/Won.kt": {
       "bytes": 188,
@@ -174,6 +224,10 @@
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
     },
+    "book/practice/p06/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
     "book/practice/p06/solution/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -190,10 +244,6 @@
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
     },
-    "book/practice/p06/solution/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
-    },
     "book/practice/p06/solution/gradlew": {
       "bytes": 8728,
       "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
@@ -205,6 +255,18 @@
     "book/practice/p06/solution/settings.gradle.kts": {
       "bytes": 620,
       "sha256": "90e253320e68c8c188a464e29f2750d83115cb0a97a315a8c4da6570d27ec29d"
+    },
+    "book/practice/p06/solution/steps/02/LedgerDb.kt": {
+      "bytes": 1080,
+      "sha256": "03ce5de39b5889a1a99541b47f450710bfa4468d7b3c3f2b2201ca554ab48e7d"
+    },
+    "book/practice/p06/solution/steps/02/MainActivity.kt": {
+      "bytes": 4874,
+      "sha256": "943d79a2e25cb3f04f947e8ed9468fd4c01531deadd12ccfdc0e19064fb74a8d"
+    },
+    "book/practice/p06/solution/steps/03/MainActivity.kt": {
+      "bytes": 6624,
+      "sha256": "49787f251adfedc733d26bd4e2bebd6c71f223c2c147754c1f80056b234cff54"
     },
     "book/practice/p06/starter/.gitignore": {
       "bytes": 225,
@@ -326,6 +388,10 @@
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
     },
+    "book/practice/p06/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
     "book/practice/p06/starter/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -342,10 +408,6 @@
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
     },
-    "book/practice/p06/starter/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
-    },
     "book/practice/p06/starter/gradlew": {
       "bytes": 8728,
       "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
@@ -357,6 +419,14 @@
     "book/practice/p06/starter/settings.gradle.kts": {
       "bytes": 620,
       "sha256": "90e253320e68c8c188a464e29f2750d83115cb0a97a315a8c4da6570d27ec29d"
+    },
+    "media/p06-edit.mp4": {
+      "bytes": 241557,
+      "sha256": "009a338a049cb60a30d4cff9d933b9e068988abdca69e17df1d2cf7fffdd833e"
+    },
+    "media/p06-edit.vtt": {
+      "bytes": 645,
+      "sha256": "7baa8382272fd9adf73e5d2145a525ecda9764ddc0358977e12d7b5651dd14f6"
     },
     "media/p06-entry.mp4": {
       "bytes": 155292,
@@ -373,6 +443,14 @@
     "media/p06-month.vtt": {
       "bytes": 384,
       "sha256": "1232799659725679409946398f80eac373d9167eff2bcc0aa72d3490ee5408be"
+    },
+    "media/p06-transfer.mp4": {
+      "bytes": 99916,
+      "sha256": "28c5198384d23273fd7debb61f099ced02aa883ccbace8c12262ee8df734e44a"
+    },
+    "media/p06-transfer.vtt": {
+      "bytes": 449,
+      "sha256": "b5841053216d3cfee4a58df9ac06f600114b218864c07fdb1eca17d0b145facb"
     }
   }
 }
