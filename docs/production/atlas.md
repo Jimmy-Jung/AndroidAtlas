@@ -73,7 +73,9 @@ AndroidAtlas/
 
 로컬 교재를 연 Playwright CLI 세션에서 `run-code --filename=tests/playback.js`로 P00의 시간표와 실습 주소를 대조한다. 재생 속도를 높여 같은 단계 안의 장면 전환과 다음 단계 진입, 자막 교체, 접을 때의 정지, 실습 이동을 확인한다.
 
-**구문 강조**는 본문과 기초 지식 팝업에서 공유한다. 원고의 코드 블록은 언어 표시를, 프로젝트 인용은 파일 확장자(.kt, .kts, .swift, .java, .xml)를 읽는다. Atlas의 Highlight.js 코어와 같은 버전의 문법 파일을 @highlightjs/cdn-assets 11.11.1의 es/languages에서 가져와 web에 보관한다. 라이선스는 리더의 highlight.LICENSE.md에 포함된다. 문법을 바꿀 때는 브라우저에서 강조 전후의 코드 원문과 복사 결과가 공백과 줄바꿈까지 일치하는지 확인한다.
+**구문 강조**는 본문과 기초 지식 팝업에서 공유한다. 원고의 코드 블록은 언어 표시를, 프로젝트 인용은 파일 확장자(.kt, .kts, .swift, .java, .xml, .sql)를 읽는다. Atlas의 Highlight.js 코어와 같은 버전의 문법 파일을 @highlightjs/cdn-assets 11.11.1의 es/languages에서 가져와 web에 보관한다. 라이선스는 리더의 highlight.LICENSE.md에 포함된다. SQLite의 `PRAGMA`는 SQL 키워드에 추가했다. 실행 로그와 자막을 인용한 `text` 블록에서는 시각, 구간을 잇는 화살표, 필드명, 숫자와 참·거짓 값을 구분한다.
+
+실습에서는 파일 인용과 직접 적은 코드 블록 모두에 복사 버튼을 붙인다. 파일 인용은 경로와 파일명을 유지하고 직접 적은 SQL과 로그에는 각각 ‘SQL’, ‘실행 기록’을 표시한다. 로컬 교재를 연 Playwright CLI 세션에서 `run-code --filename=tests/highlighting.js`를 실행하면 본문 전체에서 강조색과 원문을 대조한다. 실습에서는 복사 버튼이 클립보드에 전달하는 문자열도 공백과 줄바꿈까지 확인한다.
 
 ## 실제로 확인한 동작과 후속 검사
 

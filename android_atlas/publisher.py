@@ -136,7 +136,8 @@ def build_site(root: Path) -> dict[str, bytes]:
     if expected != playlist.keys():
         raise ValueError(f"실습 원고와 검수 자료가 다릅니다. {expected ^ playlist.keys()}")
     web_files = ("reader-extension.js", "reader-extension.css", "highlight-kotlin.min.js",
-                 "highlight-swift.min.js", "highlight-xml.min.js", "highlight-java.min.js")
+                 "highlight-swift.min.js", "highlight-xml.min.js", "highlight-java.min.js",
+                 "highlight-sql.min.js")
     extensions = {name: (root / "web" / name).read_text() for name in web_files}
     extensions["reader-extension.js"] = (
         "const lessons = " + json.dumps(playlist, ensure_ascii=False) + "\n"

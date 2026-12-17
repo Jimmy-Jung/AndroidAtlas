@@ -5,6 +5,7 @@ import kotlin from './highlight-kotlin.min.js'
 import swift from './highlight-swift.min.js'
 import xml from './highlight-xml.min.js'
 import java from './highlight-java.min.js'
+import sql from './highlight-sql.min.js'
 
 hljs.registerLanguage('kotlin', api => {
   const grammar = kotlin(api)
@@ -19,10 +20,36 @@ hljs.registerLanguage('kotlin', api => {
 hljs.registerLanguage('swift', swift)
 hljs.registerLanguage('xml', xml)
 hljs.registerLanguage('java', java)
+hljs.registerLanguage('sql', api => {
+  const grammar = sql(api)
+  grammar.keywords.keyword.push('pragma') // SQLite 설정 조회
+  return grammar
+})
+// 실행 로그와 자막에서는 시각, 구간, 필드명과 값만 구분한다.
+hljs.registerLanguage('atlas-output', () => ({
+  contains: [
+    {scope: 'meta', match: /\b(?:\d{2,}:)?\d{2}:\d{2}(?:\.\d{3})?\b/},
+    {scope: 'operator', match: /-->/},
+    {scope: 'attr', match: /\b[a-zA-Z_]\w*(?==)/},
+    {scope: 'literal', match: /\b(?:true|false|null)\b/},
+    {scope: 'number', match: /\b\d+(?:\.\d+)?(?:ms|s)?\b/}
+  ]
+}))
 
 const languages = new Map([
-  ['kt', 'kotlin'], ['kts', 'kotlin'], ['kotlin', 'kotlin'], ['swift', 'swift'], ['xml', 'xml'], ['java', 'java']
+  ['kt', 'kotlin'], ['kts', 'kotlin'], ['kotlin', 'kotlin'], ['swift', 'swift'], ['xml', 'xml'], ['java', 'java'],
+  ['sql', 'sql'], ['text', 'atlas-output']
 ])
+
+const captions = new Map([
+  ['bash', '터미널'], ['kotlin', 'Kotlin · 직접 작성할 부분'], ['swift', 'Swift · 비교 코드'],
+  ['sql', 'SQL'], ['text', '실행 기록'], ['xml', 'XML'], ['json', 'JSON'], ['java', 'Java'], ['python', 'Python']
+])
+
+function languageLabel(code) {
+  const label = [...code.classList].find(name => name.startsWith('language-'))
+  return label?.slice('language-'.length).toLowerCase()
+}
 
 // 기초 지식 팝업은 decorateArticle을 거치지 않는다. 두 화면이 공유하는 절을 한 번만 처리한다.
 for (const section of book.sections) {
@@ -30,10 +57,9 @@ for (const section of book.sections) {
   const template = document.createElement('template')
   template.innerHTML = section.html
   for (const code of template.content.querySelectorAll('pre > code')) {
-    const label = [...code.classList].find(name => name.startsWith('language-'))
     const caption = code.closest('.atlas-code')?.querySelector('figcaption')?.textContent
     const suffix = caption?.split(' · ')[0].split('.').pop()
-    const language = languages.get((label?.slice('language-'.length) ?? suffix)?.toLowerCase())
+    const language = languages.get(languageLabel(code) ?? suffix?.toLowerCase())
     if (!language) continue
     code.classList.add('language-' + language)
     code.innerHTML = hljs.highlight(code.textContent, {language, ignoreIllegals: true}).value
@@ -221,14 +247,13 @@ export const extension = {
     article.querySelector(':scope > .atlas-article-nav')?.remove()
     const lesson = lessons[section.id]
     if (!lesson || article.querySelector('.aa-tools')) return
-    for (const pre of article.querySelectorAll(':scope > pre:has(code.language-kotlin, code.language-bash, code.language-swift)')) {
+    for (const code of article.querySelectorAll('pre > code')) {
+      if (code.closest('.atlas-code')) continue
+      const pre = code.parentElement
       const figure = document.createElement('figure')
       figure.className = 'atlas-code'
       const caption = document.createElement('figcaption')
-      const language = pre.querySelector('code').classList
-      if (language.contains('language-bash')) caption.textContent = '터미널'
-      else if (language.contains('language-swift')) caption.textContent = 'Swift · 비교 코드'
-      else caption.textContent = 'Kotlin · 직접 작성할 부분'
+      caption.textContent = captions.get(languageLabel(code)) ?? '코드'
       pre.replaceWith(figure)
       figure.append(caption, pre)
     }
