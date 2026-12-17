@@ -1,0 +1,19 @@
+# JunyoungJung · 2026-12-17
+project = "p13"
+folder = "StudyRoom"
+package = "org.androidatlas.learning"
+variant = "compose"
+title = "학습 앱"
+goal = "강의를 바꿔도 진도와 기록, 답변의 주인이 바뀌지 않는지 확인한다."
+challenge = "복습 목록에서 북마크를 고르면 해당 강의의 저장 시점으로 이동한다."
+
+[[steps]]
+id = "p13-1"
+title = "강의 목록과 오프라인 상세"
+topics = ["v15-3"]
+start = "시작본의 가상 서버에 A와 B가 있고 저장한 강의는 없다."
+actions = ["첫 실행에서 오프라인 목록 확인", "온라인으로 전환하고 새로고침", "A와 B를 차례로 연 뒤 새로고침", "오프라인에서 다시 읽고 앱 종료와 재실행"]
+expect = "저장 전에는 빈 화면이며 동기화 뒤에는 두 행과 B 상세가 남는다."
+recovery = "앱 데이터 삭제 여부와 파일의 selectedId, 새로고침 때 전달한 online 값을 확인한다."
+shots = [{id="p13-empty",surface="emulator",label="처음부터 오프라인인 빈 목록"},{id="p13-saved",surface="emulator",label="다시 실행한 뒤 오프라인에서 읽은 두 강의와 B 상세"}]
+clips = [{id="p13-offline",surface="emulator",label="동기화와 강의 선택부터 오프라인 재실행까지"}]
