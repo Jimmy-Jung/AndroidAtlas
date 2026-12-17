@@ -77,13 +77,17 @@
       "bytes": 1759,
       "sha256": "d6a07d37f86052de1983ae4a4195993076c42ceb9c78dde46180c2ab7d725699"
     },
+    "book/practice/p10/solution/app/src/androidTest/java/org/androidatlas/music/AwaitText.kt": {
+      "bytes": 329,
+      "sha256": "e4557c9d562ea37a369f36e121cc572b8a5883262418d05367c3e053ed006370"
+    },
     "book/practice/p10/solution/app/src/androidTest/java/org/androidatlas/music/MusicTest.kt": {
-      "bytes": 873,
-      "sha256": "f31b45b8074396527082705bc18baefb11517bf58d503e31a30cb622c04a7501"
+      "bytes": 724,
+      "sha256": "0dadb39d252761e2be7cac1d63d666d22f7a95110c56553517de5d115eb1ae68"
     },
     "book/practice/p10/solution/app/src/androidTest/java/org/androidatlas/music/ReconnectTest.kt": {
-      "bytes": 1648,
-      "sha256": "7b54ed92feb75becccfd6ecdf711e2d7b117fc915295ecf85bbf824b83cd2b2a"
+      "bytes": 1499,
+      "sha256": "9a916340652a78d44536b30a219fa9466daf9e78fbe9e1ddef77ea51abe4c1ae"
     },
     "book/practice/p10/solution/app/src/androidTest/java/org/androidatlas/music/SystemControlTest.kt": {
       "bytes": 2338,
@@ -434,8 +438,8 @@
       "sha256": "50b59235fcf899e31897db48c1239d87afaa4259d7efeae957244e8184053908"
     },
     "media/p10-end.vtt": {
-      "bytes": 557,
-      "sha256": "a3052fc9adfdd9458ccc91813075faa489e56859fb1db2361d4e9f7603b9a0c2"
+      "bytes": 590,
+      "sha256": "706890c3f029bca35c9e1c5b550ca18b4a9fa8c721dc378447ff7689ae15a791"
     },
     "media/p10-home.mp4": {
       "bytes": 270994,
@@ -450,16 +454,16 @@
       "sha256": "faebe018760a746704eadb1223a2bbbbd806b19e5af705e7b1e5d43ddaa6bb81"
     },
     "media/p10-loss.vtt": {
-      "bytes": 554,
-      "sha256": "8ed5c527d1550584b7eb94ff7efc77d366ee96954d96fbf1da7b1fd8d16a0cf5"
+      "bytes": 587,
+      "sha256": "cf15274f06babdc7f4474f794113d5dc3f8ab8ce7a730e98be48541d2724ef49"
     },
     "media/p10-system.mp4": {
       "bytes": 291738,
       "sha256": "f2c6f477523279cf4f608bbc52f8e47f834633c1cd88f4e11cf370759ba5cef9"
     },
     "media/p10-system.vtt": {
-      "bytes": 559,
-      "sha256": "ccdcae83116e722edf88b829fc776f55f6121b7f80ad087404a4d1065aaaf885"
+      "bytes": 592,
+      "sha256": "5c1b1b7247e1ed4357f7dee0350fc6202b22a423cd1da2117b619cb663b54be2"
     },
     "media/p10-tracks.mp4": {
       "bytes": 48169,
