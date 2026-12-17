@@ -1,0 +1,420 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2C222B2AAE6DA2D6A55916FF /* a.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = E3686225B4271673660C3E59 /* a.mp4 */; };
+		406E414C5B2D15D5CACAEE4A /* WaveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09647EDB4685465B2164F62B /* WaveTests.swift */; };
+		4C7D77DA63363D63DC3F6AA0 /* Comparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F8E1E7652D56905334AF21 /* Comparison.swift */; };
+		59624061B59FB47295AA2A77 /* a.vtt in Resources */ = {isa = PBXBuildFile; fileRef = 989DD35CFDF688AD32517D78 /* a.vtt */; };
+		8ABBE2229E03EA8B0FB3098D /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 035663690489B6EF00E3250C /* App.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CB53A38FA2E195A1CED1881A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00DA61D3208FFE20F2982571 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1F850038FDB3AB50DE32BEE6;
+			remoteInfo = WaveLab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		035663690489B6EF00E3250C /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		09647EDB4685465B2164F62B /* WaveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveTests.swift; sourceTree = "<group>"; };
+		59F8E1E7652D56905334AF21 /* Comparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comparison.swift; sourceTree = "<group>"; };
+		989DD35CFDF688AD32517D78 /* a.vtt */ = {isa = PBXFileReference; path = a.vtt; sourceTree = "<group>"; };
+		AB6E04D1A26BC22240A8498C /* WaveLab.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WaveLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD1E779E5874930EBD0E9C49 /* WaveTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WaveTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E3686225B4271673660C3E59 /* a.mp4 */ = {isa = PBXFileReference; path = a.mp4; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1E6F0BC5CCB65EC85248F8C7 = {
+			isa = PBXGroup;
+			children = (
+				A5ED92B97BE05F9926B542F4 /* assets */,
+				9FDF8D99B63192662D38C724 /* Player */,
+				D05D4F0F31A3722929FFCE5C /* Tests */,
+				3389351E177E2B63894458BB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3389351E177E2B63894458BB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AB6E04D1A26BC22240A8498C /* WaveLab.app */,
+				BD1E779E5874930EBD0E9C49 /* WaveTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9FDF8D99B63192662D38C724 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				035663690489B6EF00E3250C /* App.swift */,
+				59F8E1E7652D56905334AF21 /* Comparison.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		A5ED92B97BE05F9926B542F4 /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				E3686225B4271673660C3E59 /* a.mp4 */,
+				989DD35CFDF688AD32517D78 /* a.vtt */,
+			);
+			name = assets;
+			path = ../app/src/main/assets;
+			sourceTree = "<group>";
+		};
+		D05D4F0F31A3722929FFCE5C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				09647EDB4685465B2164F62B /* WaveTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1F850038FDB3AB50DE32BEE6 /* WaveLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A333D19665CB80B3D2FAD35F /* Build configuration list for PBXNativeTarget "WaveLab" */;
+			buildPhases = (
+				5B40052FDB59C04036A016E9 /* Sources */,
+				7D364574D895949551D99D51 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WaveLab;
+			packageProductDependencies = (
+			);
+			productName = WaveLab;
+			productReference = AB6E04D1A26BC22240A8498C /* WaveLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		82D4B54342DB26EF81525F79 /* WaveTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CDF45F45BE5A7BDBBC207984 /* Build configuration list for PBXNativeTarget "WaveTests" */;
+			buildPhases = (
+				E692B91B3EB9763903C5B82F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4A2DB97BE100657F38C11358 /* PBXTargetDependency */,
+			);
+			name = WaveTests;
+			packageProductDependencies = (
+			);
+			productName = WaveTests;
+			productReference = BD1E779E5874930EBD0E9C49 /* WaveTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		00DA61D3208FFE20F2982571 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					82D4B54342DB26EF81525F79 = {
+						TestTargetID = 1F850038FDB3AB50DE32BEE6;
+					};
+				};
+			};
+			buildConfigurationList = 8BEF9E18D24FAF49C6D7FE81 /* Build configuration list for PBXProject "WaveLab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1E6F0BC5CCB65EC85248F8C7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3389351E177E2B63894458BB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1F850038FDB3AB50DE32BEE6 /* WaveLab */,
+				82D4B54342DB26EF81525F79 /* WaveTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7D364574D895949551D99D51 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2C222B2AAE6DA2D6A55916FF /* a.mp4 in Resources */,
+				59624061B59FB47295AA2A77 /* a.vtt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5B40052FDB59C04036A016E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8ABBE2229E03EA8B0FB3098D /* App.swift in Sources */,
+				4C7D77DA63363D63DC3F6AA0 /* Comparison.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E692B91B3EB9763903C5B82F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				406E414C5B2D15D5CACAEE4A /* WaveTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4A2DB97BE100657F38C11358 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1F850038FDB3AB50DE32BEE6 /* WaveLab */;
+			targetProxy = CB53A38FA2E195A1CED1881A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0898DCA13E9023D6F0B811A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.androidatlas.WaveTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WaveLab;
+			};
+			name = Debug;
+		};
+		0F3EC3AFE0F0B81E60536A3F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		42AC5577DAB9D9B932E26238 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.androidatlas.WaveTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WaveLab;
+			};
+			name = Release;
+		};
+		B5C9C458AA7D5263E0C2AD11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D493AF2206D9A3A7BC9AEDF1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.androidatlas.WaveLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E9A9539607B82D95821336B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.androidatlas.WaveLab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8BEF9E18D24FAF49C6D7FE81 /* Build configuration list for PBXProject "WaveLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B5C9C458AA7D5263E0C2AD11 /* Debug */,
+				0F3EC3AFE0F0B81E60536A3F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A333D19665CB80B3D2FAD35F /* Build configuration list for PBXNativeTarget "WaveLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9A9539607B82D95821336B6 /* Debug */,
+				D493AF2206D9A3A7BC9AEDF1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CDF45F45BE5A7BDBBC207984 /* Build configuration list for PBXNativeTarget "WaveTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0898DCA13E9023D6F0B811A7 /* Debug */,
+				42AC5577DAB9D9B932E26238 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 00DA61D3208FFE20F2982571 /* Project object */;
+}
