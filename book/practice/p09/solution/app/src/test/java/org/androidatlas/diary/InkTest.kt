@@ -6,11 +6,17 @@ import org.junit.Test
 
 class InkTest {
     @Test fun sunMovesFromTallToWideCanvas() {
-        val tall = Fit(1080, 720, 540, 800)
+        val tall = Fit(
+            sourceWidth = 1080, sourceHeight = 720,
+            viewportWidth = 540, viewportHeight = 800,
+        )
         assertNull(tall.photo(Point(120f, 100f)))
         val sun = tall.photo(Point(120f, 310f))!!
         assertEquals(Point(240f, 180f), sun)
-        val wide = Fit(1080, 720, 900, 360)
+        val wide = Fit(
+            sourceWidth = 1080, sourceHeight = 720,
+            viewportWidth = 900, viewportHeight = 360,
+        )
         assertEquals(Point(300f, 90f), wide.screen(sun))
     }
 

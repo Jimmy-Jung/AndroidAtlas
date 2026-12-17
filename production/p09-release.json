@@ -156,8 +156,8 @@
       "sha256": "ee261a6fc63c761032d3359067229fbf4ca6f24cdda0c1ac25dac3594aa4717b"
     },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Fit.kt": {
-      "bytes": 604,
-      "sha256": "f9aa3f397c33a8a3ffe220a4ba759d1985ce72dc0adb5401f34d46fdacd1d7d3"
+      "bytes": 783,
+      "sha256": "f56f11c7711d5d7b18524c11acd58263751cfd5e85a3ed25225ebcb6e2fca430"
     },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Ink.kt": {
       "bytes": 410,
@@ -276,8 +276,8 @@
       "sha256": "1e3f51247dca1eafc1a226107dbc2788d54b4a0bc4f829e88c3a99611ceadf51"
     },
     "book/practice/p09/solution/app/src/test/java/org/androidatlas/diary/InkTest.kt": {
-      "bytes": 731,
-      "sha256": "134392e6558d1f5cbf8b97365b61b97a53a33a8826beaa5a811975cba0ec719f"
+      "bytes": 925,
+      "sha256": "071e04af39161e2d9ef1b8a4c331e77b3aedcd6ef64562501cec59c1003528a4"
     },
     "book/practice/p09/solution/atlas-boat.png": {
       "bytes": 28768,
@@ -564,16 +564,16 @@
       "sha256": "3b2d4f4cd22d9e301a62aaf1915069ddff93aed1bb1c4b56b5804de2eda7c18c"
     },
     "book/practice/p09/starter/steps/p09-3/Fit.kt": {
-      "bytes": 604,
-      "sha256": "f9aa3f397c33a8a3ffe220a4ba759d1985ce72dc0adb5401f34d46fdacd1d7d3"
+      "bytes": 783,
+      "sha256": "f56f11c7711d5d7b18524c11acd58263751cfd5e85a3ed25225ebcb6e2fca430"
     },
     "book/practice/p09/starter/steps/p09-3/Ink.kt": {
       "bytes": 410,
       "sha256": "c9df39e59d34e219c5d2ef04b2c4e91da132e16e44491191374cbcd2571f972c"
     },
     "book/practice/p09/starter/steps/p09-3/InkTest.kt": {
-      "bytes": 731,
-      "sha256": "134392e6558d1f5cbf8b97365b61b97a53a33a8826beaa5a811975cba0ec719f"
+      "bytes": 925,
+      "sha256": "071e04af39161e2d9ef1b8a4c331e77b3aedcd6ef64562501cec59c1003528a4"
     },
     "book/practice/p09/starter/steps/p09-3/MainActivity.kt": {
       "bytes": 3344,
