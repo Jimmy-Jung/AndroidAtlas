@@ -38,6 +38,9 @@ android {
 }
 
 dependencies {
+    implementation("com.squareup.retrofit2:adapter-rxjava3:2.11.0")
+    implementation("io.reactivex.rxjava3:rxjava:3.1.11")
+    implementation("io.reactivex.rxjava3:rxandroid:3.0.2")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0")
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
