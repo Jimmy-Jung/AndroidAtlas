@@ -24,7 +24,9 @@ fun Page(question: String, answer: Answer, status: String, history: List<String>
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(status, style = MaterialTheme.typography.titleMedium)
-                        Text(answer.text.ifEmpty { "첫 문구를 기다립니다." },
+                        Text(answer.text.ifEmpty {
+                            if (answer.stopped) "표시한 문구가 없습니다." else "첫 문구를 기다립니다."
+                        },
                             style = MaterialTheme.typography.bodyLarge)
                         HorizontalDivider()
                         Text("턴 ${answer.turn}   ·   마지막 연속 번호 ${answer.seq}")
