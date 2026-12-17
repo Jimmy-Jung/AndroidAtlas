@@ -21,6 +21,21 @@
       "title": "화면 크기를 바꿔 다시 연 해와 경계",
       "seconds": 16,
       "note": "독립 과제를 적용한 화면입니다. 두 획 중 하나를 취소한 뒤 앱을 종료하고 표시 크기를 바꿉니다. 재실행 후 남은 한 획도 지웁니다."
+    },
+    "p09-view": {
+      "title": "Custom View에서 그리기와 축소",
+      "seconds": 15,
+      "note": "직접 그린 선을 지우고 기준 획을 두 번 누릅니다. 한 번 되돌린 뒤 영역을 줄여 원점이 바뀌는지 보세요."
+    },
+    "p09-compose": {
+      "title": "Compose Canvas에서 그리기와 축소",
+      "seconds": 17,
+      "note": "같은 기준 획을 넣고 되돌립니다. 축소 후에도 첫 점은 원본 (184, 180)에 남습니다."
+    },
+    "p09-uikit": {
+      "title": "UIKit에서 그리기와 축소",
+      "seconds": 20,
+      "note": "시뮬레이터 UI 테스트의 그리기 화면을 1/6 속도로 재생합니다. 원점의 단위는 포인트입니다."
     }
   },
   "files": {
@@ -48,6 +63,14 @@
       "bytes": 122564,
       "sha256": "d0a88d96788205a2e3cb4cbfcc4f70fe2465d8045d46ac8eefdf28517f5b33ab"
     },
+    "book/assets/p09-compose-both.jpg": {
+      "bytes": 176003,
+      "sha256": "cc0a6e02c9ca2528efc8bfad8899bcf9fae7ac457001e1b3b671fb6ff6bf5dcb"
+    },
+    "book/assets/p09-compose-small.jpg": {
+      "bytes": 159231,
+      "sha256": "8d3afbdd2814ae7f830c28352bbdfe7960751bb002f56b99d81edfb80323966c"
+    },
     "book/assets/p09-empty.jpg": {
       "bytes": 104702,
       "sha256": "ecc93efa3f1a94ec3a786ad0e6aa1cb2cc2b19f6acdccf494ca9969795996d9d"
@@ -72,6 +95,22 @@
       "bytes": 142151,
       "sha256": "046f4c6533493c01e9a06809bc7eaa3b0687e38633896fc2b85520038b90972f"
     },
+    "book/assets/p09-uikit-both.jpg": {
+      "bytes": 188493,
+      "sha256": "020327ddd00d155260fb37ead01bc870342f0ccbcbd45f48e6c9e3d930dc1f33"
+    },
+    "book/assets/p09-uikit-small.jpg": {
+      "bytes": 170924,
+      "sha256": "ff182a295abf28bca9f6ba88b2e593c0437d32e4abd2691b260b175fad83f5a4"
+    },
+    "book/assets/p09-view-both.jpg": {
+      "bytes": 178503,
+      "sha256": "0e6787874556df3fd59007dba6f837bad84081ffa3947220c89ffac09382609f"
+    },
+    "book/assets/p09-view-small.jpg": {
+      "bytes": 158316,
+      "sha256": "5f729ff9cf5d09a833ba4dd7b05e2d854dfd70a3f1cb6a3c5c19f46d18eb8668"
+    },
     "book/practice/p09/solution/.gitignore": {
       "bytes": 225,
       "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
@@ -84,13 +123,29 @@
       "bytes": 1637,
       "sha256": "0f966c2715b28df1d2a2d1844fe1942b9a0de9af0702b711caf93b0e018cad27"
     },
+    "book/practice/p09/solution/app/src/androidTest/java/org/androidatlas/diary/ComparisonTest.kt": {
+      "bytes": 1052,
+      "sha256": "7318f9ad7c64f2cf35f3ebce7629c195246e7e4e01531c9aaed58a92c2e00d61"
+    },
     "book/practice/p09/solution/app/src/main/AndroidManifest.xml": {
       "bytes": 1058,
       "sha256": "c6c9d0206b8fecce0941e06db617ce69ae2d18954a0d570f1dab5c0c51c47bb5"
     },
+    "book/practice/p09/solution/app/src/main/assets/atlas-boat.png": {
+      "bytes": 28768,
+      "sha256": "61d9029ebaa35d9b4d6709513978ce2103818511a4318a5ce84792f81aa0091f"
+    },
+    "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/BoatView.kt": {
+      "bytes": 2600,
+      "sha256": "8cef304c7185a1e9cfd17043fd08c25ac73ec8360f072ae042f1c6ef44e10720"
+    },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Bounds.kt": {
       "bytes": 387,
       "sha256": "e42a96a13cbf2af8184936f4ac551754e82f96e541cc3e6f6d21f2eeaa7ba713"
+    },
+    "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Comparison.kt": {
+      "bytes": 3350,
+      "sha256": "e545ae1765982614acacb0f9fe3bf23d0b905dbc80f2496da37acad628f479eb"
     },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Diary.kt": {
       "bytes": 750,
@@ -113,8 +168,8 @@
       "sha256": "0fbecdfc5403bfc0ff71295072b48145e8213c3b0883b27c4ebabe93caf08e92"
     },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/MainActivity.kt": {
-      "bytes": 3165,
-      "sha256": "8c66efe2b2e185b5d15775c99f76ee8f8ea9d31508b01e6f2e4296e7bcacad98"
+      "bytes": 3573,
+      "sha256": "df185c5eac242c8cfef83c9e94022ce9e42c13480662c3bdc0cf853c987ab3f7"
     },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/PhotoModel.kt": {
       "bytes": 2910,
@@ -242,7 +297,7 @@
     },
     "book/practice/p09/solution/gradle/libs.versions.toml": {
       "bytes": 1748,
-      "sha256": "3002071fec1083c751002502ceb9dc4aad4b7ba025593847a1da48c02e9510ca"
+      "sha256": "69acb14d43d353948e1fefb2a99d07f980f12873acdcb6b80d143e79e7261ba9"
     },
     "book/practice/p09/solution/gradle/wrapper/gradle-wrapper.jar": {
       "bytes": 45457,
@@ -259,6 +314,38 @@
     "book/practice/p09/solution/gradlew.bat": {
       "bytes": 2937,
       "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p09/solution/iOS/Boat/App.swift": {
+      "bytes": 914,
+      "sha256": "5f55c44d74583cfd53da8e1ab6efd3e07fb5d9a8c0800d7f83cbafca8a90c2a8"
+    },
+    "book/practice/p09/solution/iOS/Boat/Drawing.swift": {
+      "bytes": 7034,
+      "sha256": "bad7a607e2d9557d9f2f8731f8c949ea47e5f12a31b2fac121a0351d35074982"
+    },
+    "book/practice/p09/solution/iOS/Boat/atlas-boat.png": {
+      "bytes": 28768,
+      "sha256": "61d9029ebaa35d9b4d6709513978ce2103818511a4318a5ce84792f81aa0091f"
+    },
+    "book/practice/p09/solution/iOS/BoatInk.xcodeproj/project.pbxproj": {
+      "bytes": 14255,
+      "sha256": "cad35d7a9b6d970ccf7a2ec0129bf45b00550e3a6e8d7cd69dc8c6f6afedba72"
+    },
+    "book/practice/p09/solution/iOS/BoatInk.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    "book/practice/p09/solution/iOS/BoatInk.xcodeproj/xcshareddata/xcschemes/BoatInk.xcscheme": {
+      "bytes": 3922,
+      "sha256": "ade5db8bf220b298d02ab424d8ef39cb71faa66c2119045f96c77ab17271d2f6"
+    },
+    "book/practice/p09/solution/iOS/Tests/DrawingTests.swift": {
+      "bytes": 1590,
+      "sha256": "c16e97bf38631c6da48a41e290f1296336954239db7880a2be0bbd8304745534"
+    },
+    "book/practice/p09/solution/iOS/project.yml": {
+      "bytes": 678,
+      "sha256": "4169196cd4dafceab325ecaeba0b86ad2f81d3de439b82fc99aff602c41cf61d"
     },
     "book/practice/p09/solution/settings.gradle.kts": {
       "bytes": 621,
@@ -412,6 +499,38 @@
       "bytes": 2937,
       "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
     },
+    "book/practice/p09/starter/iOS/Boat/App.swift": {
+      "bytes": 914,
+      "sha256": "5f55c44d74583cfd53da8e1ab6efd3e07fb5d9a8c0800d7f83cbafca8a90c2a8"
+    },
+    "book/practice/p09/starter/iOS/Boat/Drawing.swift": {
+      "bytes": 412,
+      "sha256": "74a5d5a15047829ccbd3e0a6d220d87cf0b111130d36600e23253ebec841af0e"
+    },
+    "book/practice/p09/starter/iOS/Boat/atlas-boat.png": {
+      "bytes": 28768,
+      "sha256": "61d9029ebaa35d9b4d6709513978ce2103818511a4318a5ce84792f81aa0091f"
+    },
+    "book/practice/p09/starter/iOS/BoatInk.xcodeproj/project.pbxproj": {
+      "bytes": 14255,
+      "sha256": "cad35d7a9b6d970ccf7a2ec0129bf45b00550e3a6e8d7cd69dc8c6f6afedba72"
+    },
+    "book/practice/p09/starter/iOS/BoatInk.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    "book/practice/p09/starter/iOS/BoatInk.xcodeproj/xcshareddata/xcschemes/BoatInk.xcscheme": {
+      "bytes": 3922,
+      "sha256": "ade5db8bf220b298d02ab424d8ef39cb71faa66c2119045f96c77ab17271d2f6"
+    },
+    "book/practice/p09/starter/iOS/Tests/DrawingTests.swift": {
+      "bytes": 254,
+      "sha256": "acf2e67748ca18a8d5a44568b9e093af5da4d77c5ef7c617903701e0f3f3f38c"
+    },
+    "book/practice/p09/starter/iOS/project.yml": {
+      "bytes": 678,
+      "sha256": "4169196cd4dafceab325ecaeba0b86ad2f81d3de439b82fc99aff602c41cf61d"
+    },
     "book/practice/p09/starter/settings.gradle.kts": {
       "bytes": 621,
       "sha256": "99b65ea519e1a17cb8b1b28f7c245a7fc660a1717bade2f1e8a2263a646cd9e7"
@@ -476,6 +595,30 @@
       "bytes": 2910,
       "sha256": "aa4bf8b5ff81c74e48d08b528866a0f7adaebb85e603722c7e968f43bd8bf006"
     },
+    "book/practice/p09/starter/steps/p09-compare/BoatView.kt": {
+      "bytes": 2600,
+      "sha256": "8cef304c7185a1e9cfd17043fd08c25ac73ec8360f072ae042f1c6ef44e10720"
+    },
+    "book/practice/p09/starter/steps/p09-compare/Comparison.kt": {
+      "bytes": 3350,
+      "sha256": "e545ae1765982614acacb0f9fe3bf23d0b905dbc80f2496da37acad628f479eb"
+    },
+    "book/practice/p09/starter/steps/p09-compare/ComparisonTest.kt": {
+      "bytes": 1052,
+      "sha256": "7318f9ad7c64f2cf35f3ebce7629c195246e7e4e01531c9aaed58a92c2e00d61"
+    },
+    "book/practice/p09/starter/steps/p09-compare/Drawing.swift": {
+      "bytes": 7034,
+      "sha256": "bad7a607e2d9557d9f2f8731f8c949ea47e5f12a31b2fac121a0351d35074982"
+    },
+    "book/practice/p09/starter/steps/p09-compare/DrawingTests.swift": {
+      "bytes": 1590,
+      "sha256": "c16e97bf38631c6da48a41e290f1296336954239db7880a2be0bbd8304745534"
+    },
+    "book/practice/p09/starter/steps/p09-compare/MainActivity.kt": {
+      "bytes": 3573,
+      "sha256": "df185c5eac242c8cfef83c9e94022ce9e42c13480662c3bdc0cf853c987ab3f7"
+    },
     "media/p09-choose.mp4": {
       "bytes": 274026,
       "sha256": "94081f5c1a526c21d2c5f10bd4a362efa2fb987806e419f2238badf4d93625bd"
@@ -483,6 +626,14 @@
     "media/p09-choose.vtt": {
       "bytes": 483,
       "sha256": "2d72e8d83ed222a07a0c4f9d6ff019629a4e554266a8420d41a11f717ad11be7"
+    },
+    "media/p09-compose.mp4": {
+      "bytes": 175258,
+      "sha256": "053c392921db91b94449de2a1c803d2ed0bd774ecb16e27c5318324066c52fad"
+    },
+    "media/p09-compose.vtt": {
+      "bytes": 648,
+      "sha256": "6a3de18566b5183e135af0d5314bc31760c363a077ed091a4f96784de4be9dc7"
     },
     "media/p09-draw.mp4": {
       "bytes": 121491,
@@ -507,6 +658,22 @@
     "media/p09-restore.vtt": {
       "bytes": 703,
       "sha256": "c20c156ccdcef1971a9c33f719349a33160e40f26a3d1044264c4ec8a295f624"
+    },
+    "media/p09-uikit.mp4": {
+      "bytes": 226538,
+      "sha256": "b52381e0aaea16c1e99bfd676a00ce9e0a31be9d5313cffe824aba2f01b37a02"
+    },
+    "media/p09-uikit.vtt": {
+      "bytes": 738,
+      "sha256": "4e99391bd0aef5ff32ba11c3cc364716214b1815c0cf749618afe682b94ef4fb"
+    },
+    "media/p09-view.mp4": {
+      "bytes": 175658,
+      "sha256": "b39bdedcfaa2fd4cfa452eb2ae803454a51997a5a93bce36842840059e260d8b"
+    },
+    "media/p09-view.vtt": {
+      "bytes": 560,
+      "sha256": "d37a2b9bab03efb7373ba792cf09a474b3351e4bd7f206973c8923972115bc03"
     }
   }
 }
