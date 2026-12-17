@@ -28,3 +28,25 @@ expect = "보관본이 열리고 손상 시 안내와 다시 선택 버튼이 �
 recovery = "실패를 재현하지 못하면 앱이 종료됐는지, 실습용 debug 앱의 no_backup/diary.png가 0바이트인지 확인한다."
 shots = [{id="p09-restored",surface="emulator",label="재실행 후 보관한 배 사진"},{id="p09-broken",surface="emulator",label="손상 가능성과 다시 선택을 안내하는 화면"},{id="p09-fixed",surface="emulator",label="원본을 다시 고른 직후 복구된 사진"}]
 clips = [{id="p09-keep",surface="emulator",label="보관본 열기, 읽기 실패와 재선택 후 재실행"}]
+
+[[steps]]
+id = "p09-3"
+title = "해와 흰 돛에 표시하기"
+topics = ["v12-1","v12-2","v07-2"]
+start = "2단계의 보관한 배 사진에 손을 대도 선이 생기지 않는다."
+actions = ["사진과 획을 함께 그리는 Canvas 추가","손가락으로 긋고 되돌리기","기준 획 두 개 추가","되돌리기 한 번 누르기"]
+expect = "흰 돛의 꺾은선만 사라지고 해에 보라색 체크가 남는다."
+recovery = "0획에서 시작하고 원본 크기, 터치 좌표에서 뺀 여백과 배율을 확인한다."
+shots = [{id="p09-two",surface="emulator",label="해와 흰 돛의 기준 획"},{id="p09-one",surface="emulator",label="되돌린 뒤 해에 남은 한 획"}]
+clips = [{id="p09-draw",surface="emulator",label="자유롭게 긋기와 기준 획 두 개의 되돌리기"}]
+
+[[steps]]
+id = "p09-4"
+title = "다른 크기로 다시 열기"
+topics = ["v06-2"]
+start = "3단계에서 한 획을 남기고 앱을 종료하면 사진만 남는다."
+actions = ["보관본의 식별값과 획 저장","기준 획 두 개를 넣고 되돌리기","강제 종료 후 크기 변경","다시 열고 해의 체크 확인","마지막 획과 경계 사각형 지우기"]
+expect = "900 × 1520에서 해에 체크가 남고 되돌리기를 한 번 더 누르면 사각형도 사라진다."
+recovery = "사진을 다시 고르지 말고 저장 문구와 diary.ink 파일을 확인한다. 기기 크기를 원래대로 복원한다."
+shots = [{id="p09-lost",surface="emulator",label="3단계에서 다시 열면 사라지는 선"},{id="p09-both",surface="emulator",label="두 획의 경계"},{id="p09-before",surface="emulator",label="1080 × 2400의 해와 한 획"},{id="p09-after",surface="emulator",label="900 × 1520으로 다시 연 동일한 해와 한 획"},{id="p09-empty",surface="emulator",label="0획에서 경계가 사라진 화면"}]
+clips = [{id="p09-restore",surface="emulator",label="두 획, 한 번 취소, 종료와 크기 변경, 복원, 마지막 취소"}]
