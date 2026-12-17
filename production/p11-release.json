@@ -11,6 +11,21 @@
       "title": "일시정지한 채 30초로 이동하고 B로 바꾸기",
       "seconds": 18,
       "note": "위쪽 시계와 아래 자막을 대조하세요. B로 바꾼 직후 첫 장면과 30초의 노을 자막이 차례로 보입니다."
+    },
+    "p11-window": {
+      "title": "30초에서 회전하고 작은 창과 홈 비교하기",
+      "seconds": 29,
+      "note": "회전 후 파도 자막과 시계를 대조합니다. 작은 창에서 돌아오면 재생이 이어지고, 일반 홈에서 돌아오면 멈춰 있습니다."
+    },
+    "p11-restore": {
+      "title": "B의 첫 화면과 A의 저장한 장면 비교하기",
+      "seconds": 19,
+      "note": "A에서 30초로 이동합니다. B를 거쳐 A로 돌아온 뒤 앱을 종료하고 다시 엽니다."
+    },
+    "p11-buffer": {
+      "title": "같은 5초 동안 다른 재생 요청 보내기",
+      "seconds": 19,
+      "note": "첫 전송은 기다리고 두 번째 전송 도중에는 일시정지를 누릅니다. 두 요청의 시계와 버튼을 비교합니다."
     }
   },
   "files": {
@@ -26,6 +41,38 @@
       "bytes": 78248,
       "sha256": "8b0f368b702ae92938591569308c57179ae696cb01d54da44cf00bcdad751ca2"
     },
+    "book/assets/p11-back-a.jpg": {
+      "bytes": 94992,
+      "sha256": "43a69128922a8ee83f319b842045c67bf6ef989752eaa1baae1703ae9c02880a"
+    },
+    "book/assets/p11-first-b.jpg": {
+      "bytes": 88990,
+      "sha256": "341d01e595b685a5b02bdda37302fa00c934086c5fa250f04bd58a15d2327170"
+    },
+    "book/assets/p11-hold.jpg": {
+      "bytes": 71473,
+      "sha256": "da4c22abb8cf8821258c03ff931ae96e6f22774351811d78a830501d80f05160"
+    },
+    "book/assets/p11-home.jpg": {
+      "bytes": 109808,
+      "sha256": "64475c4e83315a123083fb91d086f6961fb27ee4f1c2dde3e73e2d2328445f5a"
+    },
+    "book/assets/p11-pip.jpg": {
+      "bytes": 155747,
+      "sha256": "481746839e98ee5215e0eb71ec1a1ae6e2b29382791b9f065a17a988ecd380a1"
+    },
+    "book/assets/p11-rotate.jpg": {
+      "bytes": 93242,
+      "sha256": "faf7d0835a17f64309844ea25e36c6517f75ca56f7bfcc71d203d59a28fc0d33"
+    },
+    "book/assets/p11-still.jpg": {
+      "bytes": 100165,
+      "sha256": "fddcac26668bbfabc4a7c6340f288fb8d2d27ad8020bffc52be4d96527f0c24c"
+    },
+    "book/assets/p11-wait.jpg": {
+      "bytes": 72242,
+      "sha256": "098d3645b8c784ddb6a6a31d18c8b62933b90d058007b29e6c119f6e3a7a170f"
+    },
     "book/practice/p11/solution/.gitignore": {
       "bytes": 225,
       "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
@@ -39,20 +86,20 @@
       "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
     },
     "book/practice/p11/solution/app/build.gradle.kts": {
-      "bytes": 1754,
-      "sha256": "63c741c20e4575885927b957452edccebf79eba59acf949e75a37b492f8b4cad"
+      "bytes": 1823,
+      "sha256": "3d3c79a04a65d10d272cd072cd56d24b4d6880942993fc657c6b3fc56e8acf36"
     },
     "book/practice/p11/solution/app/src/androidTest/java/org/androidatlas/video/LessonTest.kt": {
       "bytes": 378,
       "sha256": "3069f4440b8289148fb3731d5b792019ffd991a799d9180881c5781122d2e540"
     },
     "book/practice/p11/solution/app/src/androidTest/java/org/androidatlas/video/SeekTest.kt": {
-      "bytes": 1203,
-      "sha256": "b84b90e5a2a508729a6521fce7338403494e2ed6da97a66b515d2733d0216071"
+      "bytes": 2906,
+      "sha256": "6db68fc08155282dfef1423134911437e50202f7f842dcea698532e5ac8c0dae"
     },
     "book/practice/p11/solution/app/src/main/AndroidManifest.xml": {
-      "bytes": 1053,
-      "sha256": "6c6050921a87216a769eadd9f5e62e97617ecd829a573a6dfde9c715d838a065"
+      "bytes": 1334,
+      "sha256": "d9199de888a7cd06cd2f0b7ca9a6e510c2491bd527ca2a3d26dcbe1922723e53"
     },
     "book/practice/p11/solution/app/src/main/assets/a.mp4": {
       "bytes": 454939,
@@ -75,12 +122,16 @@
       "sha256": "f12c06d422c35076b3ccb255b943e1b644cd61931fb4e4bda77c97633e80b4fd"
     },
     "book/practice/p11/solution/app/src/main/java/org/androidatlas/video/MainActivity.kt": {
-      "bytes": 4042,
-      "sha256": "61de593ac0677b09c903899ff7d1115754aa90fc8d236da51d61729e0a891991"
+      "bytes": 7161,
+      "sha256": "b8ff64a95f3743a583a35ba306e83d4ea7435b35c82face9419d7472f2ccb0a1"
     },
     "book/practice/p11/solution/app/src/main/java/org/androidatlas/video/Playback.kt": {
-      "bytes": 1352,
-      "sha256": "398a8c581961a7ce45c51b2c8d8d4c1e1b7b8617667ba4ba7f8a93003c4d0488"
+      "bytes": 1670,
+      "sha256": "e94c727304385e23cfb47e17b02cdc8f994182ba933b916a1a3725f1b411b841"
+    },
+    "book/practice/p11/solution/app/src/main/java/org/androidatlas/video/Positions.kt": {
+      "bytes": 1529,
+      "sha256": "359f5cf35d0f207058ec8408ddf58b076df39ab309a494875e94125b2a72dc91"
     },
     "book/practice/p11/solution/app/src/main/keepRules/rules.keep": {
       "bytes": 418,
@@ -162,9 +213,21 @@
       "bytes": 551,
       "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
     },
+    "book/practice/p11/solution/app/src/main/res/xml/network_security_config.xml": {
+      "bytes": 291,
+      "sha256": "3ff30734023ecad9e5feb6cb70c2101eac82f71b3cb62e8c307b4117c177ac60"
+    },
+    "book/practice/p11/solution/app/src/test/java/org/androidatlas/video/StateTest.kt": {
+      "bytes": 706,
+      "sha256": "ac51462edefbc2b286665b4ac7a961842e989e215b5af5326207edb8eefc0e6e"
+    },
     "book/practice/p11/solution/build.gradle.kts": {
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p11/solution/delay.py": {
+      "bytes": 1304,
+      "sha256": "94be8c2edc0ba14d0bc013a911b5c7395a662a9eb278bae216f0254f6576fd34"
     },
     "book/practice/p11/solution/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
@@ -225,6 +288,34 @@
     "book/practice/p11/solution/steps/02/SeekTest.kt": {
       "bytes": 1203,
       "sha256": "b84b90e5a2a508729a6521fce7338403494e2ed6da97a66b515d2733d0216071"
+    },
+    "book/practice/p11/solution/steps/03/AndroidManifest.xml": {
+      "bytes": 1196,
+      "sha256": "879fff42470312a3f86f4baaea9db332c6d03a655bf7ed623d3f44e490037abe"
+    },
+    "book/practice/p11/solution/steps/03/MainActivity.kt": {
+      "bytes": 6054,
+      "sha256": "cefcb6e2e6a8ad69cffa1ada3e177a09b1759c9741088d711973d641ff5d6b7f"
+    },
+    "book/practice/p11/solution/steps/03/SeekTest.kt": {
+      "bytes": 1830,
+      "sha256": "e03afce8318bb65db1d0cd00d0126926d5cbecaa0812add0a01cff0e0a3f1e26"
+    },
+    "book/practice/p11/solution/steps/04/MainActivity.kt": {
+      "bytes": 6702,
+      "sha256": "eac42c5d270f245e474236009d457bcd12d0797d74a96bd218a2e12dcdfd7fde"
+    },
+    "book/practice/p11/solution/steps/04/Positions.kt": {
+      "bytes": 1529,
+      "sha256": "359f5cf35d0f207058ec8408ddf58b076df39ab309a494875e94125b2a72dc91"
+    },
+    "book/practice/p11/solution/steps/04/SeekTest.kt": {
+      "bytes": 2906,
+      "sha256": "6db68fc08155282dfef1423134911437e50202f7f842dcea698532e5ac8c0dae"
+    },
+    "book/practice/p11/solution/steps/04/build.gradle.kts": {
+      "bytes": 1823,
+      "sha256": "3d3c79a04a65d10d272cd072cd56d24b4d6880942993fc657c6b3fc56e8acf36"
     },
     "book/practice/p11/starter/.gitignore": {
       "bytes": 225,
@@ -354,6 +445,10 @@
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
     },
+    "book/practice/p11/starter/delay.py": {
+      "bytes": 1304,
+      "sha256": "94be8c2edc0ba14d0bc013a911b5c7395a662a9eb278bae216f0254f6576fd34"
+    },
     "book/practice/p11/starter/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -386,6 +481,22 @@
       "bytes": 619,
       "sha256": "8bad1b45929f1ac716d463f3260e0c320799aa51bf04232e79d217777fadd403"
     },
+    "media/p11-buffer.mp4": {
+      "bytes": 113738,
+      "sha256": "9dee3f9d2f00c01d518ed1495e870ee84ea13d660cb4d313eef894e7ca62538f"
+    },
+    "media/p11-buffer.vtt": {
+      "bytes": 669,
+      "sha256": "1f415d2d95c02bc476324ff7b4c6903a5030a8701fd07d0f13b1364f7157eaf6"
+    },
+    "media/p11-restore.mp4": {
+      "bytes": 259546,
+      "sha256": "4eb0d5e96492faabd4751b3205c84521583c22076856e1a7f8bc7eff335cbf58"
+    },
+    "media/p11-restore.vtt": {
+      "bytes": 527,
+      "sha256": "73ba61ede924d2cc55627ae520ec834fdfdb59c7d7adc7c7793cef533dcdccb1"
+    },
     "media/p11-seek.mp4": {
       "bytes": 116458,
       "sha256": "ffee15626319b824d406c849e4371b9c4c14d31429e4d2980f7c908bcb02965b"
@@ -401,6 +512,14 @@
     "media/p11-switch.vtt": {
       "bytes": 319,
       "sha256": "c76a456b5fa17782bf0c1f41c7ad22fc681ed8f1ebb49a06b7f8827eb1c55d39"
+    },
+    "media/p11-window.mp4": {
+      "bytes": 826258,
+      "sha256": "ab4a4639ed42504e4bd6e24f85dd9437910afcd404d4126f1c97b0fe2ac71789"
+    },
+    "media/p11-window.vtt": {
+      "bytes": 750,
+      "sha256": "b94d866b67eb8ef5cd0a151cd884a868e6c482c62fac690813e96d30e4028db5"
     }
   }
 }
