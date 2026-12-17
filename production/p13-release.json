@@ -26,6 +26,11 @@
       "title": "A의 세 번째 조각은 어디에서 멈췄을까요",
       "seconds": 16,
       "note": "4초에는 다시 읽기, 9초에는 선택과 질문 제목, 13초에는 B의 빈 대화와 A의 수신 순번을 비교하세요."
+    },
+    "p13-inspect": {
+      "title": "B의 질문까지 스크롤하고 A의 북마크 열기",
+      "seconds": 21,
+      "note": "성능을 측정한 뒤 별도로 녹화했습니다. 3초에 스크롤의 시작점, 10초에 A 북마크, 13초에 실제로 연 강의와 시각을 확인하세요."
     }
   },
   "files": {
@@ -44,6 +49,10 @@
     "book/assets/p13-b-start.jpg": {
       "bytes": 132869,
       "sha256": "4c75b07459460d853ace68abd6cd1cca11866e36d15bbb66f635a1521e657bc4"
+    },
+    "book/assets/p13-bottom.jpg": {
+      "bytes": 159106,
+      "sha256": "7c6a9bf0922b69688daf09be0cfaa931c7cd5494175854778a09ccc706b7ac8b"
     },
     "book/assets/p13-delay.jpg": {
       "bytes": 142710,
@@ -80,6 +89,10 @@
     "book/assets/p13-timeout.jpg": {
       "bytes": 147541,
       "sha256": "4f7c6429db0eba8ca0f713947503fad95feb05a8d3154530dfc24bb4c2009f5e"
+    },
+    "book/assets/p13-top.jpg": {
+      "bytes": 170569,
+      "sha256": "7491d532cd426d85ad9e6c7a4ea03f0b0e8bfecb43a1fa1b06ca9dc57e512003"
     },
     "book/assets/p13-write.jpg": {
       "bytes": 123962,
@@ -524,6 +537,14 @@
     "media/p13-dialogue.vtt": {
       "bytes": 1600,
       "sha256": "ea00ca671eb65df89669c38f4b7d92d5d7d91f1214beb7953edd8091c4248e5d"
+    },
+    "media/p13-inspect.mp4": {
+      "bytes": 1533676,
+      "sha256": "5bc976d2c2db17e88629d638875683061294630e28831f07e58b7738dee24f04"
+    },
+    "media/p13-inspect.vtt": {
+      "bytes": 705,
+      "sha256": "3fbec88436e3bb90fe470d7edd15f29e0fe23c0d5491e73fbf4cef3e3c0b9a1c"
     },
     "media/p13-notes.mp4": {
       "bytes": 1276282,
