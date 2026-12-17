@@ -17,3 +17,14 @@ expect = "저장 전에는 빈 화면이며 동기화 뒤에는 두 행과 B 상
 recovery = "앱 데이터 삭제 여부와 파일의 selectedId, 새로고침 때 전달한 online 값을 확인한다."
 shots = [{id="p13-empty",surface="emulator",label="처음부터 오프라인인 빈 목록"},{id="p13-saved",surface="emulator",label="다시 실행한 뒤 오프라인에서 읽은 두 강의와 B 상세"}]
 clips = [{id="p13-offline",surface="emulator",label="동기화와 강의 선택부터 오프라인 재실행까지"}]
+
+[[steps]]
+id = "p13-2"
+title = "영상과 기록"
+topics = ["v13-4"]
+start = "두 강의를 동기화했다. 아직 재생 기록은 없다."
+actions = ["A 재생과 일시정지 후 30초로 이동", "처음 연 B의 0초 확인", "B 재생과 일시정지 후 50초로 이동", "앱을 중지하고 다시 실행해 B와 A를 차례로 확인"]
+expect = "처음 연 B는 0초다. 다시 열면 B의 노을과 50초, A의 파도와 30초가 각 기록과 일치한다."
+recovery = "각 강의의 파일명, 저장 키와 MediaItem의 시작 위치를 대조한다."
+shots = [{id="p13-b-start",surface="emulator",label="A 기록이 있는 상태에서 처음 연 B의 0초"},{id="p13-b-resume",surface="emulator",label="재실행한 B의 50초 화면과 기록"},{id="p13-a-resume",surface="emulator",label="A로 돌아온 뒤의 30초 화면과 기록"}]
+clips = [{id="p13-progress",surface="emulator",label="A와 B의 재생과 일시정지, 강제 종료 후 강의별 시점 복원"}]
