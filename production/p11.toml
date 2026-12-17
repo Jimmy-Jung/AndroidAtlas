@@ -1,0 +1,30 @@
+# JunyoungJung · 2026-12-17
+project = "p11"
+folder = "VideoLab"
+package = "org.androidatlas.video"
+variant = "compose"
+title = "동영상 플레이어"
+goal = "영상과 자막을 맞춘 뒤 화면을 전환하며 재생 상태와 위치를 확인한다."
+challenge = "A를 30초에서 멈춘 뒤 B는 처음부터 열고 A에 돌아오면 30초부터 이어 본다."
+
+[[steps]]
+id = "p11-1"
+title = "선택한 영상의 첫 프레임 확인하기"
+topics = ["v12-5"]
+start = "두 파일의 경로만 보이는 시작 코드를 실행한다."
+actions = ["영상 ID와 MP4 연결", "플레이어 출력을 PlayerView에 연결", "A에서 B로 바꿨다가 A로 복귀"]
+expect = "남색 A와 자주색 B의 첫 화면을 각각 확인한다."
+recovery = "버튼만 바뀌면 선택값을 전달한 곳과 출력에 연결한 플레이어를 추적한다."
+shots = [{id="p11-b",surface="emulator",label="영상 B를 선택한 직후의 자주색 화면과 00:00"}]
+clips = [{id="p11-switch",surface="emulator",label="영상 선택과 첫 화면 교체"}]
+
+[[steps]]
+id = "p11-2"
+title = "멈춘 채 30초로 이동해 자막 대조하기"
+topics = ["v13-4"]
+start = "영상 A의 첫 프레임이 보인다."
+actions = ["파일마다 WebVTT 자막을 연결", "A를 재생하고 일시정지", "30초로 이동", "B로 바꾼 뒤 처음과 30초를 대조"]
+expect = "A와 B의 30초 화면에서 각 영상의 자막이 보이고 일시정지가 유지된다."
+recovery = "이전 자막이 남으면 자막 URI와 영상 ID를 대조하고 새 항목으로 교체하는지 확인한다."
+shots = [{id="p11-a30",surface="emulator",label="A의 30초 표식과 파도 자막"},{id="p11-b0",surface="emulator",label="교체 직후 B의 첫 프레임과 노을 자막"}]
+clips = [{id="p11-seek",surface="emulator",label="일시정지 후 30초 탐색과 자막 교체"}]
