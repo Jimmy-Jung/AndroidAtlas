@@ -27,3 +27,31 @@
 - 촬영한 2단계 APK와 설치본 SHA-256은 `9e8ea11255e3ece6cde633124231180bd29647adcdc79079450f0008eceb7acd`였다. ZIP에서 다시 빌드한 APK는 촬영본과 `classes3.dex`가 달랐다. 시작본에서 재구성한 APK, 완성 ZIP 빌드와 재설치한 앱은 모두 `4a669a6456d66e58e5650104b6d3e08fef64102c391bceb372bf0274e60d5110`였다. 이 설치본에서도 복원, 취소, 손상, 재선택, 재실행 순으로 화면을 다시 확인했다.
 - 사진 5장은 기기 캡처를 JPEG로 변환했다. 두 녹화는 장면을 자르지 않고 720 × 1600, 24fps로 변환하고 마지막 화면을 3초 더 유지했다. 영상 길이는 각각 12.04초와 22.25초다. 한글 자막 5구간과 9구간, 마지막 프레임을 대조했다. 원본과 해시 기록은 외장 작업 폴더의 `evidence/p09/compose`에 보관했다.
 - Atlas 검사와 출판 함수에서 1·2단계의 사진, 영상, 코드, 세 지식 장의 양방향 연결을 확인했다. Android Studio 조작, 실기기, 다른 사진 제공자와 별도 학습자 검수는 이 두 단계의 관찰에 포함하지 않았다.
+
+## P09.3 사진 위의 획
+
+[3단계의 소스](../../book/practice/p09/starter/steps/p09-3/)를 2단계 위에 적용했다. 2026-12-17에 같은 앱 ID, 빌드 설정과 AtlasPhone 가상 기기에서 확인했다. 실습은 macOS의 Gradle Wrapper와 adb를 사용했다.
+
+1. 해를 가로질러 손가락 이동을 입력하니 보라색 선과 1획이 나타났다. 되돌리기로 0획을 만든 뒤 기준 획을 두 번 눌렀다. [해의 체크와 흰 돛의 꺾은선](../../book/assets/p09-two.jpg)이 함께 나타났다.
+2. 되돌리기를 한 번 누르자 [해에 체크만 남았다](../../book/assets/p09-one.jpg). [기기 녹화](../../media/p09-draw.mp4)에는 첫 자유 입력부터 이 상태까지 담았다. 강제 종료하고 다시 열자 [0획과 보관한 배](../../book/assets/p09-lost.jpg)가 나타났다.
+3. 촬영한 3단계 debug APK와 설치본 SHA-256은 `cbf5e2066a10f1ccc2983388f97d4f4bd48b41ec6e33c199cabe5a25e53734d5`로 일치했다.
+
+## P09.4 다른 크기에서 다시 열기
+
+[4단계의 변경 파일](../../book/practice/p09/starter/steps/p09-4/)에 독립 과제의 Kotlin 풀이를 더했다. [한 번의 기기 녹화](../../media/p09-restore.mp4)에 아래 조작을 순서대로 담았다. 강제 종료와 표시 크기 변경은 터미널에서 실행했다.
+
+| 입력 | 관찰 |
+| --- | --- |
+| 1080 × 2400, 기준 획 두 번 | [2획의 녹색 경계](../../book/assets/p09-both.jpg)가 해와 흰 돛에 걸쳤다. |
+| 되돌리기 한 번 | [1획의 경계](../../book/assets/p09-before.jpg)가 해 안으로 줄었다. `no_backup`의 PNG는 28,866바이트, 획 파일은 64바이트였다. |
+| `am force-stop`, `wm size 900x1520`, 앱 실행 | [화면의 위 여백이 줄어도 체크와 경계가 해 안에 남았다](../../book/assets/p09-after.jpg). 흰 돛은 비어 있었다. |
+| 한 번 더 되돌리기 | [0획이 되자 체크와 사각형이 모두 사라졌다](../../book/assets/p09-empty.jpg). 한 번 더 강제 종료하고 다시 연 뒤에도 0획이었다. 기기의 크기 설정을 기본값으로 돌렸다. |
+
+촬영한 4단계 과제 포함 debug APK와 설치본 SHA-256은 `287d6e13aed722101d0c094a7ce6d786856e73426926895e51319ad88ed36d82`였다. 두 녹화는 자르지 않고 720 × 1600, 24fps로 변환하고 마지막 화면을 2초 연장했다. 길이는 각각 15.54초와 16.46초다. 초별 화면과 한글 자막 7구간, 8구간을 대조했다. 크기를 바꾼 구간은 녹화 해상도 안에 기기 전체 화면이 들어가도록 위아래에 검은 여백이 생겼다. 원본과 공개본의 해시는 외장 작업 경로의 `evidence/p09/compose` 아래에 남겼다.
+
+### 소스와 원고 재현
+
+- 좌표 변환, 되돌리기, 사진을 구분하는 획 파일, 경계 계산 순으로 새 검사가 구현 전 참조 오류로 실패하고 구현 뒤 통과하는 것을 확인했다. 입력과 기대값은 [좌표와 획 검사](../../book/practice/p09/starter/steps/p09-3/InkTest.kt), [획 파일 검사](../../book/practice/p09/starter/steps/p09-4/InkFileTest.kt), [사각형 검사](../../book/practice/p09/solution/app/src/test/java/org/androidatlas/diary/BoundsTest.kt)에 있다.
+- 시작본 사본에 각 단계 파일을 차례로 적용하고 `:app:assembleDebug :app:testDebugUnitTest`를 실행했다. 3단계 5건과 4단계 6건이 통과했다. 출판된 원고의 사각형 코드와 테스트를 적용한 뒤 모든 Kotlin 파일이 완성본과 일치했고 7건이 통과했다.
+- 출판 함수가 만든 두 ZIP 안의 파일명과 바이트를 각각 대조했다. 촬영 계획, 원고 인용, V12.1·V12.2·V07.2와 3단계, V06.2와 4단계의 양방향 연결을 검사했다. 기초 지식의 변환과 제스처, View 관련 설명은 [그리기](https://developer.android.com/develop/ui/compose/graphics/draw/overview), [포인터 입력](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures), [커스텀 View](https://developer.android.com/develop/ui/views/layout/custom-views/custom-drawing) 문서와 대조했다.
+- 화면 크기 변경은 한 에뮬레이터의 표시 크기를 변경한 실험이다. 실기기, 스타일러스, 여러 손가락 입력, 대량 필기 성능은 검사하지 않았다.

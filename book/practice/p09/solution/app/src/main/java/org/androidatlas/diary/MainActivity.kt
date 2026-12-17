@@ -9,15 +9,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.activity.viewModels
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -30,7 +28,7 @@ class MainActivity : ComponentActivity() {
                 model.pick(uri?.toString())
             }
             MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF006D70))) {
-                DiaryPage(model.diary, model.busy) {
+                DiaryEditor(model.diary, model.busy, model.ink, model::change) {
                     picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
                 }
             }
@@ -39,24 +37,42 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun DiaryPage(diary: Diary<Bitmap>, busy: Boolean, choose: () -> Unit) {
+fun DiaryEditor(
+    diary: Diary<Bitmap>, busy: Boolean, ink: Ink, change: (Ink) -> Unit, choose: () -> Unit,
+) {
+    val photo = diary.photo
     Column(
-        Modifier.fillMaxSize().background(Color(0xFFFFFBF2)).safeDrawingPadding()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        Modifier.fillMaxSize().background(Color(0xFFFFFBF2)).safeDrawingPadding().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text("사진 일기", style = MaterialTheme.typography.headlineLarge)
-        Text(if (busy) "사진을 준비하고 있습니다." else diary.message)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("사진 일기", Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+            OutlinedButton(onClick = choose, enabled = !busy) {
+                Text(if (diary == Diary<Bitmap>()) "사진 선택" else "다시 선택")
+            }
+        }
+        Text(if (busy) "처리 중입니다." else diary.message)
         Box(
             Modifier.fillMaxWidth().weight(1f).background(Color(0xFFE6EFEB)),
             contentAlignment = Alignment.Center,
         ) {
-            val photo = diary.photo
             if (photo == null) Text("비어 있는 사진 칸")
-            else Image(photo.asImageBitmap(), "일기 사진", Modifier.fillMaxSize())
+            else Drawing(photo, ink, !busy) { change(ink.add(it)) }
         }
-        Button(onClick = choose, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
-            Text(if (diary == Diary<Bitmap>()) "사진 선택" else "다시 선택")
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val count = ink.strokes.size
+            val mark = listOf(sunMark, sailMark).getOrNull(count)
+            Text("${count}획")
+            Button(
+                { mark?.let { change(ink.add(it)) } }, Modifier.weight(1f),
+                enabled = !busy && mark != null && photo?.width == 1080 && photo.height == 720,
+            ) { Text("기준 획") }
+            Button(
+                { change(ink.undo()) }, Modifier.weight(1f), enabled = !busy && count > 0,
+            ) { Text("되돌리기") }
         }
     }
 }
