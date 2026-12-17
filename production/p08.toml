@@ -28,3 +28,25 @@ expect = "거절하면 부산이 남고 허용하면 실습 위치인 서울이 
 recovery = "요청 창이 다시 뜨지 않으면 가상 기기에서 실습 앱의 위치 권한을 매번 묻기로 바꾸고 실행한다."
 shots = [{id="p08-kept",surface="emulator",label="위치 미허용 직후 유지한 부산"},{id="p08-manual",surface="emulator",label="거절 후 직접 고른 서울"},{id="p08-granted",surface="emulator",label="허용 후 실습 위치 서울"}]
 clips = [{id="p08-permit",surface="emulator",label="같은 부산 화면에서 위치 거절과 허용의 차이 확인"}]
+
+[[steps]]
+id = "p08-3"
+title = "기온이 비었을 때와 오래됐을 때"
+topics = ["v10-4", "v11-5"]
+start = "저장본이 없는 앱에서 오프라인 실험을 켠다."
+actions = ["서울을 눌러 저장본이 없는지 확인", "온라인으로 바꿔 첫 관측 저장", "다시 오프라인으로 전환", "부산과 서울의 저장본 비교", "온라인으로 돌아와 관측 시각 비교"]
+expect = "첫 실패에는 기온이 없고 첫 성공 후에는 오프라인에서도 서울 18°C, 09:00이 남는다. 다시 연결하면 20°C와 10:00으로 함께 바뀐다."
+recovery = "첫 조회부터 값이 보이면 실습 기기에서 CityWeather 저장공간만 지우고 도시를 누르기 전에 오프라인 실험을 켠다."
+shots = [{id="p08-empty",surface="emulator",label="첫 실패로 기온과 시각이 없는 서울"}, {id="p08-cached",surface="emulator",label="오프라인에서도 남아 있는 서울의 관측값"}, {id="p08-new",surface="emulator",label="다시 연결한 뒤 바뀐 기온과 관측 시각"}]
+clips = [{id="p08-cache",surface="emulator",label="두 번의 오프라인 조회 사이에 저장본 만들기"}]
+
+[[steps]]
+id = "p08-4"
+title = "서울 갱신을 세 번 예약하면"
+topics = ["v14-4"]
+start = "저장본이 없는 앱에서 서울을 온라인으로 조회한다."
+actions = ["서울 갱신 예약을 세 번 누르기", "서울 미완료 작업 수 확인", "부산을 선택하고 대기", "오프라인으로 두 도시의 기온과 시각 비교"]
+expect = "서울 작업은 한 건만 남는다. 완료 후 서울은 20°C와 10:00, 부산은 23°C와 09:10이다."
+recovery = "예약이 남아 있으면 기기의 연결 상태와 앱의 오프라인 실험을 모두 확인한다. 새 자료로 다시 시작하려면 실습 앱 저장공간을 지운다."
+shots = [{id="p08-unique",surface="emulator",label="세 번 요청한 뒤 남은 서울 갱신 한 건"}, {id="p08-cross",surface="emulator",label="서울 작업 뒤에도 그대로인 부산 저장본"}]
+clips = [{id="p08-work",surface="emulator",label="서울을 세 번 예약하고 부산을 보는 동안 갱신한 결과 확인"}]
