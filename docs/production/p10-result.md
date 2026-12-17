@@ -28,3 +28,31 @@ Gradle Wrapper 9.5.0, JBR 21.0.10, AGP 9.3.3, Kotlin Compose 플러그인 2.2.10
 - 촬영 당시 debug APK와 설치본의 SHA-256이 각 단계에서 일치했다. 1단계는 `0ce00e363015af5b6364746dc94036c5fa7ac328c50f66ed8574d5428141623e`, 2단계는 `49a3eb75ca06917c9a785ea5a64709300ea043f0450180cfa41819125d8da88e`다.
 
 이 구간에서는 기기 스피커의 음향 출력, 장시간 재생, 강제 종료 복원, 실기기와 별도 학습자의 실행을 확인하지 않았다. [재생 이벤트](https://developer.android.com/media/media3/exoplayer/listening-to-player-events), [백그라운드 재생](https://developer.android.com/media/media3/session/background-playback), [컨트롤러 연결과 해제](https://developer.android.com/media/media3/session/connect-to-media-app), [서비스 유형](https://developer.android.com/develop/background-work/services/fgs/service-types), [오디오 포커스](https://developer.android.com/media/optimize/audio-focus)를 원고와 대조했다.
+
+## P10.3 시스템 카드에서 복귀
+
+[3단계 원고](../../book/content/01-실습/11-음악%20플레이어/03-시스템%20제어.md) · [시스템 카드](../../book/assets/p10-card.jpg) · [복귀 화면](../../book/assets/p10-paused.jpg) · [영상](../../media/p10-system.mp4) · [한국어 자막](../../media/p10-system.vtt)
+
+2단계에 계측 검사를 추가했다. 처음에는 컨트롤러에서 재생이 시작된 직후 화면이 갱신되기 전에 정지를 요청해 제목 확인에 실패했다. 실제 카드에 두 번째 곡과 재생 중이 표시된 다음 시스템 미디어 키로 일시정지를 보내자 정지 확인까지 통과했고 컨트롤러의 화면 복귀 대상이 null이라 실패했다. [3단계 서비스](../../book/practice/p10/solution/steps/03/MusicService.kt)를 적용한 뒤 [계측 검사](../../book/practice/p10/solution/app/src/androidTest/java/org/androidatlas/music/SystemControlTest.kt)가 통과했다.
+
+별도 실행에서 에뮬레이터의 알림창을 내리고 미디어 카드 일시정지와 제목을 차례로 눌렀다. 20:19:31.120에 세션 93876c59는 hill 2493ms에서 화면과 분리됐다. 20:19:35.691에 playing=false가 됐다. 시스템의 media_session에는 여름 언덕과 PAUSED, 위치 6825ms가 표시됐다. 20:19:38.148에 다시 연결한 컨트롤러는 같은 세션의 hill 7042ms와 playing=false를 돌려줬고 화면에 00:07이 남았다. 두 위치 값에는 217ms 차이가 있어 밀리초 일치를 판정 기준으로 사용하지 않았다. 처음 녹화에서 앱 복귀가 끝까지 보이지 않아 전환을 기다린 뒤 다시 촬영했다.
+
+## P10.4 포커스 상실과 종료
+
+[4단계 원고](../../book/content/01-실습/11-음악%20플레이어/04-포커스와%20종료.md) · [포커스 상실 영상](../../media/p10-loss.mp4)과 [자막](../../media/p10-loss.vtt) · [시스템 제어와 종료 영상](../../media/p10-end.mp4)과 [자막](../../media/p10-end.vtt)
+
+| 실행 | 관찰한 결과 |
+|---|---|
+| 포커스 처리를 맡기기 전 | 다른 앱이 GAIN을 획득한 뒤에도 재연결한 hill은 7682ms에서 playing=true여서 정지 검사가 실패했다. |
+| ExoPlayer에 처리를 맡긴 뒤 | 재검사에서 focus loss와 ready=false를 기록하고 4140ms에 멈췄다. 별도 촬영에서 dumpsys audio의 포커스 보유자가 org.androidatlas.music에서 org.androidatlas.focus로 바뀌었다. [FocusLab](../../book/assets/p10-focus.jpg)의 획득 표시와 세션 83b0b8bd의 변경 사유를 대조했다. 반납 후 [같은 곡의 5초](../../book/assets/p10-stop.jpg)가 보였다. |
+| 재생 중 종료 | 버튼 추가 전에는 종료 위치를 눌러도 해제 기록이 없었다. 추가한 뒤 세션 1a5e1f93에서 재생 중 버튼을 누르자 20:21:23.261과 .264에 각각 플레이어와 세션 해제를 기록했다. |
+| 홈 → 카드 일시정지 → 복귀 → 종료 | 첫 녹화는 홈 화면이 보이기 전에 끝나 재촬영했다. 20:24:21.693에 분리한 세션 5a7d7394의 hill 2777ms가 20:24:29.462에 7803ms로 돌아왔다. 정지 상태를 읽고 종료했다. 20:24:34.417에 player=185808655, .475에 같은 세션의 해제 호출이 끝났다. 이 실행에서 create 한 번, attach 두 번을 기록했다. adb로 조회한 앱 서비스는 (nothing), 시스템 세션은 0개였다. |
+
+## 출판본 재현과 검증 범위
+
+- macOS에서 1·2단계와 같은 JBR·Gradle·Media3·SDK 구성으로 빌드했다. [FocusLab](../../book/practice/p10/solution/focus/)은 compile SDK 36, min 26, target 36으로 만든 별도 앱이다. 3단계 촬영 APK의 SHA-256은 `af1add873652ab5a06cd25b12d8801fbc00a7f282322ec5ecdd7704e5c919bb1`, 4단계는 `273b4306118f2882505d239a570fc93677be841690a1499fe7e8359b4ceb3ef9`다. 각각 설치본과 일치했다. 녹화 기기는 AtlasPhone API 36.1, 1080×2400 에뮬레이터다.
+- 3·4단계 사진은 기기 화면에서 관련 영역을 잘랐다. 무음 화면 녹화를 540×1200, 20fps로 줄였다. 시스템 제어는 17초로 자르고 포커스와 종료는 마지막 화면을 연장해 각각 16초, 19초로 맞췄다. 외장 작업 폴더의 `evidence/p10/compose/p10-3`과 `p10-4`에 원본 및 배포 파일 해시와 관찰 내용을 기록했다.
+- 로컬 HTTP로 시작 ZIP과 완성 ZIP을 내려받아 원본 38개, 54개 파일과 비교하고 Wrapper 실행 권한을 확인했다. 두 ZIP에서 debug APK를 빌드했다. 별도로 시작본에 Atlas가 컴파일한 16개 코드 인용을 순서대로 대조·적용하고 설정에서 모듈을 추가했다. 시작본에서 그대로 사용하는 Playlist도 포함한 인용 수다. 단계 보관본과 완성본 전용 계측 검사 2개를 뺀 45개 입력 파일이 일치했다. 재구성본과 완성본의 음악 앱 APK 해시는 모두 `88eea536614b049ba728b79f37b4a3ce14bc8748f73f4ad6b26faf9607383c72`였다.
+- 재구성본의 재연결 검사 1개와 완성본의 곡 전환·재연결·시스템 제어 계측 검사 3개가 통과했다. 로컬 JVM 검사에는 소스가 없다. 완성본 설치 후 두 번째 곡을 고르고 실제 홈으로 이동했다. 20:27:11.285에 세션 ca2be69b의 hill 1893ms에서 연결을 놓고 20:27:15.488에 hill 6096ms로 다시 연결했다. 직후 화면에 같은 세션의 여름 언덕 00:07, 재생 중이 표시됐다.
+- Chrome과 Playwright CLI로 첫 절의 전체 진행 영상과 0:00, 0:10, 0:25, 0:42의 실습 주소를 확인했다. 3단계를 선택하고 재생 속도를 높여 4단계의 두 장면까지 영상과 자막이 바뀌는지, 접었을 때 멈추는지 확인했다. 3단계에서 알림 지식으로 이동한 후 응용 링크로 돌아왔다.
+- [오디오 포커스](https://developer.android.com/media/optimize/audio-focus), [세션 복귀 대상](https://developer.android.com/reference/androidx/media3/session/MediaSession.Builder), [알림 채널](https://developer.android.com/develop/ui/views/notifications/channels), [PendingIntent](https://developer.android.com/reference/android/app/PendingIntent)와 대조했다. FocusLab은 포커스 획득·반납만 한다. 실기기의 음향, 전화 수신·일시 포커스·음량 감소, IDE 실행 버튼, 장기 실행 중 시스템의 서비스 종료는 확인하지 않았다.

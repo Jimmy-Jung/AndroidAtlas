@@ -11,9 +11,32 @@
       "title": "홈에서 돌아온 뒤 세션 번호 읽기",
       "seconds": 15,
       "note": "여름 언덕을 듣다가 홈으로 나갑니다. 돌아온 뒤 세션 번호와 진행된 위치를 대조하세요."
+    },
+    "p10-system": {
+      "title": "멈춘 카드에서 같은 곡 다시 읽기",
+      "seconds": 17,
+      "note": "홈에서 일시정지하고 곡명을 누릅니다. 앱의 버튼과 시간을 확인하세요."
+    },
+    "p10-loss": {
+      "title": "FocusLab에서 포커스를 가져가면",
+      "seconds": 16,
+      "note": "포커스를 얻은 뒤 반납하고 음악 앱의 시간을 읽습니다."
+    },
+    "p10-end": {
+      "title": "시스템에서 멈춘 곡을 앱에서 종료하기",
+      "seconds": 19,
+      "note": "일시정지와 복귀 뒤 재생 종료를 누릅니다. 해제 기록은 본문에서 대조하세요."
     }
   },
   "files": {
+    "book/assets/p10-card.jpg": {
+      "bytes": 89645,
+      "sha256": "efe2420a7c80dd16bbfbeb8c0f561074c13bfd12a30725c73d2cc93bd2a1648b"
+    },
+    "book/assets/p10-focus.jpg": {
+      "bytes": 56871,
+      "sha256": "e9334d2ce0b595d0c8c3b69d3335126f0234111de389643fdcabb8d7b393bf30"
+    },
     "book/assets/p10-hill.jpg": {
       "bytes": 87180,
       "sha256": "2275dc5724b2e8c4ab2b44fd84a82676173b09148b0c5b00abfd2c8d98d06fc0"
@@ -22,6 +45,10 @@
       "bytes": 88606,
       "sha256": "5fd8d2281cbdcb3017bb7d3c71ee5c750c56ec6df07ca6b5a193e0660115eb4e"
     },
+    "book/assets/p10-paused.jpg": {
+      "bytes": 124817,
+      "sha256": "5ec6465eb3cf1b7553136783b157ee44996eb4687e120c22108e1860bb2c1f22"
+    },
     "book/assets/p10-pier.jpg": {
       "bytes": 87035,
       "sha256": "5c0025ab4b30ea004760b9ce1595b2e097ec0079fc8c53ef39a3c97e3a0cc684"
@@ -29,6 +56,10 @@
     "book/assets/p10-return.jpg": {
       "bytes": 88652,
       "sha256": "2003646f8d7d311392d069fb72fd1dd04c2a55b5149eb1202316e29a9363ad50"
+    },
+    "book/assets/p10-stop.jpg": {
+      "bytes": 130996,
+      "sha256": "52c70be9e8b800d4f0c3dfda69a5626c1d8234b1692ff804fce84dcfbcdeb53a"
     },
     "book/practice/p10/solution/.gitignore": {
       "bytes": 225,
@@ -54,6 +85,10 @@
       "bytes": 1648,
       "sha256": "7b54ed92feb75becccfd6ecdf711e2d7b117fc915295ecf85bbf824b83cd2b2a"
     },
+    "book/practice/p10/solution/app/src/androidTest/java/org/androidatlas/music/SystemControlTest.kt": {
+      "bytes": 2338,
+      "sha256": "3d54e31f4693e8cb49f06356de63d716f21a6942a5714d01ac5d5ff923d48932"
+    },
     "book/practice/p10/solution/app/src/main/AndroidManifest.xml": {
       "bytes": 1540,
       "sha256": "ad98c7742855d732dd7efd5f50ca75596bde99dd13840b43acf4abd781f18c58"
@@ -67,20 +102,20 @@
       "sha256": "55bbda8f8600181cad45780a6f5b3e1117afa44a5ab278b66e78b9a71106fe2a"
     },
     "book/practice/p10/solution/app/src/main/java/org/androidatlas/music/MainActivity.kt": {
-      "bytes": 2426,
-      "sha256": "51d5c113bde6b7fea75949ffd096142a800d463d398492ecaef7fc7a818c9b8c"
+      "bytes": 2655,
+      "sha256": "7220bd330ee213f243917f2bdb7ea822f7d926af73b3d710d2822f9cc4b74d39"
     },
     "book/practice/p10/solution/app/src/main/java/org/androidatlas/music/MusicScreen.kt": {
-      "bytes": 3801,
-      "sha256": "2000b9931408490b801e14146dc7bb19db25410b59670a0d00d2aa2ccf0c9a2d"
+      "bytes": 3958,
+      "sha256": "5ff039f336172738f4a2e82ed532556e9b4666389d495ebf8fc95052971e5936"
     },
     "book/practice/p10/solution/app/src/main/java/org/androidatlas/music/MusicService.kt": {
-      "bytes": 1427,
-      "sha256": "51a8e97b290702aca1d5c263d372e0ce64538b7cbe5fab3963712cd5b03fe85d"
+      "bytes": 2254,
+      "sha256": "3920fd61e404384a0e5594a07c2f3a4d268d577f4f9600922953c894886544b0"
     },
     "book/practice/p10/solution/app/src/main/java/org/androidatlas/music/Playback.kt": {
-      "bytes": 613,
-      "sha256": "c7b5c212b491152eabf16b0aa799cd19c760546cc30e7d8627ffdb4bd2094b20"
+      "bytes": 867,
+      "sha256": "1eaffe88c36bf9b35095d84d6226ff374f2ae975329cb4489671f6d7ed39c9f8"
     },
     "book/practice/p10/solution/app/src/main/java/org/androidatlas/music/Playlist.kt": {
       "bytes": 238,
@@ -170,6 +205,22 @@
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
     },
+    "book/practice/p10/solution/focus/build.gradle.kts": {
+      "bytes": 278,
+      "sha256": "2a2d40b29f94809e64a79c76cbe09e16fb8315e61532fb9375f9a94f903c666c"
+    },
+    "book/practice/p10/solution/focus/src/main/AndroidManifest.xml": {
+      "bytes": 579,
+      "sha256": "5a37d8b98753ca36b156f39199e97fd7e26c9906bc8d31b5e54323d2b75873f3"
+    },
+    "book/practice/p10/solution/focus/src/main/java/org/androidatlas/focus/FocusActivity.kt": {
+      "bytes": 2303,
+      "sha256": "01054f9c0de62be28b6b00ef180db540e59c77bf6cb592c7ed7146a39c27b91f"
+    },
+    "book/practice/p10/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
     "book/practice/p10/solution/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -186,10 +237,6 @@
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
     },
-    "book/practice/p10/solution/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
-    },
     "book/practice/p10/solution/gradlew": {
       "bytes": 8728,
       "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
@@ -199,8 +246,8 @@
       "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
     },
     "book/practice/p10/solution/settings.gradle.kts": {
-      "bytes": 619,
-      "sha256": "f7007264243a9acbc258a70414fb7d0787964b30382ff5815cc709371b25f2bb"
+      "bytes": 637,
+      "sha256": "c400bad192c3fe2d0da629c92da7033ff5e0eef9abdc46b59c99a20dfeebb08c"
     },
     "book/practice/p10/solution/steps/01/MainActivity.kt": {
       "bytes": 679,
@@ -225,6 +272,10 @@
     "book/practice/p10/solution/steps/02/MusicService.kt": {
       "bytes": 1427,
       "sha256": "51a8e97b290702aca1d5c263d372e0ce64538b7cbe5fab3963712cd5b03fe85d"
+    },
+    "book/practice/p10/solution/steps/03/MusicService.kt": {
+      "bytes": 1822,
+      "sha256": "66b57c00208eb36177a7c77871c4a4a65be3d181fa6ad8f1a018ea313350d2db"
     },
     "book/practice/p10/starter/.gitignore": {
       "bytes": 225,
@@ -346,6 +397,10 @@
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
     },
+    "book/practice/p10/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
     "book/practice/p10/starter/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -362,10 +417,6 @@
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
     },
-    "book/practice/p10/starter/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
-    },
     "book/practice/p10/starter/gradlew": {
       "bytes": 8728,
       "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
@@ -378,6 +429,14 @@
       "bytes": 619,
       "sha256": "f7007264243a9acbc258a70414fb7d0787964b30382ff5815cc709371b25f2bb"
     },
+    "media/p10-end.mp4": {
+      "bytes": 390181,
+      "sha256": "50b59235fcf899e31897db48c1239d87afaa4259d7efeae957244e8184053908"
+    },
+    "media/p10-end.vtt": {
+      "bytes": 557,
+      "sha256": "a3052fc9adfdd9458ccc91813075faa489e56859fb1db2361d4e9f7603b9a0c2"
+    },
     "media/p10-home.mp4": {
       "bytes": 270994,
       "sha256": "14704c217ef2ebfb8fd2340152871ab5fb24d5be3eaf6b3c71a79fee66b1c255"
@@ -385,6 +444,22 @@
     "media/p10-home.vtt": {
       "bytes": 488,
       "sha256": "8b15e4da5275a34cea55dbd9b3c3fe34340556d0c00796e8966a5c2d1bc3a74f"
+    },
+    "media/p10-loss.mp4": {
+      "bytes": 231681,
+      "sha256": "faebe018760a746704eadb1223a2bbbbd806b19e5af705e7b1e5d43ddaa6bb81"
+    },
+    "media/p10-loss.vtt": {
+      "bytes": 554,
+      "sha256": "8ed5c527d1550584b7eb94ff7efc77d366ee96954d96fbf1da7b1fd8d16a0cf5"
+    },
+    "media/p10-system.mp4": {
+      "bytes": 291738,
+      "sha256": "f2c6f477523279cf4f608bbc52f8e47f834633c1cd88f4e11cf370759ba5cef9"
+    },
+    "media/p10-system.vtt": {
+      "bytes": 559,
+      "sha256": "ccdcae83116e722edf88b829fc776f55f6121b7f80ad087404a4d1065aaaf885"
     },
     "media/p10-tracks.mp4": {
       "bytes": 48169,

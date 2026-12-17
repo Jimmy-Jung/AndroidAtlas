@@ -34,7 +34,7 @@ private class Reading(player: Player) {
 }
 
 @Composable
-fun MusicScreen(player: Player, owner: String) {
+fun MusicScreen(player: Player, owner: String, end: () -> Unit) {
     var now by remember(player) { mutableStateOf(Reading(player)) }
     LaunchedEffect(player) {
         while (true) {
@@ -82,6 +82,9 @@ fun MusicScreen(player: Player, owner: String) {
                     }, modifier = Modifier.fillMaxWidth()) {
                         Text("0${index + 1}   ${song.title}")
                     }
+                }
+                TextButton(onClick = end, modifier = Modifier.fillMaxWidth()) {
+                    Text("재생 종료")
                 }
             }
         }
