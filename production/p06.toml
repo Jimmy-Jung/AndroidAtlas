@@ -1,0 +1,30 @@
+# JunyoungJung · 2026-12-17
+project = "p06"
+folder = "WonLedger"
+package = "org.androidatlas.ledger"
+variant = "compose"
+title = "가계부"
+goal = "원 단위 지출을 기록하고 월 합계와 저장한 거래를 대조한다."
+challenge = "월말 지출을 지워도 다음 달 첫날의 합계가 유지되는지 확인한다."
+
+[[steps]]
+id = "p06-1"
+title = "영수증 두 장을 원 단위로 저장하기"
+topics = ["v03-3"]
+start = "지출 입력란의 숫자를 미리 볼 수 있고 저장 내역은 비어 있다."
+actions = ["빈칸과 0원 저장 시도", "12월 30일에 1000 입력 후 저장", "12월 31일에 2000 입력 후 저장"]
+expect = "빈칸과 0원은 거절되고 1번과 2번만 저장된다."
+recovery = "금액 변환 결과와 insert를 호출하는 위치를 살핀다."
+shots = [{id="p06-invalid",surface="emulator",label="0원 안내와 빈 목록"}, {id="p06-pair",surface="emulator",label="날짜별 지출 두 건"}]
+clips = [{id="p06-entry",surface="emulator",label="두 번 거절한 뒤 두 건 저장"}]
+
+[[steps]]
+id = "p06-2"
+title = "새해 첫날의 지출을 따로 합산하기"
+topics = ["v11-3"]
+start = "2026년 12월에 1,000원과 2,000원이 저장돼 있다."
+actions = ["두 거래를 다시 열어 3,000원 확인", "새해 첫날에 700원 저장", "12월로 복귀", "앱 재실행 후 저장한 행 대조"]
+expect = "12월은 2건 3,000원이고 1월은 1건 700원이다."
+recovery = "조회 시작과 끝의 부등호, 결과를 받아 합산하는 위치를 확인한다."
+shots = [{id="p06-december",surface="emulator",label="재실행 후 12월 두 건의 합계"}, {id="p06-january",surface="emulator",label="1월 1일 거래 한 건"}, {id="p06-return",surface="emulator",label="12월에 남은 1번과 2번"}]
+clips = [{id="p06-month",surface="emulator",label="새해 지출을 기록한 뒤 12월로 복귀"}]
