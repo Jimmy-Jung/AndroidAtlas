@@ -11,9 +11,31 @@
       "title": "재실행과 파일 읽기 실패에서 다시 선택까지",
       "seconds": 22,
       "note": "앱을 닫은 사이 터미널에서 보관본만 0바이트로 만들었습니다. 새 사진을 고른 직후와 다시 열었을 때 문구를 비교하세요."
+    },
+    "p09-draw": {
+      "title": "직접 그은 선과 기준 획 되돌리기",
+      "seconds": 16,
+      "note": "손가락으로 그은 선을 지우고 기준 획을 두 번 누릅니다. 다음 취소가 어디까지 지우는지 보세요."
+    },
+    "p09-restore": {
+      "title": "화면 크기를 바꿔 다시 연 해와 경계",
+      "seconds": 16,
+      "note": "독립 과제를 적용한 화면입니다. 두 획 중 하나를 취소한 뒤 앱을 종료하고 표시 크기를 바꿉니다. 재실행 후 남은 한 획도 지웁니다."
     }
   },
   "files": {
+    "book/assets/p09-after.jpg": {
+      "bytes": 118164,
+      "sha256": "1182c858fbd269dbee9fcea76d177fd9b0e986f98090acbbc5805cea953a3963"
+    },
+    "book/assets/p09-before.jpg": {
+      "bytes": 146601,
+      "sha256": "5f66db81e8757e7b67f68d7bad8767b30cfcb41147dbb94c0c398b6117fc70dc"
+    },
+    "book/assets/p09-both.jpg": {
+      "bytes": 144735,
+      "sha256": "e295f0598c9a79f4200b8d5680a6748934a815759aae1368b40c010f04029846"
+    },
     "book/assets/p09-broken.jpg": {
       "bytes": 102878,
       "sha256": "269ca49f5df541ec6adb820a6dcd58f8e8be92d4fc42e7577f15ede7084c69a6"
@@ -26,13 +48,29 @@
       "bytes": 122564,
       "sha256": "d0a88d96788205a2e3cb4cbfcc4f70fe2465d8045d46ac8eefdf28517f5b33ab"
     },
+    "book/assets/p09-empty.jpg": {
+      "bytes": 104702,
+      "sha256": "ecc93efa3f1a94ec3a786ad0e6aa1cb2cc2b19f6acdccf494ca9969795996d9d"
+    },
     "book/assets/p09-fixed.jpg": {
       "bytes": 121413,
       "sha256": "9609ebc83bcd0645cb785b176be0991a8c9e7da3a1f231b8af908632fdaed128"
     },
+    "book/assets/p09-lost.jpg": {
+      "bytes": 135476,
+      "sha256": "cfcc7d36f1d7c6e9ab9ff4eae87d82b976beec001ef1e9b7e31beae182122cfb"
+    },
+    "book/assets/p09-one.jpg": {
+      "bytes": 147076,
+      "sha256": "27c55a7b1cdf19dfbe28f61a975e1ed4807a703ff07d82a871e45d753902cd92"
+    },
     "book/assets/p09-restored.jpg": {
       "bytes": 123778,
       "sha256": "2310aa800cb1c4f0651875fb3b1fc976e0aa93c1d455dcf953329934f555485c"
+    },
+    "book/assets/p09-two.jpg": {
+      "bytes": 142151,
+      "sha256": "046f4c6533493c01e9a06809bc7eaa3b0687e38633896fc2b85520038b90972f"
     },
     "book/practice/p09/solution/.gitignore": {
       "bytes": 225,
@@ -50,17 +88,37 @@
       "bytes": 1058,
       "sha256": "c6c9d0206b8fecce0941e06db617ce69ae2d18954a0d570f1dab5c0c51c47bb5"
     },
+    "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Bounds.kt": {
+      "bytes": 387,
+      "sha256": "e42a96a13cbf2af8184936f4ac551754e82f96e541cc3e6f6d21f2eeaa7ba713"
+    },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Diary.kt": {
       "bytes": 750,
       "sha256": "33b1b39895b40ca549013f4cab49f804d1b89734bef9a584e098c56d5e710cc7"
     },
+    "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Drawing.kt": {
+      "bytes": 2845,
+      "sha256": "ee261a6fc63c761032d3359067229fbf4ca6f24cdda0c1ac25dac3594aa4717b"
+    },
+    "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Fit.kt": {
+      "bytes": 604,
+      "sha256": "f9aa3f397c33a8a3ffe220a4ba759d1985ce72dc0adb5401f34d46fdacd1d7d3"
+    },
+    "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Ink.kt": {
+      "bytes": 410,
+      "sha256": "c9df39e59d34e219c5d2ef04b2c4e91da132e16e44491191374cbcd2571f972c"
+    },
+    "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/InkFile.kt": {
+      "bytes": 1707,
+      "sha256": "0fbecdfc5403bfc0ff71295072b48145e8213c3b0883b27c4ebabe93caf08e92"
+    },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/MainActivity.kt": {
-      "bytes": 2499,
-      "sha256": "1c1e76e0603c583b515a79322df5e449eede3064bdf94c9d53794efcc5fc0ec8"
+      "bytes": 3165,
+      "sha256": "8c66efe2b2e185b5d15775c99f76ee8f8ea9d31508b01e6f2e4296e7bcacad98"
     },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/PhotoModel.kt": {
-      "bytes": 1826,
-      "sha256": "36ef4d6377941e7113ab72d7a74ca8e43f353c2b4555339eebdba2d5e36f7cd4"
+      "bytes": 2910,
+      "sha256": "aa4bf8b5ff81c74e48d08b528866a0f7adaebb85e603722c7e968f43bd8bf006"
     },
     "book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/PhotoReader.kt": {
       "bytes": 606,
@@ -150,9 +208,21 @@
       "bytes": 551,
       "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
     },
+    "book/practice/p09/solution/app/src/test/java/org/androidatlas/diary/BoundsTest.kt": {
+      "bytes": 434,
+      "sha256": "e3e94ae4832c38536f6852de640c674c07d108b615fc91bc8a4af5ad6f93d099"
+    },
     "book/practice/p09/solution/app/src/test/java/org/androidatlas/diary/DiaryTest.kt": {
       "bytes": 1362,
       "sha256": "3758a0464defc2c7db0c0f9fa4c4d913b702b93a01f156907b4e088699a7e341"
+    },
+    "book/practice/p09/solution/app/src/test/java/org/androidatlas/diary/InkFileTest.kt": {
+      "bytes": 665,
+      "sha256": "1e3f51247dca1eafc1a226107dbc2788d54b4a0bc4f829e88c3a99611ceadf51"
+    },
+    "book/practice/p09/solution/app/src/test/java/org/androidatlas/diary/InkTest.kt": {
+      "bytes": 731,
+      "sha256": "134392e6558d1f5cbf8b97365b61b97a53a33a8826beaa5a811975cba0ec719f"
     },
     "book/practice/p09/solution/atlas-boat.png": {
       "bytes": 28768,
@@ -161,6 +231,10 @@
     "book/practice/p09/solution/build.gradle.kts": {
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p09/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
     },
     "book/practice/p09/solution/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
@@ -177,10 +251,6 @@
     "book/practice/p09/solution/gradle/wrapper/gradle-wrapper.properties": {
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
-    },
-    "book/practice/p09/solution/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
     },
     "book/practice/p09/solution/gradlew": {
       "bytes": 8728,
@@ -314,6 +384,10 @@
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
     },
+    "book/practice/p09/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
     "book/practice/p09/starter/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -329,10 +403,6 @@
     "book/practice/p09/starter/gradle/wrapper/gradle-wrapper.properties": {
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
-    },
-    "book/practice/p09/starter/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
     },
     "book/practice/p09/starter/gradlew": {
       "bytes": 8728,
@@ -370,6 +440,42 @@
       "bytes": 517,
       "sha256": "23ee89ae49350e0f8958aa2412866541bb26a17d32361fbf266a9fd771f570bc"
     },
+    "book/practice/p09/starter/steps/p09-3/Drawing.kt": {
+      "bytes": 2470,
+      "sha256": "3b2d4f4cd22d9e301a62aaf1915069ddff93aed1bb1c4b56b5804de2eda7c18c"
+    },
+    "book/practice/p09/starter/steps/p09-3/Fit.kt": {
+      "bytes": 604,
+      "sha256": "f9aa3f397c33a8a3ffe220a4ba759d1985ce72dc0adb5401f34d46fdacd1d7d3"
+    },
+    "book/practice/p09/starter/steps/p09-3/Ink.kt": {
+      "bytes": 410,
+      "sha256": "c9df39e59d34e219c5d2ef04b2c4e91da132e16e44491191374cbcd2571f972c"
+    },
+    "book/practice/p09/starter/steps/p09-3/InkTest.kt": {
+      "bytes": 731,
+      "sha256": "134392e6558d1f5cbf8b97365b61b97a53a33a8826beaa5a811975cba0ec719f"
+    },
+    "book/practice/p09/starter/steps/p09-3/MainActivity.kt": {
+      "bytes": 3344,
+      "sha256": "eaf1add51f0694b53e0407caef1148f7bf6b75407a4053f33f7f106bfb8ff87e"
+    },
+    "book/practice/p09/starter/steps/p09-4/InkFile.kt": {
+      "bytes": 1707,
+      "sha256": "0fbecdfc5403bfc0ff71295072b48145e8213c3b0883b27c4ebabe93caf08e92"
+    },
+    "book/practice/p09/starter/steps/p09-4/InkFileTest.kt": {
+      "bytes": 665,
+      "sha256": "1e3f51247dca1eafc1a226107dbc2788d54b4a0bc4f829e88c3a99611ceadf51"
+    },
+    "book/practice/p09/starter/steps/p09-4/MainActivity.kt": {
+      "bytes": 3165,
+      "sha256": "8c66efe2b2e185b5d15775c99f76ee8f8ea9d31508b01e6f2e4296e7bcacad98"
+    },
+    "book/practice/p09/starter/steps/p09-4/PhotoModel.kt": {
+      "bytes": 2910,
+      "sha256": "aa4bf8b5ff81c74e48d08b528866a0f7adaebb85e603722c7e968f43bd8bf006"
+    },
     "media/p09-choose.mp4": {
       "bytes": 274026,
       "sha256": "94081f5c1a526c21d2c5f10bd4a362efa2fb987806e419f2238badf4d93625bd"
@@ -378,6 +484,14 @@
       "bytes": 483,
       "sha256": "2d72e8d83ed222a07a0c4f9d6ff019629a4e554266a8420d41a11f717ad11be7"
     },
+    "media/p09-draw.mp4": {
+      "bytes": 121491,
+      "sha256": "da9363d02b652e1c6cf6c967433f8797dd6bd7ef6c13d2a2083504987f9b696a"
+    },
+    "media/p09-draw.vtt": {
+      "bytes": 591,
+      "sha256": "ed5ba35e1b4f770ad33b0d0858996d8cfa63de567a08857c504b0f87208a5d26"
+    },
     "media/p09-keep.mp4": {
       "bytes": 1005211,
       "sha256": "f20ed2c3f4a7321901e8f64b4dfaf152e23b5e7004ee8dbe4e5780f4987ab5f0"
@@ -385,6 +499,14 @@
     "media/p09-keep.vtt": {
       "bytes": 868,
       "sha256": "bf48b5795c37c9adc2b5d1158edfb8ca6f24dc253f1fbb08125a59957a8e2361"
+    },
+    "media/p09-restore.mp4": {
+      "bytes": 478400,
+      "sha256": "7e38187061870c8750aed908dd6d566616d6b0ff20520955d5df6790386380f9"
+    },
+    "media/p09-restore.vtt": {
+      "bytes": 703,
+      "sha256": "c20c156ccdcef1971a9c33f719349a33160e40f26a3d1044264c4ec8a295f624"
     }
   }
 }

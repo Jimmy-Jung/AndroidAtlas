@@ -7,7 +7,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
 
-fun Lesson.item(): MediaItem {
+fun Lesson.item(delayed: Boolean = false): MediaItem {
     val track = MediaItem.SubtitleConfiguration.Builder(Uri.parse(subtitle))
         .setMimeType(MimeTypes.TEXT_VTT)
         .setLanguage("ko")
@@ -15,7 +15,7 @@ fun Lesson.item(): MediaItem {
         .build()
     return MediaItem.Builder()
         .setMediaId(name)
-        .setUri(video)
+        .setUri(if (delayed) "http://127.0.0.1:18116/$stem.mp4" else video)
         .setSubtitleConfigurations(listOf(track))
         .build()
 }
@@ -24,20 +24,23 @@ data class Playback(
     val state: String,
     val caption: String,
     val wantsPlay: Boolean,
-    val ready: Boolean
+    val canToggle: Boolean
 )
 
+fun describe(state: Int, wantsPlay: Boolean, playing: Boolean): String = when {
+    state == Player.STATE_ENDED -> "재생 완료"
+    state == Player.STATE_BUFFERING ->
+        if (wantsPlay) "버퍼링 중 · 재생 요청" else "버퍼링 중 · 일시정지 요청"
+    state != Player.STATE_READY -> "준비 중"
+    playing -> "재생 중"
+    wantsPlay -> "재생 대기 중"
+    else -> "일시정지 상태"
+}
+
 fun Player.readPlayback(): Playback {
-    val ready = playbackState == Player.STATE_READY
-    val state = when {
-        playerError != null -> "파일을 열 수 없습니다"
-        playbackState == Player.STATE_ENDED -> "재생 완료"
-        playbackState == Player.STATE_BUFFERING -> "버퍼링 중"
-        !ready -> "준비 중"
-        isPlaying -> "재생 중"
-        playWhenReady -> "재생 대기 중"
-        else -> "일시정지 상태"
-    }
+    val state = if (playerError != null) "파일을 열 수 없습니다"
+        else describe(playbackState, playWhenReady, isPlaying)
     val caption = currentCues.cues.joinToString("\n") { it.text.toString() }
-    return Playback(state, caption, playWhenReady, ready)
+    val canToggle = playbackState == Player.STATE_READY || playbackState == Player.STATE_BUFFERING
+    return Playback(state, caption, playWhenReady, canToggle)
 }
