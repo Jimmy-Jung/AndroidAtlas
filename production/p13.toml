@@ -50,3 +50,14 @@ expect = "B에는 B의 답만 보인다. A의 첫 답은 4번까지 한 번씩 �
 recovery = "이벤트에서 화면 B와 A1 수신 2 순서를 비교하고, 재연결 직전의 강의와 턴, 마지막 연속 순번을 확인한다."
 shots = [{id="p13-delay",surface="emulator",label="B 화면에 도착한 A 이벤트와 비어 있는 B 대화"},{id="p13-answer",surface="emulator",label="B의 답과 두 강의의 이벤트 순서"},{id="p13-stopped",surface="emulator",label="재실행 후 A에서 복구된 첫 답과 중지한 다음 턴"}]
 clips = [{id="p13-dialogue",surface="emulator",label="A의 지연 수신과 B의 질문, A의 재연결과 중지 후 재실행"}]
+
+[[steps]]
+id = "p13-5"
+title = "저장소 교체와 회귀 검사"
+topics = ["v15-4", "v15-5", "v18-5"]
+start = "4단계까지 구현한 앱에 검사 전용 저장소를 연결한다. 검사마다 강의와 기록은 비어 있다."
+actions = ["목록과 진도, 필기와 질문을 로컬과 가짜 저장소에서 대조", "A의 3번 응답을 늦춘 뒤 쓰기 차단", "쓰기를 허용하고 선택 B에 A 패널 연결", "패널을 선택한 강의에 다시 연결"]
+expect = "두 저장소의 결과가 같다. 시간 초과와 쓰기 실패 때는 2번이 남는다. 복구 뒤에는 A의 3번이 기록되고 B의 대화가 비어 있다."
+recovery = "응답 순번, 파일에서 다시 읽은 순번, 선택한 강의와 질문 제목을 차례로 비교하고 처음 어긋난 조건만 되돌린다."
+shots = [{id="p13-timeout",surface="emulator",label="두 저장소의 초기 기록 일치와 응답 시간 초과"},{id="p13-write",surface="emulator",label="3번 수신 후 쓰기 실패와 다시 읽기 버튼"},{id="p13-wrong",surface="emulator",label="B를 선택한 상태에서 A가 표시된 질문 패널"},{id="p13-recovered",surface="emulator",label="복구 후 B의 빈 질문과 A의 3번 수신 이벤트"}]
+clips = [{id="p13-replay",surface="emulator",label="자동 검사로 통신, 저장, 화면 오류를 차례로 주입하고 같은 턴에서 복구하기"}]
