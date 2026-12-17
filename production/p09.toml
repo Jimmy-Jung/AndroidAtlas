@@ -1,0 +1,30 @@
+# JunyoungJung · 2026-12-17
+project = "p09"
+folder = "PhotoDiary"
+package = "org.androidatlas.diary"
+variant = "compose"
+title = "사진 일기"
+goal = "취소해도 사진을 유지하고, 다시 열었을 때 보관한 사진과 그 위의 선을 복원한다."
+challenge = "Kotlin으로 남은 획의 경계 사각형을 구하고 마지막 획을 지우면 사각형도 숨긴다."
+
+[[steps]]
+id = "p09-1"
+title = "사진을 바꾸려다 취소하면"
+topics = ["v06-3","v14-1"]
+start = "배 사진을 고른 뒤 다시 선택하고 취소하면 시작본의 사진 칸이 빈다."
+actions = ["학습용 배 사진을 기기에 넣기","취소했을 때 비어 있는 칸 확인","Diary.pick에서 기존 사진 유지","다시 선택을 누르고 뒤로 가기"]
+expect = "취소 안내 아래에 해와 두 돛이 남는다."
+recovery = "사진 칸이 비면 null을 받은 분기에서 새 Diary를 만들었는지 확인한다."
+shots = [{id="p09-bug",surface="emulator",label="시작본에서 취소하자 빈 사진 칸이 된 화면"},{id="p09-cancel",surface="emulator",label="수정 후 취소해도 배 사진이 남은 화면"}]
+clips = [{id="p09-choose",surface="emulator",label="첫 선택과 다음 선택 취소를 한 화면에서 비교"}]
+
+[[steps]]
+id = "p09-2"
+title = "사진을 보관하고 손상된 파일 교체하기"
+topics = ["v11-1"]
+start = "일기 화면에 사진이 보이지만 앱을 종료하면 사라진다."
+actions = ["별도 파일을 쓴 뒤 보관본 교체","앱을 강제 종료하고 다시 열기","보관본을 0바이트로 만들어 읽기 실패 재현","원본을 다시 선택하고 재실행"]
+expect = "보관본이 열리고 손상 시 안내와 다시 선택 버튼이 나타난다. 재선택 뒤 다시 열면 사진이 복구된다."
+recovery = "실패를 재현하지 못하면 앱이 종료됐는지, 실습용 debug 앱의 no_backup/diary.png가 0바이트인지 확인한다."
+shots = [{id="p09-restored",surface="emulator",label="재실행 후 보관한 배 사진"},{id="p09-broken",surface="emulator",label="손상 가능성과 다시 선택을 안내하는 화면"},{id="p09-fixed",surface="emulator",label="원본을 다시 고른 직후 복구된 사진"}]
+clips = [{id="p09-keep",surface="emulator",label="보관본 열기, 읽기 실패와 재선택 후 재실행"}]
