@@ -1,0 +1,583 @@
+{
+  "author": "JunyoungJung",
+  "date": "2026-12-17",
+  "clips": {
+    "p12-stream": {
+      "title": "첫 문구가 나타나는 3번부터 답변 완료까지",
+      "seconds": 17,
+      "note": "자막 조회와 교재 검색을 마친 뒤 문구가 이어집니다. 끝 화면을 잠시 유지했습니다."
+    },
+    "p12-retry": {
+      "title": "1·2·2·4를 받은 뒤 3번부터 복구하기",
+      "seconds": 18,
+      "note": "누락 안내에서 이어 받기를 누르고 같은 턴의 번호를 비교해 보세요. 끝 화면을 잠시 유지했습니다."
+    },
+    "p12-home": {
+      "title": "첫 문구 뒤 홈으로 나갔다 돌아오기",
+      "seconds": 20,
+      "note": "홈에서 약 5초 기다렸습니다. 복귀 뒤 after=3을 찾으세요. 끝 화면을 잠시 유지했습니다."
+    }
+  },
+  "files": {
+    "book/assets/p12-complete.jpg": {
+      "bytes": 127528,
+      "sha256": "84fe2179a4437d3c6bc9d041ba2122f6b11836645fce88d07f17624a8cdc5a5c"
+    },
+    "book/assets/p12-final.jpg": {
+      "bytes": 145175,
+      "sha256": "c19fb3639aeb2dc2b7e0a125d32330b0ea6ee61b37cb9423689363cbcfe6984d"
+    },
+    "book/assets/p12-first.jpg": {
+      "bytes": 88031,
+      "sha256": "3c8a2db753709f01641cdb2e56c7b7fef2d4a2af8ebb62ca58ba82beef80f4d5"
+    },
+    "book/assets/p12-gap.jpg": {
+      "bytes": 111986,
+      "sha256": "505a19b3654bc1a068e7640b2bf0b157056a3ebb42ea5188c1be8cdda0826040"
+    },
+    "book/assets/p12-replay.jpg": {
+      "bytes": 116099,
+      "sha256": "5d58465fcd4bcb8c6c200132b8a08c0afd1115f250089261b5acae824ee059c4"
+    },
+    "book/assets/p12-restored.jpg": {
+      "bytes": 145188,
+      "sha256": "95fafd9fc6bb12965f2f8434d4ae88dc002ed81aa639dfda8e4dfac813e82726"
+    },
+    "book/assets/p12-resumed.jpg": {
+      "bytes": 110523,
+      "sha256": "c3501c084408e9f8fa507631c7a38f81e985aadcc79cf454b10cbdc6f4f222a8"
+    },
+    "book/practice/p12/solution/.gitignore": {
+      "bytes": 262,
+      "sha256": "bed1bf8ff85790652fbc1b36cb93f781b1b25f03587a64139f4a8f1d3dc593aa"
+    },
+    "book/practice/p12/solution/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p12/solution/app/build.gradle.kts": {
+      "bytes": 1838,
+      "sha256": "73aaf92082ed63c3f36818180da81e8570df0c82c53892a023fc1a4beb7b5144"
+    },
+    "book/practice/p12/solution/app/src/debug/AndroidManifest.xml": {
+      "bytes": 184,
+      "sha256": "3c90b6b5a1898b9db9817c9404c018c9b8f04738664ecb177d96f528edbba45f"
+    },
+    "book/practice/p12/solution/app/src/debug/res/xml/emulator.xml": {
+      "bytes": 197,
+      "sha256": "c9625a25e0bd0cc63560523aeeaf77da995ed6d7526650807a0f211952030fc9"
+    },
+    "book/practice/p12/solution/app/src/main/AndroidManifest.xml": {
+      "bytes": 1124,
+      "sha256": "26dc379c28f8768ed2fa2ec8c6437d79f0627586dc151ecde0a438bd9753bd04"
+    },
+    "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Answer.kt": {
+      "bytes": 572,
+      "sha256": "b86c5add3b810d739ef258682d28b937e952dd24a51313b72e0315ee4f477887"
+    },
+    "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Chat.kt": {
+      "bytes": 3308,
+      "sha256": "155292a5a96c689693713392facc2774cdb8a60ab4549113a0d51eeaa09663b8"
+    },
+    "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/MainActivity.kt": {
+      "bytes": 1448,
+      "sha256": "b81a28d0336d26e37bba889485fbaab7a9fdb63b61297ec962cabe3572076f8d"
+    },
+    "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Page.kt": {
+      "bytes": 1813,
+      "sha256": "7838f9186123816c3d80d0e97a597f4865e8265a19f8feaf1022177ffac2db6f"
+    },
+    "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Server.kt": {
+      "bytes": 3165,
+      "sha256": "b294dd0e4f583f1e38c832b83549900af718154e0a914fc9d890883b9760e166"
+    },
+    "book/practice/p12/solution/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p12/solution/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p12/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p12/solution/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p12/solution/app/src/main/res/values/strings.xml": {
+      "bytes": 148,
+      "sha256": "8a7d6eb5065a0a4b6c41423a838563f57e5f616fc397e98602ed7d1e66cb9412"
+    },
+    "book/practice/p12/solution/app/src/main/res/values/themes.xml": {
+      "bytes": 152,
+      "sha256": "320ded52c6b861b9ba49455861f1a6f0da01a16a949fa0ab5b039a56ecb86906"
+    },
+    "book/practice/p12/solution/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p12/solution/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p12/solution/app/src/test/java/org/androidatlas/chat/AnswerTest.kt": {
+      "bytes": 480,
+      "sha256": "1b478d7e979e19f4c1577542b5dbe048d6a892db4f71078d181cf6e28174abf4"
+    },
+    "book/practice/p12/solution/app/src/test/java/org/androidatlas/chat/ReplayTest.kt": {
+      "bytes": 733,
+      "sha256": "91c98eeee91dc3dbdbfd53a4ad5dc871a308919208916d8c9cf83a54cb145103"
+    },
+    "book/practice/p12/solution/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p12/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p12/solution/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p12/solution/gradle/libs.versions.toml": {
+      "bytes": 1748,
+      "sha256": "3002071fec1083c751002502ceb9dc4aad4b7ba025593847a1da48c02e9510ca"
+    },
+    "book/practice/p12/solution/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p12/solution/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p12/solution/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p12/solution/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p12/solution/server/LICENSE": {
+      "bytes": 1069,
+      "sha256": "8957623209905d0ca4bbe286d3bc2245659f9b4f6547ef35d9fffdbb9a0a6af0"
+    },
+    "book/practice/p12/solution/server/README.md": {
+      "bytes": 1211,
+      "sha256": "133279717a0ca7e90615dce73a3ecda06778928ed37e333422b82d6b990560ce"
+    },
+    "book/practice/p12/solution/server/chat.py": {
+      "bytes": 378,
+      "sha256": "a6b137e859d667be150f73e7887a15483c14ad5478f35fc5e7b2d8e84d3d510a"
+    },
+    "book/practice/p12/solution/server/content/scenarios/photosynthesis.json": {
+      "bytes": 238,
+      "sha256": "9e702798100b62793178fab3478849230e19b15dd8061529166d1d97ef530a57"
+    },
+    "book/practice/p12/solution/server/practice/datasets/lecture.json": {
+      "bytes": 547,
+      "sha256": "ab41e699107cfbf71010118417ac41a0a3ad6f1232637454a389b01ca3cd543c"
+    },
+    "book/practice/p12/solution/server/practice/datasets/photosynthesis.json": {
+      "bytes": 1121,
+      "sha256": "ef5043af78f6619758a799dfe7e80e29831e1c9c5d1d92910f4792c136f730ba"
+    },
+    "book/practice/p12/solution/server/practice/datasets/review.json": {
+      "bytes": 473,
+      "sha256": "a3e4b01f36b773a63dd7bf50e1a22d3e68c13c411426d938f08cc5a1d2b31558"
+    },
+    "book/practice/p12/solution/server/practice/v0-playground/model.json": {
+      "bytes": 705,
+      "sha256": "eb259d4c6b1fda2aae1efd0f1ecad39eeba0f22b2f84339a9abd4b23f510eba4"
+    },
+    "book/practice/p12/solution/server/practice/v0-playground/v0_tutor.py": {
+      "bytes": 1652,
+      "sha256": "5ed642efdee63183da7e2d84bd17f440c4e7f5d5faea64750a977879307e1228"
+    },
+    "book/practice/p12/solution/server/practice/v1-server/v1_server.py": {
+      "bytes": 2452,
+      "sha256": "c444aaf939c5b930b4205a9aabd3e66c3b47790745d0f8d23eabf25f9baf6abb"
+    },
+    "book/practice/p12/solution/server/practice/v1-server/v1_tutor.py": {
+      "bytes": 648,
+      "sha256": "f18d0654bdd4d994b766b2f1367d5ecd833f15755bc1afee1ba66fd14ea51fa8"
+    },
+    "book/practice/p12/solution/server/practice/v2-retrieval/lesson.py": {
+      "bytes": 3512,
+      "sha256": "69fd18ce2a5308eba15a077a00276c987957f828fb3afee1a2fe2bcbae07fcce"
+    },
+    "book/practice/p12/solution/server/practice/v2-retrieval/v2_retrieval.py": {
+      "bytes": 3465,
+      "sha256": "13cb91e8aba34a5264904b303c334986ac6c36049c6f75f2061ed92ccf971d92"
+    },
+    "book/practice/p12/solution/server/practice/v3-agent/lecture_tools.py": {
+      "bytes": 2272,
+      "sha256": "837f19b9709d33e37d860086fd39c1153a198e3308fb5bca9874edf7df9043f0"
+    },
+    "book/practice/p12/solution/server/practice/v3-agent/v3_agent.py": {
+      "bytes": 3704,
+      "sha256": "9db1c8e96e07bfbc8f3a57af2791c289b158d977a0ff0573807b0278682cddca"
+    },
+    "book/practice/p12/solution/server/practice/v4-streaming/screen.html": {
+      "bytes": 2371,
+      "sha256": "8b999554ac6805a13654652e29a08096ee63f27a81a7089e3cfb88fe97711107"
+    },
+    "book/practice/p12/solution/server/practice/v4-streaming/screen.js": {
+      "bytes": 5169,
+      "sha256": "676a0206282d49d91965dcedef6f72d5df02b52ae62f5fb1f8a5f1dc5dad20a0"
+    },
+    "book/practice/p12/solution/server/practice/v4-streaming/v4_stream.py": {
+      "bytes": 4654,
+      "sha256": "ac86e7cc9e9bfe1703bc15788f04f39440433a8fd5bf0c262a6da926a3eabbb8"
+    },
+    "book/practice/p12/solution/server/requirements.txt": {
+      "bytes": 93,
+      "sha256": "63e2c60b9bf97c4f81a93d229e719a65d75ba30476fa21130eed84a40aac3533"
+    },
+    "book/practice/p12/solution/server/test_gap.py": {
+      "bytes": 1396,
+      "sha256": "915997a057d40045145c93d71a741886b6d029681c45949c50a8b5359f179542"
+    },
+    "book/practice/p12/solution/settings.gradle.kts": {
+      "bytes": 621,
+      "sha256": "0f5fb9b32b09ddc25ac4af42228307d19b588f267a2ceeeb0fdc2af5faafec90"
+    },
+    "book/practice/p12/solution/steps/01/Chat.kt": {
+      "bytes": 2602,
+      "sha256": "95ba84b03ab2e20f3cd54f33ba59cd88fb599f327a5626e45e9b6b3e265b92f5"
+    },
+    "book/practice/p12/solution/steps/01/MainActivity.kt": {
+      "bytes": 964,
+      "sha256": "724b752422b05a85905865ee162ad1b6c913d99c013dd83cabba3c948a93e97e"
+    },
+    "book/practice/p12/solution/steps/02/Answer.kt": {
+      "bytes": 572,
+      "sha256": "b86c5add3b810d739ef258682d28b937e952dd24a51313b72e0315ee4f477887"
+    },
+    "book/practice/p12/solution/steps/02/Chat.kt": {
+      "bytes": 3308,
+      "sha256": "155292a5a96c689693713392facc2774cdb8a60ab4549113a0d51eeaa09663b8"
+    },
+    "book/practice/p12/solution/steps/02/MainActivity.kt": {
+      "bytes": 1128,
+      "sha256": "63eaa9e5c7aa095a225357570cdf702441e9df5badf4ca61d1ced249622007e3"
+    },
+    "book/practice/p12/solution/steps/02/ReplayTest.kt": {
+      "bytes": 733,
+      "sha256": "91c98eeee91dc3dbdbfd53a4ad5dc871a308919208916d8c9cf83a54cb145103"
+    },
+    "book/practice/p12/solution/steps/03/MainActivity.kt": {
+      "bytes": 1448,
+      "sha256": "b81a28d0336d26e37bba889485fbaab7a9fdb63b61297ec962cabe3572076f8d"
+    },
+    "book/practice/p12/starter/.gitignore": {
+      "bytes": 262,
+      "sha256": "bed1bf8ff85790652fbc1b36cb93f781b1b25f03587a64139f4a8f1d3dc593aa"
+    },
+    "book/practice/p12/starter/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p12/starter/app/build.gradle.kts": {
+      "bytes": 1838,
+      "sha256": "73aaf92082ed63c3f36818180da81e8570df0c82c53892a023fc1a4beb7b5144"
+    },
+    "book/practice/p12/starter/app/src/debug/AndroidManifest.xml": {
+      "bytes": 184,
+      "sha256": "3c90b6b5a1898b9db9817c9404c018c9b8f04738664ecb177d96f528edbba45f"
+    },
+    "book/practice/p12/starter/app/src/debug/res/xml/emulator.xml": {
+      "bytes": 197,
+      "sha256": "c9625a25e0bd0cc63560523aeeaf77da995ed6d7526650807a0f211952030fc9"
+    },
+    "book/practice/p12/starter/app/src/main/AndroidManifest.xml": {
+      "bytes": 1124,
+      "sha256": "26dc379c28f8768ed2fa2ec8c6437d79f0627586dc151ecde0a438bd9753bd04"
+    },
+    "book/practice/p12/starter/app/src/main/java/org/androidatlas/chat/Answer.kt": {
+      "bytes": 459,
+      "sha256": "3321372610d24c4a96ba4dfb85291e22ac5fa21a792fcbc363d21b1dcbb08112"
+    },
+    "book/practice/p12/starter/app/src/main/java/org/androidatlas/chat/MainActivity.kt": {
+      "bytes": 944,
+      "sha256": "c2f0dce8d249c6b6e702953a114c7c7809068ae51a45238a1b9f18a9f1fc0eb7"
+    },
+    "book/practice/p12/starter/app/src/main/java/org/androidatlas/chat/Page.kt": {
+      "bytes": 1813,
+      "sha256": "7838f9186123816c3d80d0e97a597f4865e8265a19f8feaf1022177ffac2db6f"
+    },
+    "book/practice/p12/starter/app/src/main/java/org/androidatlas/chat/Server.kt": {
+      "bytes": 3165,
+      "sha256": "b294dd0e4f583f1e38c832b83549900af718154e0a914fc9d890883b9760e166"
+    },
+    "book/practice/p12/starter/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p12/starter/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p12/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p12/starter/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p12/starter/app/src/main/res/values/strings.xml": {
+      "bytes": 148,
+      "sha256": "8a7d6eb5065a0a4b6c41423a838563f57e5f616fc397e98602ed7d1e66cb9412"
+    },
+    "book/practice/p12/starter/app/src/main/res/values/themes.xml": {
+      "bytes": 152,
+      "sha256": "320ded52c6b861b9ba49455861f1a6f0da01a16a949fa0ab5b039a56ecb86906"
+    },
+    "book/practice/p12/starter/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p12/starter/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p12/starter/app/src/test/java/org/androidatlas/chat/AnswerTest.kt": {
+      "bytes": 480,
+      "sha256": "1b478d7e979e19f4c1577542b5dbe048d6a892db4f71078d181cf6e28174abf4"
+    },
+    "book/practice/p12/starter/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p12/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p12/starter/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p12/starter/gradle/libs.versions.toml": {
+      "bytes": 1748,
+      "sha256": "3002071fec1083c751002502ceb9dc4aad4b7ba025593847a1da48c02e9510ca"
+    },
+    "book/practice/p12/starter/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p12/starter/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p12/starter/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p12/starter/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p12/starter/server/LICENSE": {
+      "bytes": 1069,
+      "sha256": "8957623209905d0ca4bbe286d3bc2245659f9b4f6547ef35d9fffdbb9a0a6af0"
+    },
+    "book/practice/p12/starter/server/README.md": {
+      "bytes": 1211,
+      "sha256": "133279717a0ca7e90615dce73a3ecda06778928ed37e333422b82d6b990560ce"
+    },
+    "book/practice/p12/starter/server/chat.py": {
+      "bytes": 378,
+      "sha256": "a6b137e859d667be150f73e7887a15483c14ad5478f35fc5e7b2d8e84d3d510a"
+    },
+    "book/practice/p12/starter/server/content/scenarios/photosynthesis.json": {
+      "bytes": 238,
+      "sha256": "9e702798100b62793178fab3478849230e19b15dd8061529166d1d97ef530a57"
+    },
+    "book/practice/p12/starter/server/practice/datasets/lecture.json": {
+      "bytes": 547,
+      "sha256": "ab41e699107cfbf71010118417ac41a0a3ad6f1232637454a389b01ca3cd543c"
+    },
+    "book/practice/p12/starter/server/practice/datasets/photosynthesis.json": {
+      "bytes": 1121,
+      "sha256": "ef5043af78f6619758a799dfe7e80e29831e1c9c5d1d92910f4792c136f730ba"
+    },
+    "book/practice/p12/starter/server/practice/datasets/review.json": {
+      "bytes": 473,
+      "sha256": "a3e4b01f36b773a63dd7bf50e1a22d3e68c13c411426d938f08cc5a1d2b31558"
+    },
+    "book/practice/p12/starter/server/practice/v0-playground/model.json": {
+      "bytes": 705,
+      "sha256": "eb259d4c6b1fda2aae1efd0f1ecad39eeba0f22b2f84339a9abd4b23f510eba4"
+    },
+    "book/practice/p12/starter/server/practice/v0-playground/v0_tutor.py": {
+      "bytes": 1652,
+      "sha256": "5ed642efdee63183da7e2d84bd17f440c4e7f5d5faea64750a977879307e1228"
+    },
+    "book/practice/p12/starter/server/practice/v1-server/v1_server.py": {
+      "bytes": 2452,
+      "sha256": "c444aaf939c5b930b4205a9aabd3e66c3b47790745d0f8d23eabf25f9baf6abb"
+    },
+    "book/practice/p12/starter/server/practice/v1-server/v1_tutor.py": {
+      "bytes": 648,
+      "sha256": "f18d0654bdd4d994b766b2f1367d5ecd833f15755bc1afee1ba66fd14ea51fa8"
+    },
+    "book/practice/p12/starter/server/practice/v2-retrieval/lesson.py": {
+      "bytes": 3512,
+      "sha256": "69fd18ce2a5308eba15a077a00276c987957f828fb3afee1a2fe2bcbae07fcce"
+    },
+    "book/practice/p12/starter/server/practice/v2-retrieval/v2_retrieval.py": {
+      "bytes": 3465,
+      "sha256": "13cb91e8aba34a5264904b303c334986ac6c36049c6f75f2061ed92ccf971d92"
+    },
+    "book/practice/p12/starter/server/practice/v3-agent/lecture_tools.py": {
+      "bytes": 2272,
+      "sha256": "837f19b9709d33e37d860086fd39c1153a198e3308fb5bca9874edf7df9043f0"
+    },
+    "book/practice/p12/starter/server/practice/v3-agent/v3_agent.py": {
+      "bytes": 3704,
+      "sha256": "9db1c8e96e07bfbc8f3a57af2791c289b158d977a0ff0573807b0278682cddca"
+    },
+    "book/practice/p12/starter/server/practice/v4-streaming/screen.html": {
+      "bytes": 2371,
+      "sha256": "8b999554ac6805a13654652e29a08096ee63f27a81a7089e3cfb88fe97711107"
+    },
+    "book/practice/p12/starter/server/practice/v4-streaming/screen.js": {
+      "bytes": 5169,
+      "sha256": "676a0206282d49d91965dcedef6f72d5df02b52ae62f5fb1f8a5f1dc5dad20a0"
+    },
+    "book/practice/p12/starter/server/practice/v4-streaming/v4_stream.py": {
+      "bytes": 4654,
+      "sha256": "ac86e7cc9e9bfe1703bc15788f04f39440433a8fd5bf0c262a6da926a3eabbb8"
+    },
+    "book/practice/p12/starter/server/requirements.txt": {
+      "bytes": 93,
+      "sha256": "63e2c60b9bf97c4f81a93d229e719a65d75ba30476fa21130eed84a40aac3533"
+    },
+    "book/practice/p12/starter/server/test_gap.py": {
+      "bytes": 1396,
+      "sha256": "915997a057d40045145c93d71a741886b6d029681c45949c50a8b5359f179542"
+    },
+    "book/practice/p12/starter/settings.gradle.kts": {
+      "bytes": 621,
+      "sha256": "0f5fb9b32b09ddc25ac4af42228307d19b588f267a2ceeeb0fdc2af5faafec90"
+    },
+    "media/p12-home.mp4": {
+      "bytes": 354984,
+      "sha256": "27d9e92ef61b4cd073d22bc003ac236bf2cc79fc1550cf4f026367ef36bc410b"
+    },
+    "media/p12-home.vtt": {
+      "bytes": 550,
+      "sha256": "76b35d299d13b41db37e014ceaa335184c9950f7435395441ef2db42646d747c"
+    },
+    "media/p12-retry.mp4": {
+      "bytes": 152067,
+      "sha256": "d6a4b868e2d89834997fa0fd73f2d2a7f2ee7cdae8656d507078c9906d53453e"
+    },
+    "media/p12-retry.vtt": {
+      "bytes": 551,
+      "sha256": "e6053128b0febc935f2a6465edadf9ab7ec5d0710c352087a4405e3c3efbb692"
+    },
+    "media/p12-stream.mp4": {
+      "bytes": 104009,
+      "sha256": "817f008eb645260235f50e19fef64bd3dfc9a5855578390fa755e51bf33a5a7d"
+    },
+    "media/p12-stream.vtt": {
+      "bytes": 430,
+      "sha256": "14cf59de5efadaee44fbe2c300563503b55527360c88526f6736b4d5ae3857cb"
+    }
+  }
+}
