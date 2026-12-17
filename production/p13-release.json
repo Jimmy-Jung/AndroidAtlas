@@ -16,12 +16,21 @@
       "title": "B에서 A의 필기 시점으로 돌아가기",
       "seconds": 34,
       "note": "14초의 획 취소와 20초의 B를 비교하세요. 앱을 다시 연 뒤 A의 북마크가 어디로 이어지는지 살펴봅니다."
+    },
+    "p13-dialogue": {
+      "title": "강의를 바꾸고 누락된 답 다시 받기",
+      "seconds": 46,
+      "note": "화면 B 뒤에 남은 A1 수신 2를 찾으세요. 재연결한 A1과 중지한 A2를 다시 열어 비교합니다."
     }
   },
   "files": {
     "book/assets/p13-a-resume.jpg": {
       "bytes": 138585,
       "sha256": "efa9ba1e9318f969c95e9d2f36bda35b6dfe69ffd680441d6aaa5e047a84f2c1"
+    },
+    "book/assets/p13-answer.jpg": {
+      "bytes": 165394,
+      "sha256": "ecebb61e5f3c58a84a1a197ec19e30bdca83cf1ff1dcfb9559a3e38a28527051"
     },
     "book/assets/p13-b-resume.jpg": {
       "bytes": 138113,
@@ -30,6 +39,10 @@
     "book/assets/p13-b-start.jpg": {
       "bytes": 132869,
       "sha256": "4c75b07459460d853ace68abd6cd1cca11866e36d15bbb66f635a1521e657bc4"
+    },
+    "book/assets/p13-delay.jpg": {
+      "bytes": 142710,
+      "sha256": "3eccdb2551851a7db5ae754f1a6dadc80bcb84bd772f3606a4beb994b2d8c139"
     },
     "book/assets/p13-edit.jpg": {
       "bytes": 128794,
@@ -50,6 +63,10 @@
     "book/assets/p13-saved.jpg": {
       "bytes": 78673,
       "sha256": "2def618e94dcebdb20038ae7f25e7e852999495e530c4991f9bf495a50c5e758"
+    },
+    "book/assets/p13-stopped.jpg": {
+      "bytes": 170412,
+      "sha256": "f4220c939bcfc7f1d8b5847841ab8a0c2102c545f2184962ef05003b21bbe0c4"
     },
     "book/practice/p13/solution/.gitignore": {
       "bytes": 225,
@@ -92,8 +109,8 @@
       "sha256": "864965c312efbf6139dd6ff8503ec6cadd3714014cf3a214736bb6341414aa86"
     },
     "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/Classroom.kt": {
-      "bytes": 862,
-      "sha256": "5405009a7ce6c19a183b4d77f381b2691b896fd720d3a196f5929a0f7985464b"
+      "bytes": 964,
+      "sha256": "f8a1844f7b2bf4bcd2e56dc81126e3394814ffa24074aa18a0653dbede67cf7a"
     },
     "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/FileStore.kt": {
       "bytes": 1681,
@@ -108,8 +125,8 @@
       "sha256": "4665a15e79285777a614422d334896ee1e29cc2a62480017238e85dffcb8dc67"
     },
     "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/MainActivity.kt": {
-      "bytes": 4798,
-      "sha256": "02e8d1b2abee2c5ba4ec268352ec436eb81bf34e74d4540dd087f79817193388"
+      "bytes": 5081,
+      "sha256": "395a41bb0558228da3d61201aebdac6c4fe9fa6c2dcf3701d12dfa44e0f62686"
     },
     "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/Note.kt": {
       "bytes": 1023,
@@ -130,6 +147,22 @@
     "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/Progress.kt": {
       "bytes": 334,
       "sha256": "233f57a5832fbb616244d5f3613262d142d91b54ba02eb13e6d8b163b9ee027f"
+    },
+    "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/QuestionFile.kt": {
+      "bytes": 1572,
+      "sha256": "6eafc2a67ecd3226ad17e1632b3e6cf647fc29607f37f7ab699655ecc0883bc5"
+    },
+    "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/QuestionPanel.kt": {
+      "bytes": 4060,
+      "sha256": "fb63a08b82142923f3eec2dca9e030aaa721452674e516afb9fa99816fe06602"
+    },
+    "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/QuestionStream.kt": {
+      "bytes": 748,
+      "sha256": "d21342fe4b21c6385b4a2126b0d9acd8a630843383dd6c9ab0e8164d04b64f86"
+    },
+    "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/Questions.kt": {
+      "bytes": 2364,
+      "sha256": "bb151dc30f81c7d76df197ab65c5822f6cef79146c0b2ea9085ab287be84b73b"
     },
     "book/practice/p13/solution/app/src/main/java/org/androidatlas/learning/VideoPanel.kt": {
       "bytes": 2696,
@@ -227,6 +260,10 @@
       "bytes": 585,
       "sha256": "81d8bb4097050627b7de007567a1ea528220537812d09a37fe008f8d03072fe7"
     },
+    "book/practice/p13/solution/app/src/test/java/org/androidatlas/learning/QuestionsTest.kt": {
+      "bytes": 3332,
+      "sha256": "b92d2c41f587f087eb9f607a7318f4aab69ce13a6e3d1d75f35b5eb86b10cb58"
+    },
     "book/practice/p13/solution/build.gradle.kts": {
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
@@ -270,6 +307,14 @@
     "book/practice/p13/solution/steps/02/Classroom.kt": {
       "bytes": 484,
       "sha256": "bcdf93c372616616f45930ad463c2762dcf8ad3464472d5e1488a0e2c922e673"
+    },
+    "book/practice/p13/solution/steps/03/Classroom.kt": {
+      "bytes": 862,
+      "sha256": "5405009a7ce6c19a183b4d77f381b2691b896fd720d3a196f5929a0f7985464b"
+    },
+    "book/practice/p13/solution/steps/03/MainActivity.kt": {
+      "bytes": 4798,
+      "sha256": "02e8d1b2abee2c5ba4ec268352ec436eb81bf34e74d4540dd087f79817193388"
     },
     "book/practice/p13/starter/.gitignore": {
       "bytes": 225,
@@ -430,6 +475,14 @@
     "book/practice/p13/starter/settings.gradle.kts": {
       "bytes": 620,
       "sha256": "ef4a760344fde56a57eee585fe2c98420f1d9f86b999898f8a4d7cad743fd89c"
+    },
+    "media/p13-dialogue.mp4": {
+      "bytes": 1466719,
+      "sha256": "ec1ee6a5ead09cc99e5b80fbbf1fff19a6c327d3252be01cd0899fe91f511a68"
+    },
+    "media/p13-dialogue.vtt": {
+      "bytes": 1600,
+      "sha256": "ea00ca671eb65df89669c38f4b7d92d5d7d91f1214beb7953edd8091c4248e5d"
     },
     "media/p13-notes.mp4": {
       "bytes": 1276282,
