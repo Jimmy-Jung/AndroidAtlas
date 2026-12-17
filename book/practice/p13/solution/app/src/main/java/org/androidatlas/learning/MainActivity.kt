@@ -27,27 +27,30 @@ class MainActivity : ComponentActivity() {
         val catalog = Catalog(FileStore(filesDir), ::sampleLectures)
         setContent {
             MaterialTheme(lightColorScheme(primary = Color(0xff006859))) {
-                Surface(Modifier.fillMaxSize()) { StudyRoom(catalog) }
+                Surface(Modifier.fillMaxSize()) { StudyRoom(catalog, NoteDatabase.open(applicationContext).notes()) }
             }
         }
     }
 }
 
 @Composable
-private fun StudyRoom(catalog: Catalog) {
+private fun StudyRoom(catalog: Catalog, notes: NoteStore) {
+    var target by remember { mutableStateOf<Note?>(null) }
     var online by remember { mutableStateOf(false) }
     var shelf by remember { mutableStateOf(Shelf()) }
     var message by remember { mutableStateOf("저장 목록을 읽는 중입니다.") }
     var busy by remember { mutableStateOf(true) }
     val scope = rememberCoroutineScope()
 
-    suspend fun update(success: String, operation: () -> Shelf) {
+    suspend fun update(success: String, operation: () -> Shelf): Boolean {
         busy = true
         try {
             shelf = withContext(Dispatchers.IO) { synchronized(fileLock) { operation() } }
             message = success
+            return true
         } catch (_: IOException) {
             message = "파일을 확인한 뒤 다시 시도하세요."
+            return false
         } finally {
             busy = false
         }
@@ -98,7 +101,18 @@ private fun StudyRoom(catalog: Catalog) {
         }
         shelf.detail?.let { lecture ->
             HorizontalDivider()
-            key(lecture.id) { Classroom(lecture) }
+            key(lecture.id) {
+                Classroom(lecture, notes, target, onArrived = { target = null }) { note ->
+                    if (!busy && shelf.lectures.any { it.id == note.lectureId }) {
+                        scope.launch {
+                            val opened = update("북마크로 이동했습니다.") {
+                                catalog.select(note.lectureId)
+                            }
+                            if (opened) target = note
+                        }
+                    }
+                }
+            }
         }
     }
 }

@@ -40,3 +40,21 @@
 - 첫 촬영에서는 B의 자막이 뜬 뒤에도 영상이 검게 남았다. 출력용 TextureView를 연결한 다음 재생 준비를 요청하도록 바꾸고 처음부터 다시 촬영했다. 녹화본에서 1080 × 1920 영역을 잘라 720 × 1280, 24 fps, 25초로 저장했다. 정지 사진은 1080 × 1920이다. 외장 작업 폴더의 `evidence/p13/compose/p13-2/run.json`에 원본과 공개본, APK 해시를 기록했다.
 - 시작본 사본에 두 절이 인용한 Kotlin 파일과 의존성 한 줄을 적용했다. 완성본의 입력 파일 47개와 바이트 단위로 일치했다. 두 사본에서 각각 debug APK 빌드 및 단위 검사 네 건이 통과했다. [ProgressTest](../../book/practice/p13/solution/app/src/test/java/org/androidatlas/learning/ProgressTest.kt)는 빈 기록과 두 ID의 복원을 메모리에서 확인한다. 영상과 사진은 완성본 APK에서 얻었다.
 - 에뮬레이터 한 대에서 같은 앱을 재실행했다. 실제 기기, 파일 쓰기 도중의 강제 종료, 저장 장치 오류, Android Studio의 버튼 조작은 검사하지 않았다.
+
+## P13.3 필기와 북마크
+
+[실습 원고](../../book/content/01-실습/14-학습%20앱/03-필기와%20북마크.md) · [34초 녹화](../../media/p13-notes.mp4) · [한글 자막](../../media/p13-notes.vtt)
+
+오프라인 상태에서 A의 진도와 북마크를 서로 다른 위치로 만들었다. debug 앱의 내부 저장소에서 쓰기가 끝난 뒤 `notes.db`와 WAL, 공유 메모리 파일을 함께 복사해 원고의 SQL로 읽었다. 진도는 `shared_prefs/progress.xml`에서 대조했다.
+
+| 영상 시각 | 화면에서 읽은 값 | 해당 시점의 저장 상태 |
+|---|---|---|
+| 0~10초 | A 00:30에서 key, 2획, 북마크를 저장했다. | 전체 1행. A, 30000, key, 북마크 1, 2획 |
+| 10~19초 | 같은 행에서 [메모를 바꾸고 마지막 획만 취소](../../book/assets/p13-edit.jpg)했다. 저장 후 한 행만 남았다. A에서 50초를 눌렀다. | 다음 B 장면에서 두 강의의 진도와 수정한 행을 함께 읽었다. |
+| 19~23초 | [B의 30초](../../book/assets/p13-empty-b.jpg)에는 노을 자막과 빈 필기 안내가 보였다. | 전체 1행. A, 30000, key2, 북마크 1, 1획. 진도는 A 50000, B 30000 |
+| 23~29초 | 강제 종료 후 오프라인으로 B가 다시 열렸다. 복습 목록에서 A 30000 ms와 key2를 선택했다. | 앱 데이터는 유지했다. |
+| 29~34초 | [A의 파도와 00:30](../../book/assets/p13-jump.jpg)이 보였다. 필기를 열자 key2와 왼쪽 선 하나, 북마크 체크가 남았다. | 같은 1행. 진도는 A 30000, B 30000 |
+
+- 소스는 `a38fc17`이다. P13.2와 같은 JBR, SDK, Gradle 환경에서 Room 2.8.4와 KSP 2.3.6을 사용했다. 시작본에 첫 두 절을 적용한 사본의 입력 47개를 P13.2와 대조했다. 이어 3단계를 적용한 사본은 보관용 `steps` 밖의 입력 53개가 완성본과 바이트 단위로 같았다. 두 사본의 debug APK 빌드와 로컬 검사 7건이 통과했다. 복습 목록 함수와 호출을 뺀 과제 시작점과 다시 추가한 결과도 각각 빌드하고 로컬 검사를 실행했다.
+- [NoteTest](../../book/practice/p13/solution/app/src/test/java/org/androidatlas/learning/NoteTest.kt) 세 건은 편집 키, 획 취소, 북마크 필터를 확인했다. UI를 붙이기 전 AtlasPhone API 36.1에서 [NoteDatabaseTest](../../book/practice/p13/solution/app/src/androidTest/java/org/androidatlas/learning/NoteDatabaseTest.kt) 한 건을 실행했다. 메모리 DB에 같은 시각의 A와 B를 넣고 A만 수정했을 때 B 메모가 유지됐다. 완성본에서는 별도로 실제 디스크의 DB와 화면을 비교했다.
+- ADB로 1080 × 2400 에뮬레이터에서 촬영했다. 위아래 시스템 영역을 제외한 1080 × 2208을 사진으로 쓰고 영상은 720 × 1472, 24 fps로 변환했다. 마지막 화면을 약 1.5초 연장했다. 외장 작업 폴더의 `evidence/p13/compose/p13-3/run.json`에 해시와 관찰 기록을 남겼다. 실기기, Studio의 Database Inspector 조작, 디스크 오류, 저장 중 종료는 검증하지 않았다.
