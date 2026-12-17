@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 from textwrap import indent
+import tomllib
 import unittest
 from zipfile import ZipFile
 
@@ -17,18 +18,52 @@ class ReaderTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.site = build_site(ROOT)
+        cls.book = json.loads(cls.site["book-data.js"].decode().removeprefix("export const book = "))
+        cls.plans = {}
+        for release in sorted((ROOT / "production").glob("p[0-9][0-9]-release.json")):
+            project = release.stem.removesuffix("-release")
+            cls.plans[project] = tomllib.loads(release.with_name(f"{project}.toml").read_text())
+
+    def test_intro_links_to_first_step_of_each_release(self):
+        links = re.findall(r'href="#book/([^"]+)"', self.book["intro"]["html"])
+        self.assertLessEqual(set(links), {section["id"] for section in self.book["sections"]})
+        for project in self.plans:
+            self.assertIn(f"{project}-1", links)
+
+    def test_planned_topics_link_back_to_each_released_step(self):
+        sections = {section["id"]: section for section in self.book["sections"]}
+        for plan in self.plans.values():
+            for step in plan["steps"]:
+                key = step["id"]
+                self.assertEqual(sections[key]["prerequisites"], step["topics"])
+                for topic in step["topics"]:
+                    with self.subTest(step=key, topic=topic):
+                        self.assertIn(f'href="#book/{topic}"', sections[key]["html"])
+                        self.assertIn(key, sections[topic]["applications"])
+                        self.assertIn(f'href="#book/{key}"', sections[topic]["html"])
 
     def test_downloads_match_projects(self):
-        cases = [("p00", "downloads", "HelloAndroid"), ("p01", "downloads/p01", "ProfileCard"),
-                 ("p02", "downloads/p02", "KeyCalc"), ("p03", "downloads/p03", "LengthLab"),
-                 ("p04", "downloads/p04", "TaskPair")]
-        for project, url, folder in cases:
+        # 기존 독자가 내려받던 폴더명과 P00의 짧은 다운로드 주소를 보존한다.
+        original = {"p00": "HelloAndroid", "p01": "ProfileCard", "p02": "KeyCalc",
+                    "p03": "LengthLab", "p04": "TaskPair"}
+        for project, folder in original.items():
+            self.assertEqual(self.plans[project]["folder"], folder)
+
+        data = self.site["reader-extension.js"].decode().splitlines()[0]
+        lessons = json.loads(data.removeprefix("const lessons = "))
+        for project, plan in self.plans.items():
+            folder = plan["folder"]
+            url = "downloads" if project == "p00" else f"downloads/{project}"
+            for step in plan["steps"]:
+                lesson = lessons[step["id"]]
+                self.assertEqual(lesson["download"], url + "/")
+                self.assertEqual(lesson["folder"], folder)
             for variant in ("starter", "solution"):
                 src = ROOT / "book/practice" / project / variant
                 with self.subTest(project=project, variant=variant):
                     with ZipFile(BytesIO(self.site[f"{url}/{variant}.zip"])) as archive:
                         self.assertTrue(archive.getinfo(folder + "/gradlew").external_attr >> 16 & 0o111)
-                        self.assertEqual(set(archive.namelist()), {
+                        self.assertCountEqual(archive.namelist(), {
                             folder + "/" + str(path.relative_to(src))
                             for path in src.rglob("*") if path.is_file() and path.name != ".DS_Store"
                         })
@@ -59,10 +94,9 @@ class ReaderTest(unittest.TestCase):
         self.assertEqual(card, solution)
 
     def test_calculator_steps_reconstruct_solution(self):
-        book = json.loads(self.site["book-data.js"].decode().removeprefix("export const book = "))
         blocks = {section["id"]: [unescape(code) for code in re.findall(
             r'<pre><code[^>]*>(.*?)</code></pre>', section["html"], re.S)]
-            for section in book["sections"] if section["id"].startswith("p02-")}
+            for section in self.book["sections"] if section["id"].startswith("p02-")}
         _, input_code = blocks["p02-1"]
         calculate, equals, tests, _ = blocks["p02-2"]
         source = input_code.replace("    if (key in listOf",
@@ -79,10 +113,9 @@ class ReaderTest(unittest.TestCase):
         self.assertEqual(tests, next((app / "solution/app/src/test").rglob("CalculatorTest.kt")).read_text())
 
     def test_length_steps_reconstruct_solution(self):
-        book = json.loads(self.site["book-data.js"].decode().removeprefix("export const book = "))
         blocks = {section["id"]: [unescape(code) for code in re.findall(
             r'<pre><code[^>]*>(.*?)</code></pre>', section["html"], re.S)]
-            for section in book["sections"] if section["id"].startswith("p03-")}
+            for section in self.book["sections"] if section["id"].startswith("p03-")}
         project = ROOT / "book/practice/p03"
         starter = project / "starter"
         original, parser, answer = blocks["p03-1"]
@@ -111,10 +144,9 @@ class ReaderTest(unittest.TestCase):
                 self.assertEqual(content, (project / "solution" / path).read_text())
 
     def test_task_steps_reconstruct_solution(self):
-        book = json.loads(self.site["book-data.js"].decode().removeprefix("export const book = "))
         blocks = {section["id"]: [unescape(code) for code in re.findall(
             r'<pre><code[^>]*>(.*?)</code></pre>', section["html"], re.S)]
-            for section in book["sections"] if section["id"].startswith("p04-")}
+            for section in self.book["sections"] if section["id"].startswith("p04-")}
         project = ROOT / "book/practice/p04"
         starter, solution = project / "starter", project / "solution"
         task, _ = blocks["p04-1"]
