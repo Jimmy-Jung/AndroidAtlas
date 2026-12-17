@@ -28,3 +28,25 @@ expect = "12월은 2건 3,000원이고 1월은 1건 700원이다."
 recovery = "조회 시작과 끝의 부등호, 결과를 받아 합산하는 위치를 확인한다."
 shots = [{id="p06-december",surface="emulator",label="재실행 후 12월 두 건의 합계"}, {id="p06-january",surface="emulator",label="1월 1일 거래 한 건"}, {id="p06-return",surface="emulator",label="12월에 남은 1번과 2번"}]
 clips = [{id="p06-month",surface="emulator",label="새해 지출을 기록한 뒤 12월로 복귀"}]
+
+[[steps]]
+id = "p06-3"
+title = "영수증의 번호를 유지하며 수정하고 삭제하기"
+topics = ["v15-2"]
+start = "12월은 두 건 3,000원, 다음 해 1월은 한 건 700원이다."
+actions = ["12월 30일 금액을 500원으로 수정", "12월 31일 거래 삭제", "1월 1일로 이동"]
+expect = "수정 뒤 2,500원, 삭제 뒤 500원이며 다음 달 첫날에는 여전히 700원이다."
+recovery = "수정 대상의 번호와 월별 조회에 들어온 행을 대조한다."
+shots = [{id="p06-edited",surface="emulator",label="수정한 1번 거래와 2,500원 합계"}, {id="p06-deleted",surface="emulator",label="월말 거래를 삭제한 뒤 500원"}, {id="p06-boundary",surface="emulator",label="새해 첫날에 남은 700원"}]
+clips = [{id="p06-edit",surface="emulator",label="첫 금액 수정과 월말 거래 삭제, 다음 달 확인"}]
+
+[[steps]]
+id = "p06-4"
+title = "두 번째 이체 기록이 실패하면 어디까지 돌아갈까"
+topics = ["v11-4", "v18-2"]
+start = "생활비 5,000원, 저축 1,000원이고 이체 기록은 비어 있다."
+actions = ["500원 이체", "두 번째 기록의 기본 키 충돌 유도", "저장한 잔액과 거래 내역 대조"]
+expect = "이체 후 4,500원과 1,500원이다. 다음 이체가 실패하면 두 잔액과 기존 두 행이 모두 유지된다."
+recovery = "출금과 입금이 하나의 트랜잭션에 포함되는지와 예외를 잡는 위치를 확인한다."
+shots = [{id="p06-paid",surface="emulator",label="첫 이체 뒤 두 잔액과 출금·입금 내역"}, {id="p06-rollback",surface="emulator",label="두 번째 기록 실패 뒤 두 잔액과 기존 내역"}]
+clips = [{id="p06-transfer",surface="emulator",label="정상 이체 뒤 입금에 실패한 경우를 대조"}]

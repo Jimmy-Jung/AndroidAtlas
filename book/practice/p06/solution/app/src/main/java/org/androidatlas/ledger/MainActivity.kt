@@ -42,27 +42,62 @@ class MainActivity : ComponentActivity() {
 }
 
 class Ledger(app: Application) : AndroidViewModel(app) {
-    val dao = LedgerDb.get(app).expenses()
+    private val transfers = androidx.room.Room.databaseBuilder(
+        app, TransferDb::class.java, "transfer.db"
+    ).build()
+    val transferDao = transfers.transfers()
+    var showingTransfer by mutableStateOf(false)
+
+    override fun onCleared() {
+        transfers.close()
+    }
+
+    val book = Expenses(LedgerDb.get(app).expenses())
     var day by mutableStateOf(LocalDate.of(2026, 12, 30))
     var draft by mutableStateOf("")
     var message by mutableStateOf("")
     var busy by mutableStateOf(false)
+    var editing by mutableStateOf<Long?>(null)
 
-    fun submit() {
+    fun select(row: Expense) {
+        day = LocalDate.parse(row.day)
+        editing = row.id
+        draft = row.won.toString()
+        message = ""
+    }
+
+    fun finish(result: String) {
+        editing = null
+        draft = ""
+        message = result
+    }
+
+    fun submit() = write {
+        val id = editing
+        val saved = if (id == null) {
+            saveExpense(day.toString(), draft, book::add)
+        } else {
+            book.edit(id, draft)
+        }
+        if (saved) finish(if (id == null) "저장했습니다" else "#$id 금액을 수정했습니다")
+        else message = "1원 이상을 숫자만 써서 입력하세요"
+    }
+
+    fun delete(id: Long) = write {
+        book.delete(id)
+        message = "#$id 거래를 삭제했습니다"
+    }
+
+    private fun write(action: suspend () -> Unit) {
         if (busy) return
         busy = true
         viewModelScope.launch {
             try {
-                if (saveExpense(day.toString(), draft, dao::insert)) {
-                    draft = ""
-                    message = "저장했습니다"
-                } else {
-                    message = "1원 이상을 숫자만 써서 입력하세요"
-                }
+                action()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                message = "저장 실패 · 입력을 확인하고 다시 시도하세요"
+                message = "변경 실패 · 거래 내역을 확인하세요"
             } finally {
                 busy = false
             }
@@ -80,7 +115,17 @@ fun LedgerScreen(ledger: Ledger) {
             .verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("지출 기록", style = MaterialTheme.typography.headlineMedium)
+        if (ledger.showingTransfer) {
+            TransferPanel(ledger.transferDao) { ledger.showingTransfer = false }
+            return@Column
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("지출 기록", style = MaterialTheme.typography.headlineMedium)
+            TextButton(
+                onClick = { focus.clearFocus(); ledger.showingTransfer = true },
+                enabled = !ledger.busy && ledger.editing == null
+            ) { Text("계정 이체") }
+        }
         Text("거래일  ${ledger.day}")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("2026-12-30", "2026-12-31", "2027-01-01").forEach {
@@ -88,7 +133,7 @@ fun LedgerScreen(ledger: Ledger) {
                 FilterChip(
                     selected = date == ledger.day,
                     onClick = { ledger.day = date; ledger.message = "" },
-                    enabled = !ledger.busy,
+                    enabled = !ledger.busy && ledger.editing == null,
                     label = { Text("${date.monthValue}월 ${date.dayOfMonth}일") }
                 )
             }
@@ -106,7 +151,12 @@ fun LedgerScreen(ledger: Ledger) {
             onClick = { focus.clearFocus(); ledger.submit() },
             enabled = !ledger.busy,
             modifier = Modifier.fillMaxWidth()
-        ) { Text("지출 저장") }
+        ) { Text(ledger.editing?.let { "#$it 수정 저장" } ?: "지출 저장") }
+        if (ledger.editing != null) {
+            TextButton(onClick = { ledger.finish("") }, enabled = !ledger.busy) {
+                Text("수정 취소")
+            }
+        }
         if (ledger.message.isNotEmpty()) Text(ledger.message)
         HorizontalDivider()
         Receipts(ledger)
@@ -117,21 +167,41 @@ fun LedgerScreen(ledger: Ledger) {
 fun Receipts(ledger: Ledger) {
     val month = YearMonth.from(ledger.day)
     key(month) {
-        val query = remember(ledger) {
-            val range = bounds(month)
-            ledger.dao.observe(range.start, range.until)
-        }
+        val query = remember(ledger) { ledger.book.month(month) }
         val rows by query.collectAsStateWithLifecycle(emptyList())
         Text("$month · ${rows.size}건")
         Text("월 합계  ${money(total(rows))}", style = MaterialTheme.typography.headlineSmall)
-        rows.forEach { Receipt(it) }
+        rows.forEach { row ->
+            key(row.id) { Receipt(row, ledger) }
+        }
     }
 }
 
 @Composable
-fun Receipt(row: Expense) {
+fun Receipt(row: Expense, ledger: Ledger) {
+    var confirm by remember { mutableStateOf(false) }
+    val enabled = !ledger.busy && ledger.editing == null
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text("#${row.id}    ${row.day}")
-        Text(money(row.won), style = MaterialTheme.typography.titleMedium)
+        Column(Modifier.weight(1f)) {
+            Text("#${row.id}   ${row.day}")
+            Text(money(row.won), style = MaterialTheme.typography.titleMedium)
+        }
+        TextButton(onClick = { ledger.select(row) }, enabled = enabled && ledger.draft.isEmpty()) {
+            Text("수정")
+        }
+        TextButton(onClick = { confirm = true }, enabled = enabled) { Text("삭제") }
+    }
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text("#${row.id} 거래를 삭제할까요?") },
+            text = { Text("${row.day} · ${money(row.won)}") },
+            confirmButton = {
+                TextButton(onClick = { confirm = false; ledger.delete(row.id) }) { Text("삭제") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirm = false }) { Text("취소") }
+            }
+        )
     }
 }

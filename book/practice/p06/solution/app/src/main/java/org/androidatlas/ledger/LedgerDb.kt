@@ -14,6 +14,12 @@ data class Expense(
 
 @Dao
 interface ExpenseDao {
+    @Query("UPDATE expenses SET won = :won WHERE id = :id")
+    suspend fun change(id: Long, won: Long): Int
+
+    @Query("DELETE FROM expenses WHERE id = :id")
+    suspend fun delete(id: Long): Int
+
     @Insert
     suspend fun insert(expense: Expense)
 
