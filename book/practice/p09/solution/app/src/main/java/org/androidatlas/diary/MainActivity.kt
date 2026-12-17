@@ -4,6 +4,7 @@ package org.androidatlas.diary
 import android.graphics.Bitmap
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.PickVisualMediaRequest
@@ -28,7 +29,13 @@ class MainActivity : ComponentActivity() {
                 model.pick(uri?.toString())
             }
             MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF006D70))) {
-                DiaryEditor(model.diary, model.busy, model.ink, model::change) {
+                var comparing by remember { mutableStateOf(false) }
+                if (comparing) {
+                    BackHandler { comparing = false }
+                    Comparison { comparing = false }
+                } else DiaryEditor(model.diary, model.busy, model.ink, model::change, {
+                    comparing = true
+                }) {
                     picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))
                 }
             }
@@ -38,7 +45,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun DiaryEditor(
-    diary: Diary<Bitmap>, busy: Boolean, ink: Ink, change: (Ink) -> Unit, choose: () -> Unit,
+    diary: Diary<Bitmap>, busy: Boolean, ink: Ink, change: (Ink) -> Unit,
+    compare: () -> Unit, choose: () -> Unit,
 ) {
     val photo = diary.photo
     Column(
@@ -47,6 +55,7 @@ fun DiaryEditor(
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("사진 일기", Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+            TextButton(onClick = compare) { Text("획 비교") }
             OutlinedButton(onClick = choose, enabled = !busy) {
                 Text(if (diary == Diary<Bitmap>()) "사진 선택" else "다시 선택")
             }
