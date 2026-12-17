@@ -20,7 +20,7 @@ class Chat : ViewModel() {
         private set
     var question by mutableStateOf(lesson)
         private set
-    private var late: Event? = null
+    private var lateFrom: Long? = null
     private var gap = false
     private var submitted = false
     var confirmed by mutableStateOf(false)
@@ -37,10 +37,7 @@ class Chat : ViewModel() {
     fun ask(experiment: Boolean) {
         if (attempt != 0 && !confirmed) return
         val greeting = question == lesson && answer.stopped
-        late = if (greeting && answer.seq == 3) {
-            // 취소된 서버가 보내지 않는 4번을 실습용으로 한 번 재현한다.
-            Event(answer.turn, 4, "delta", "보면 뿌리는 물")
-        } else null
+        lateFrom = if (greeting && answer.seq == 3) answer.turn else null
         question = if (greeting) "안녕" else lesson
         answer = Answer(maxOf(System.currentTimeMillis(), answer.turn + 1))
         history = emptyList()
@@ -106,13 +103,9 @@ class Chat : ViewModel() {
                 val after = answer.seq
                 record("턴 $turn · after=$after")
                 status = "응답 대기"
-                Server.events(turn, after, gap).collect { event ->
+                Server.events(turn, after, gap, lateFrom).collect { event ->
                     if (request != attempt) return@collect
                     display(event)
-                    if (answer.seq == 3) {
-                        late?.let { display(it) }
-                        late = null
-                    }
                 }
             }
             if (request != attempt) return
