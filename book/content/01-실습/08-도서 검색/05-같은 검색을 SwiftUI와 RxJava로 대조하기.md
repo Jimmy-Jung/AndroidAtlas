@@ -110,4 +110,18 @@ file: practice/p07/solution/app/src/test/java/org/androidatlas/books/RxRequestsT
 
 [구독을 어디서 끝낼지](#book/v09-5) 읽고 두 번째 검사의 `stopped`와 첫 번째 검사의 ‘응답 #1 제외’를 비교해 보세요. 취소한 요청에서는 구독이 끝나야 하고, 순서를 뒤집는 실험에서는 두 응답 모두 도착해야 합니다. **대기 중인 최신 요청의 결과만 목록을 바꾼다**는 규칙은 검색어와 도구를 바꿔도 같습니다.
 
+## 검색어를 바꿀 때 중단점과 기록 대조하기
+
+[4단계에서 A와 B를 검색한 화면](#book/p07-4)을 떠올려 보세요. 이 절의 두 번째 영상은 같은 입력을 완성본의 코루틴 검사에서 다시 실행한 결과입니다. 서버에 접속하는 대신 가짜 `Catalog`의 시계를 움직이므로 중단점에서 천천히 살펴봐도 응답 순서가 바뀌지 않습니다.
+
+완성본의 `RequestsTest.kt`에서 `lateAIsDeliveredButDoesNotReplaceB`를 찾으세요. `SearchModel.submit`에서 `current.value = SearchState(...)` 줄과 테스트의 `assertEquals(listOf(2, 1), arrivals)` 줄에 중단점을 겁니다. 이 검사만 Debug로 실행하고 중단될 때마다 값을 적은 뒤 Resume을 누르세요.
+
+| 어디서 멈췄나요? | JVM 검사에서 읽을 값 | 4단계의 실제 HTTP 실행과 대조 |
+|---|---|---|
+| 첫 번째 `submit` | `query`는 A, `id`는 1 | 서버가 #1 A를 접수했습니다. |
+| 두 번째 `submit` | `query`는 B, `id`는 2 | 서버가 #2 B를 접수했습니다. |
+| 두 응답을 받은 뒤 | `arrivals`는 [2, 1], `model.state.value.events`는 ‘응답 #2 표시, 응답 #1 제외’로 끝납니다. | B 다음 A가 응답했고 화면에는 B의 ‘반응형 UI’만 남았습니다. |
+
+영상은 JDK 디버거인 JDB에서 읽은 세 번의 출력입니다. 마지막 중단점에 먼저 닿는다면 `RxSearchModel`에 걸었던 중단점과 구별해 보세요. 이 검사는 `SearchModel`을 직접 만듭니다.
+
 > 2026년 12월 17일 macOS에서 Android 36.1 에뮬레이터와 Xcode 27.2의 iPhone 17 시뮬레이터(iOS 27.2)로 확인했습니다. SwiftUI 자동 검사는 서버를 새로 켠 뒤 Xcode에서 **Product → Test**로 실행하세요. 취소 검사와 판본 검사는 앱을 따로 열어 각자 1번부터 시작합니다.

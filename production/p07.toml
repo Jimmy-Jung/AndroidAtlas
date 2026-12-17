@@ -56,8 +56,8 @@ id = "p07-5"
 title = "같은 검색을 SwiftUI와 RxJava로 대조하기"
 topics = ["v09-5"]
 start = "4단계의 Kotlin 지연을 3000·450밀리초로 맞추고 서버와 앱을 새로 시작한다."
-actions = ["세 구현에서 Kotlin을 두 번 검색", "A를 취소하고 입력란을 B로 바꾼 뒤 A 재시도", "A와 B를 잇달아 검색해 늦은 A 확인"]
+actions = ["세 구현에서 Kotlin을 두 번 검색", "A를 취소하고 입력란을 B로 바꾼 뒤 A 재시도", "A와 B를 잇달아 검색해 늦은 A 확인", "JDB에서 같은 입력을 멈춰 요청 번호와 기록 비교"]
 expect = "개정판이 남는다. 취소한 A를 새 번호로 다시 검색하고, B와 겹친 A의 응답은 제외한다."
 recovery = "구현을 바꿀 때마다 서버를 재시작한다. 첫 요청 접수 후 1초쯤 뒤에 다음 검색을 보내고 기록을 대조한다."
 shots = [{id="p07-coroutine",surface="emulator",label="코루틴으로 초판을 제외한 Compose"}, {id="p07-swift",surface="simulator",label="같은 응답 순서를 기록한 SwiftUI"}, {id="p07-rx",surface="emulator",label="같은 Compose에서 RxJava로 초판을 제외한 결과"}, {id="p07-rx-retry",surface="emulator",label="취소 후 B를 입력해도 다시 요청한 A"}]
-clips = [{id="p07-rx-search",surface="emulator",label="RxJava의 요청 번호와 취소·재시도 결과 읽기"}]
+clips = [{id="p07-rx-search",surface="emulator",label="RxJava의 요청 번호와 취소·재시도 결과 읽기"}, {id="p07-debug",surface="browser",label="JDB 중단점에서 A와 B의 번호와 응답 순서 대조하기"}]
