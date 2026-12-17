@@ -3,7 +3,7 @@
 id: v09-3
 title: 두 값이 합쳐져 한 화면이 되는 과정
 summary: Room의 Flow와 화면의 StateFlow를 구독하는 시점을 살펴봅니다.
-applications: [p04-4]
+applications: [p04-4, p07-2]
 ---
 
 ‘미완료’를 누르면 화면이 바뀝니다. 이때 DB가 바뀐 걸까요? 같은 화면에 반영되는 입력이 둘입니다. 하나는 DAO가 보내는 전체 목록이고 다른 하나는 사용자가 고른 필터입니다.
@@ -21,3 +21,11 @@ Compose의 `collectAsStateWithLifecycle`과 XML의 `repeatOnLifecycle(STARTED)`�
 `SharedFlow`를 쓸 때는 재전달할 값의 수를 별도로 고를 수 있습니다. ‘지금 몇 개 남았지?’에는 현재 값이 있는 상태가 잘 맞습니다. ‘방금 한 번 울린 알림을 복귀할 때 또 들려줄까?’는 별도의 질문입니다.
 
 [공식 문서에서 더 읽기](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow) · [P04 4단계로 돌아가기](#book/p04-4)
+
+## 검색 중에 돌아오면 무엇이 남을까요?
+
+도서 화면에서는 `SearchModel`이 마지막 검색어와 요청 번호, 결과를 한 값에 담습니다. 서버를 기다릴 때도 이미 요청 번호가 있습니다. 아직 한 번도 요청하지 않은 첫 화면과 구분할 수 있는 이유입니다. 결과가 도착하면 같은 번호에 응답만 채워 넣습니다.
+
+화면이 잠시 수집을 멈춰도 같은 ViewModel이 살아 있는 동안 `viewModelScope`의 요청은 계속될 수 있습니다. 다시 수집하면 `StateFlow`에서 현재 값을 읽습니다. 그 사이에 지나간 대기 상태까지 순서대로 다시 보인다는 보장은 없습니다. 모든 요청의 이력을 확인할 때 서버 로그를 함께 보는 이유입니다.
+
+[P07 2단계로 돌아가기](#book/p07-2)
