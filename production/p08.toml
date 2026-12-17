@@ -1,0 +1,30 @@
+# JunyoungJung · 2026-12-17
+project = "p08"
+folder = "CityWeather"
+package = "org.androidatlas.weather"
+variant = "compose"
+title = "날씨"
+goal = "위치를 허용하지 않아도 도시를 선택하고 마지막 관측 시각과 기온을 확인한다."
+challenge = "두 도시를 번갈아 조회해 이전 도시의 관측값이 섞이지 않는지 확인한다."
+
+[[steps]]
+id = "p08-1"
+title = "부산을 눌렀는데 서울 날씨가 보인다면"
+topics = ["v10-1"]
+start = "시작본에서 부산을 누르면 선택한 도시와 관측 도시가 다르다."
+actions = ["부산과 서울의 관측표 비교", "조회 함수에서 도시 대조", "서울과 부산을 번갈아 선택", "서울로 돌아와 관측 시각 비교"]
+expect = "서울은 18°C에 09:00, 부산은 23°C에 09:10이다."
+recovery = "관측 도시가 계속 서울이면 Weather.kt에서 첫 항목을 그대로 돌려주는지 확인한다."
+shots = [{id="p08-bug",surface="emulator",label="부산을 선택했지만 서울의 기온과 시각이 보이는 시작 화면"},{id="p08-busan",surface="emulator",label="부산 관측값을 표시한 수정 화면"}]
+clips = [{id="p08-cities",surface="emulator",label="서울에서 부산으로 이동하고 서울 관측 시각을 다시 확인"}]
+
+[[steps]]
+id = "p08-2"
+title = "위치를 거절해도 도시를 바꾸려면"
+topics = ["v14-1"]
+start = "도시를 직접 선택해 조회할 수 있고 위치 권한은 아직 정하지 않았다."
+actions = ["부산 선택", "위치 권한 요청 거절", "직접 서울과 부산 선택", "위치 권한 요청 허용", "부산 직접 선택"]
+expect = "거절하면 부산이 남고 허용하면 실습 위치인 서울이 선택된다. 어느 쪽에서도 직접 선택으로 바꿀 수 있다."
+recovery = "요청 창이 다시 뜨지 않으면 가상 기기에서 실습 앱의 위치 권한을 매번 묻기로 바꾸고 실행한다."
+shots = [{id="p08-kept",surface="emulator",label="위치 미허용 직후 유지한 부산"},{id="p08-manual",surface="emulator",label="거절 후 직접 고른 서울"},{id="p08-granted",surface="emulator",label="허용 후 실습 위치 서울"}]
+clips = [{id="p08-permit",surface="emulator",label="같은 부산 화면에서 위치 거절과 허용의 차이 확인"}]
