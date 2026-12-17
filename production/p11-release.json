@@ -1,0 +1,406 @@
+{
+  "author": "JunyoungJung",
+  "date": "2026-12-17",
+  "clips": {
+    "p11-switch": {
+      "title": "같은 플레이어에서 A와 B의 첫 화면 보기",
+      "seconds": 8,
+      "note": "A에서 B로, 다시 A로 바꿉니다. 영상 안의 글자와 파일 이름을 대조하세요."
+    },
+    "p11-seek": {
+      "title": "일시정지한 채 30초로 이동하고 B로 바꾸기",
+      "seconds": 18,
+      "note": "위쪽 시계와 아래 자막을 대조하세요. B로 바꾼 직후 첫 장면과 30초의 노을 자막이 차례로 보입니다."
+    }
+  },
+  "files": {
+    "book/assets/p11-a30.jpg": {
+      "bytes": 84120,
+      "sha256": "ffcec1eb36ce35ce709d300c97d0b8fe0a60af3f6810f186a82ac4d050eb667a"
+    },
+    "book/assets/p11-b.jpg": {
+      "bytes": 60259,
+      "sha256": "e790da8ebd30bf9021bb9ad6775fb0a2929e2540c68dca0c99dd95d73b2d0ce0"
+    },
+    "book/assets/p11-b0.jpg": {
+      "bytes": 78248,
+      "sha256": "8b0f368b702ae92938591569308c57179ae696cb01d54da44cf00bcdad751ca2"
+    },
+    "book/practice/p11/solution/.gitignore": {
+      "bytes": 225,
+      "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
+    },
+    "book/practice/p11/solution/MEDIA.md": {
+      "bytes": 657,
+      "sha256": "9f4ed175b51e76617a5f4c16e43b99281318bfc262d2c12a84951588416f389b"
+    },
+    "book/practice/p11/solution/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p11/solution/app/build.gradle.kts": {
+      "bytes": 1754,
+      "sha256": "63c741c20e4575885927b957452edccebf79eba59acf949e75a37b492f8b4cad"
+    },
+    "book/practice/p11/solution/app/src/androidTest/java/org/androidatlas/video/LessonTest.kt": {
+      "bytes": 378,
+      "sha256": "3069f4440b8289148fb3731d5b792019ffd991a799d9180881c5781122d2e540"
+    },
+    "book/practice/p11/solution/app/src/androidTest/java/org/androidatlas/video/SeekTest.kt": {
+      "bytes": 1203,
+      "sha256": "b84b90e5a2a508729a6521fce7338403494e2ed6da97a66b515d2733d0216071"
+    },
+    "book/practice/p11/solution/app/src/main/AndroidManifest.xml": {
+      "bytes": 1053,
+      "sha256": "6c6050921a87216a769eadd9f5e62e97617ecd829a573a6dfde9c715d838a065"
+    },
+    "book/practice/p11/solution/app/src/main/assets/a.mp4": {
+      "bytes": 454939,
+      "sha256": "b22842e80cddb4590b63f76038900ed67eef0b7900e6cfe5c6d6fb44ff8febfe"
+    },
+    "book/practice/p11/solution/app/src/main/assets/a.vtt": {
+      "bytes": 665,
+      "sha256": "4e6fdf2e1261c0e3658b6d01a4b8f6e1fe3b344fdf9109c4b7aae7ac3ba78f97"
+    },
+    "book/practice/p11/solution/app/src/main/assets/b.mp4": {
+      "bytes": 408400,
+      "sha256": "7af3363d0e5a87a3b25b2b62dddc8d66157c7b2b94f465d6a91c52e77526de28"
+    },
+    "book/practice/p11/solution/app/src/main/assets/b.vtt": {
+      "bytes": 665,
+      "sha256": "141ab85f3f0533920f762b8ce95ffd25c376e101fe3dc78d3115a98813a0e2cb"
+    },
+    "book/practice/p11/solution/app/src/main/java/org/androidatlas/video/Lesson.kt": {
+      "bytes": 212,
+      "sha256": "f12c06d422c35076b3ccb255b943e1b644cd61931fb4e4bda77c97633e80b4fd"
+    },
+    "book/practice/p11/solution/app/src/main/java/org/androidatlas/video/MainActivity.kt": {
+      "bytes": 4042,
+      "sha256": "61de593ac0677b09c903899ff7d1115754aa90fc8d236da51d61729e0a891991"
+    },
+    "book/practice/p11/solution/app/src/main/java/org/androidatlas/video/Playback.kt": {
+      "bytes": 1352,
+      "sha256": "398a8c581961a7ce45c51b2c8d8d4c1e1b7b8617667ba4ba7f8a93003c4d0488"
+    },
+    "book/practice/p11/solution/app/src/main/keepRules/rules.keep": {
+      "bytes": 418,
+      "sha256": "cd9f36ade2d8604e1b7cf24eff5b171f9c0816c0aa013ba7eb55be4fe2e1dac7"
+    },
+    "book/practice/p11/solution/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p11/solution/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p11/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p11/solution/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p11/solution/app/src/main/res/values/strings.xml": {
+      "bytes": 146,
+      "sha256": "8b2a810517f16b165bacbf31761d49354cfbc01fa2251997e465daddde7c421d"
+    },
+    "book/practice/p11/solution/app/src/main/res/values/themes.xml": {
+      "bytes": 150,
+      "sha256": "3126214abd146126f8bf1b2b8f0d57d345dd2febf0b70c8ddd8d4d6879e6d057"
+    },
+    "book/practice/p11/solution/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p11/solution/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p11/solution/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p11/solution/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p11/solution/gradle/libs.versions.toml": {
+      "bytes": 1748,
+      "sha256": "ed3d64aae699f6be5fa57d9ecd787f57d655ed1b3705c7c72357033747f211f0"
+    },
+    "book/practice/p11/solution/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p11/solution/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p11/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p11/solution/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p11/solution/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p11/solution/settings.gradle.kts": {
+      "bytes": 619,
+      "sha256": "8bad1b45929f1ac716d463f3260e0c320799aa51bf04232e79d217777fadd403"
+    },
+    "book/practice/p11/solution/steps/01/LessonTest.kt": {
+      "bytes": 378,
+      "sha256": "3069f4440b8289148fb3731d5b792019ffd991a799d9180881c5781122d2e540"
+    },
+    "book/practice/p11/solution/steps/01/MainActivity.kt": {
+      "bytes": 2304,
+      "sha256": "28e09da72560e210050b6841d13652fddacb64190924e0178535cd8e50bc6ba8"
+    },
+    "book/practice/p11/solution/steps/01/Playback.kt": {
+      "bytes": 208,
+      "sha256": "1cd65f2c36e7572d1730c3a11d733c28613eb408efd4e04aa242e30b7ac8e96e"
+    },
+    "book/practice/p11/solution/steps/02/LessonTest.kt": {
+      "bytes": 378,
+      "sha256": "3069f4440b8289148fb3731d5b792019ffd991a799d9180881c5781122d2e540"
+    },
+    "book/practice/p11/solution/steps/02/MainActivity.kt": {
+      "bytes": 4042,
+      "sha256": "61de593ac0677b09c903899ff7d1115754aa90fc8d236da51d61729e0a891991"
+    },
+    "book/practice/p11/solution/steps/02/Playback.kt": {
+      "bytes": 1352,
+      "sha256": "398a8c581961a7ce45c51b2c8d8d4c1e1b7b8617667ba4ba7f8a93003c4d0488"
+    },
+    "book/practice/p11/solution/steps/02/SeekTest.kt": {
+      "bytes": 1203,
+      "sha256": "b84b90e5a2a508729a6521fce7338403494e2ed6da97a66b515d2733d0216071"
+    },
+    "book/practice/p11/starter/.gitignore": {
+      "bytes": 225,
+      "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
+    },
+    "book/practice/p11/starter/MEDIA.md": {
+      "bytes": 657,
+      "sha256": "9f4ed175b51e76617a5f4c16e43b99281318bfc262d2c12a84951588416f389b"
+    },
+    "book/practice/p11/starter/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p11/starter/app/build.gradle.kts": {
+      "bytes": 1754,
+      "sha256": "63c741c20e4575885927b957452edccebf79eba59acf949e75a37b492f8b4cad"
+    },
+    "book/practice/p11/starter/app/src/main/AndroidManifest.xml": {
+      "bytes": 1053,
+      "sha256": "6c6050921a87216a769eadd9f5e62e97617ecd829a573a6dfde9c715d838a065"
+    },
+    "book/practice/p11/starter/app/src/main/assets/a.mp4": {
+      "bytes": 454939,
+      "sha256": "b22842e80cddb4590b63f76038900ed67eef0b7900e6cfe5c6d6fb44ff8febfe"
+    },
+    "book/practice/p11/starter/app/src/main/assets/a.vtt": {
+      "bytes": 665,
+      "sha256": "4e6fdf2e1261c0e3658b6d01a4b8f6e1fe3b344fdf9109c4b7aae7ac3ba78f97"
+    },
+    "book/practice/p11/starter/app/src/main/assets/b.mp4": {
+      "bytes": 408400,
+      "sha256": "7af3363d0e5a87a3b25b2b62dddc8d66157c7b2b94f465d6a91c52e77526de28"
+    },
+    "book/practice/p11/starter/app/src/main/assets/b.vtt": {
+      "bytes": 665,
+      "sha256": "141ab85f3f0533920f762b8ce95ffd25c376e101fe3dc78d3115a98813a0e2cb"
+    },
+    "book/practice/p11/starter/app/src/main/java/org/androidatlas/video/Lesson.kt": {
+      "bytes": 212,
+      "sha256": "f12c06d422c35076b3ccb255b943e1b644cd61931fb4e4bda77c97633e80b4fd"
+    },
+    "book/practice/p11/starter/app/src/main/java/org/androidatlas/video/MainActivity.kt": {
+      "bytes": 1319,
+      "sha256": "b37e50b7bbd408ff11faa9e516d2daa01225de9e4b4cd143d92dc50de6a2e0d5"
+    },
+    "book/practice/p11/starter/app/src/main/keepRules/rules.keep": {
+      "bytes": 418,
+      "sha256": "cd9f36ade2d8604e1b7cf24eff5b171f9c0816c0aa013ba7eb55be4fe2e1dac7"
+    },
+    "book/practice/p11/starter/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p11/starter/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p11/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p11/starter/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p11/starter/app/src/main/res/values/strings.xml": {
+      "bytes": 146,
+      "sha256": "8b2a810517f16b165bacbf31761d49354cfbc01fa2251997e465daddde7c421d"
+    },
+    "book/practice/p11/starter/app/src/main/res/values/themes.xml": {
+      "bytes": 150,
+      "sha256": "3126214abd146126f8bf1b2b8f0d57d345dd2febf0b70c8ddd8d4d6879e6d057"
+    },
+    "book/practice/p11/starter/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p11/starter/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p11/starter/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p11/starter/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p11/starter/gradle/libs.versions.toml": {
+      "bytes": 1748,
+      "sha256": "ed3d64aae699f6be5fa57d9ecd787f57d655ed1b3705c7c72357033747f211f0"
+    },
+    "book/practice/p11/starter/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p11/starter/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p11/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p11/starter/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p11/starter/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p11/starter/settings.gradle.kts": {
+      "bytes": 619,
+      "sha256": "8bad1b45929f1ac716d463f3260e0c320799aa51bf04232e79d217777fadd403"
+    },
+    "media/p11-seek.mp4": {
+      "bytes": 116458,
+      "sha256": "ffee15626319b824d406c849e4371b9c4c14d31429e4d2980f7c908bcb02965b"
+    },
+    "media/p11-seek.vtt": {
+      "bytes": 637,
+      "sha256": "cad4367d2fa9845d58c76dd5e71883891a207001edc798d28f4f7700ac9f25d0"
+    },
+    "media/p11-switch.mp4": {
+      "bytes": 45052,
+      "sha256": "b253a13452a5f9ab6dc6fbd90cbc3cf18328d8d5475e24dbb97877683af7b4bd"
+    },
+    "media/p11-switch.vtt": {
+      "bytes": 319,
+      "sha256": "c76a456b5fa17782bf0c1f41c7ad22fc681ed8f1ebb49a06b7f8827eb1c55d39"
+    }
+  }
+}
