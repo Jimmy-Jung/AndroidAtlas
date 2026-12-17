@@ -61,3 +61,14 @@ expect = "두 저장소의 결과가 같다. 시간 초과와 쓰기 실패 때�
 recovery = "응답 순번, 파일에서 다시 읽은 순번, 선택한 강의와 질문 제목을 차례로 비교하고 처음 어긋난 조건만 되돌린다."
 shots = [{id="p13-timeout",surface="emulator",label="두 저장소의 초기 기록 일치와 응답 시간 초과"},{id="p13-write",surface="emulator",label="3번 수신 후 쓰기 실패와 다시 읽기 버튼"},{id="p13-wrong",surface="emulator",label="B를 선택한 상태에서 A가 표시된 질문 패널"},{id="p13-recovered",surface="emulator",label="복구 후 B의 빈 질문과 A의 3번 수신 이벤트"}]
 clips = [{id="p13-replay",surface="emulator",label="자동 검사로 통신, 저장, 화면 오류를 차례로 주입하고 같은 턴에서 복구하기"}]
+
+[[steps]]
+id = "p13-6"
+title = "성능 측정과 배포 후보 점검"
+topics = ["v16-3", "v19-5", "v20-3"]
+start = "5단계까지 완성한 debug 앱에 A의 30초 북마크와 B의 첫 답이 있다. A의 진도는 50초, 선택한 B는 30초다."
+actions = ["두 빌드 유형의 설정과 서명, 민감 정보 점검", "녹화를 끄고 중지한 앱을 열어 B의 질문까지 다섯 차례 스크롤", "같은 시작 화면에서 별도로 스크롤 녹화", "B에서 복습 목록으로 A 30초 이동", "여섯 시나리오와 제출 준비 상태 판정"]
+expect = "B의 오프라인 30초 화면에서 B1만 보인다. 복습으로 A의 30초에 도착한다. 측정값을 기록해도 서명하지 않은 AAB의 제출은 보류한다."
+recovery = "화면 높이와 저장한 선택, 답변 수를 맞추고 매번 통계를 초기화한다. 서명 결과와 빌드 유형을 구별한다."
+shots = [{id="p13-top",surface="emulator",label="오프라인으로 연 B의 30초와 빈 필기"},{id="p13-bottom",surface="emulator",label="한 번 스크롤한 뒤의 B1 답과 두 강의의 이벤트"}]
+clips = [{id="p13-inspect",surface="emulator",label="스크롤 측정 구간과 복습 과제를 별도로 다시 실행하기"}]
