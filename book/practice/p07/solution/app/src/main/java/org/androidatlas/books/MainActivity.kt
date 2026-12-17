@@ -16,14 +16,30 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val state by model.state.collectAsStateWithLifecycle()
-            BookPage(state.loading, model::submit) {
-                if (state.id == 0) {
-                    Text("검색어를 골라 보세요.")
-                } else {
-                    Text("요청 #${state.id} · ${state.query}", color = MaterialTheme.colorScheme.primary)
-                    Results(state.result)
-                }
-            }
+            SearchScreen(state, model::submit, model::cancel, model::retry)
+        }
+    }
+}
+
+@Composable
+fun SearchScreen(
+    state: SearchState,
+    submit: (String) -> Unit,
+    cancel: () -> Unit,
+    retry: () -> Unit
+) {
+    BookPage(submit) {
+        if (state.id == 0) {
+            Text("검색어를 골라 보세요.")
+        } else {
+            Text("요청 #${state.id} · ${state.query}", color = MaterialTheme.colorScheme.primary)
+            if (state.cancelled) Text("사용자가 검색을 취소했습니다.")
+            else Results(state.result)
+            if (state.loading) OutlinedButton(onClick = cancel) { Text("취소") }
+            if (state.canRetry) Button(onClick = retry) { Text("${state.query} 재시도") }
+            HorizontalDivider()
+            Text("최근 기록", style = MaterialTheme.typography.titleMedium)
+            Text(state.events.joinToString("\n"))
         }
     }
 }
