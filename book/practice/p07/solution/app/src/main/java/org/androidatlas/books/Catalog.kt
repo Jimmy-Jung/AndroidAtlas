@@ -48,6 +48,10 @@ suspend fun search(api: Catalog, query: String, id: Int): Outcome {
     } catch (_: IOException) {
         return Outcome.Disconnected
     }
+    return decode(response)
+}
+
+fun decode(response: Response<Page>): Outcome {
     if (!response.isSuccessful) return Outcome.Http(response.code())
     val books = response.body()?.books ?: return Outcome.Invalid
     if (books.isEmpty()) return Outcome.Empty

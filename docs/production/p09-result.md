@@ -55,3 +55,27 @@
 - 시작본 사본에 각 단계 파일을 차례로 적용하고 `:app:assembleDebug :app:testDebugUnitTest`를 실행했다. 3단계 5건과 4단계 6건이 통과했다. 출판된 원고의 사각형 코드와 테스트를 적용한 뒤 모든 Kotlin 파일이 완성본과 일치했고 7건이 통과했다.
 - 출판 함수가 만든 두 ZIP 안의 파일명과 바이트를 각각 대조했다. 촬영 계획, 원고 인용, V12.1·V12.2·V07.2와 3단계, V06.2와 4단계의 양방향 연결을 검사했다. 기초 지식의 변환과 제스처, View 관련 설명은 [그리기](https://developer.android.com/develop/ui/compose/graphics/draw/overview), [포인터 입력](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures), [커스텀 View](https://developer.android.com/develop/ui/views/layout/custom-views/custom-drawing) 문서와 대조했다.
 - 화면 크기 변경은 한 에뮬레이터의 표시 크기를 변경한 실험이다. 실기기, 스타일러스, 여러 손가락 입력, 대량 필기 성능은 검사하지 않았다.
+
+## P09.4 선택 비교 · 세 그리기 화면
+
+2026-12-17에 [시작본의 변경 파일](../../book/practice/p09/starter/steps/p09-compare/)과 [완성본](../../book/practice/p09/solution/)을 대조했다. 모두 같은 1080 × 720 PNG를 열었다. 사진 선택과 저장은 Android 일기에만 있다. 비교 화면에서는 일기와 분리된 획을 사용했다.
+
+| 구현 | 기준 획 두 번 | 되돌리기 한 번 뒤 그리기 영역 축소 | 연속 녹화 |
+| --- | --- | --- | --- |
+| [Custom View](../../book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/BoatView.kt) | [원점 (0, 384) px, 배율 0.922](../../book/assets/p09-view-both.jpg) | [원점 (0, 276.5) px, 배율 0.664](../../book/assets/p09-view-small.jpg) | [14.79초](../../media/p09-view.mp4) |
+| [Compose Canvas](../../book/practice/p09/solution/app/src/main/java/org/androidatlas/diary/Drawing.kt) | [원점 (0, 384) px, 배율 0.922](../../book/assets/p09-compose-both.jpg) | [원점 (0, 276.5) px, 배율 0.664](../../book/assets/p09-compose-small.jpg) | [17.17초](../../media/p09-compose.mp4) |
+| [UIKit](../../book/practice/p09/solution/iOS/Boat/Drawing.swift) | [원점 (0, 140.7) pt, 배율 0.343](../../book/assets/p09-uikit-both.jpg) | [원점 (0, 101.3) pt, 배율 0.247](../../book/assets/p09-uikit-small.jpg) | [19.88초](../../media/p09-uikit.mp4) |
+
+- 각 화면에 자유롭게 선을 긋고 지운 뒤 같은 기준 획 두 개를 넣었다. 한 번 취소하고 영역을 줄이자 해의 체크와 녹색 경계만 남았다. 원본 첫 점은 계속 (184, 180)이었다. 마지막 획까지 지우면 선과 경계가 사라졌다.
+- 세 구현에서 두 획, 한 획, 축소한 한 획을 각각 캡처했다. 원본 PNG 캡처 9장에서 하늘색의 시작 행과 너비로 그림 영역을 찾고, 기준 좌표를 화면에 투영했다. 각 점 주변 11 × 11픽셀에 보라색 #5C187D가 있는지 RGB 각 채널의 차이 10 미만으로 검사했다. 두 획일 때는 여섯 점 모두에서 색이 검출됐다. 취소 후와 축소 후에는 해의 세 점에서만 검출됐다. 선 전체의 픽셀 일치나 성능을 측정한 실험은 아니다.
+- Android 16 AtlasPhone(1080 × 2400)에서 [비교 UI 검사](../../book/practice/p09/solution/app/src/androidTest/java/org/androidatlas/diary/ComparisonTest.kt)를 adb로 실행했다. Espresso 3.5.1은 InputManager 조회에서 멈췄다. 3.7.0으로 바꾸고 구현 전에는 ‘획 비교’ 버튼을 찾지 못해 실패했고 구현 후 두 방식 모두 통과했다. 자유 입력은 별도로 adb의 swipe로 시험했다.
+- Xcode 27.2, iOS 27.2 iPhone 17 시뮬레이터(1206 × 2622)에서 [UIKit UI 검사](../../book/practice/p09/solution/iOS/Tests/DrawingTests.swift)를 실행했다. 사진만 있는 판본에서 기준 버튼을 찾지 못했다. 초기 구현은 뷰의 크기를 너무 일찍 읽어 배율이 0이었다. Stage.layoutSubviews에서 그리기 영역을 배치한 뒤 자유 입력과 두 기준 획, 취소와 축소, 마지막 취소 검사가 통과했다.
+- Android 두 녹화는 마지막 화면을 2초 연장했다. UIKit 녹화는 앱 실행을 기다리는 앞부분을 덜어 내고 조작 구간을 1/6 속도로 재생하며 끝을 1초 연장했다. 세 영상은 폭 720픽셀, 24fps로 변환해 초별 화면과 한국어 자막을 대조했다. 원본과 해시, 좌표 검사 자료는 외장 작업 폴더의 `evidence/p09/compose/p09-4/comparison`에 남겼다.
+
+### 내려받은 자료와 독립 과제
+
+1. 출판 함수로 만든 로컬 사이트에서 HTTP로 받은 [시작본](../../book/practice/p09/starter/) 67개, [완성본](../../book/practice/p09/solution/) 60개 파일을 각각 경로와 바이트 단위로 대조하고 unzip으로 풀었다. 두 ZIP의 Android debug 빌드에 성공했다. 시작 앱의 JVM 테스트 대상은 비어 있다. 본문 순서대로 시작본에 2~4단계 파일과 경계 풀이를 적용한 판본, 비교를 추가한 판본, 완성본에서 각각 JVM 7건이 통과했다. 비교를 더한 뒤 앱 소스와 테스트, Gradle 버전 목록, iOS 소스가 완성본과 일치했다.
+2. 비교 녹화 APK와 설치본 SHA-256은 `aab65ca69e06e948cf7c397ee02755a5fa05a030a6ba38f084d55012900e4b99`였다. 완성 ZIP에서 빌드한 APK는 내부 파일 중 classes3.dex가 달랐다. 이 빌드와 설치본의 SHA-256은 `495c18fd07f0389975d21d0ced47bc3c4c32c57e1ed24fcf65cc1987c42d0a3a`였다. 이 설치본에서 일기의 독립 과제를 다시 실행했다. 두 획을 감싸던 사각형이 첫 취소 때 해 안으로 줄었고, 두 번째 취소 뒤에는 사라졌다. 강제 종료 후 다시 열어도 0획이었다.
+3. 두 ZIP의 BoatInk 스킴을 xcodebuild로 빌드했다. 사진을 여는 시작본 검사와 완성본 비교 검사 각각 1건이 통과했다. 검수 도중 이전 ZIP과 같은 폴더에 덮어 풀었을 때 처음에는 이전 배율 0 화면이 재현됐다. 바이트 대조 후 Drawing.swift의 수정 시각을 갱신해 다시 빌드했다.
+4. Playwright CLI로 Chrome에서 전체 진행 영상의 시작 시각 0:00, 0:12, 0:34, 0:50과 해당 실습 주소를 확인했다. 0:50부터 복원과 세 비교 영상이 이어지고 자막 파일도 바뀌었다. 4단계 실습 링크로 이동해 너비 1200과 390픽셀에서 본문 가로 넘침이 없고 비교 사진 여섯 장이 열리는 것을 확인했다. Atlas 검사, 촬영 계획 검사와 저장소 테스트 7건도 통과했다.
+5. 실제 기기, 두 손가락 이상, 스타일러스, IDE 메뉴 조작과 독립 학습자 검수는 포함하지 않았다.
