@@ -11,6 +11,16 @@
       "title": "초안만 고치고 상세와 목록 확인하기",
       "seconds": 20,
       "note": "2단계 코드로 같은 동작을 반복했습니다. 마지막 6초는 수정 후 JDB 출력 사진입니다."
+    },
+    "p05-draft": {
+      "title": "회전한 초안과 저장한 메모",
+      "seconds": 25,
+      "note": "같은 내용을 세 번 편집합니다. 뒤로 가기, 취소, 저장 뒤의 상세를 비교하세요."
+    },
+    "p05-update": {
+      "title": "버전 1의 메모를 열고 정렬하기",
+      "seconds": 31,
+      "note": "독립 과제를 포함한 앱으로 업데이트했습니다. 다시 시작한 뒤 검색 결과가 없는 화면에서도 전체 목록을 복원합니다."
     }
   },
   "files": {
@@ -30,6 +40,26 @@
       "bytes": 56245,
       "sha256": "d6dbf462a38f1e67bd11f28fecdddc97b53efa70f017c4956663a2ca3dbd4163"
     },
+    "book/assets/p05-empty.jpg": {
+      "bytes": 49311,
+      "sha256": "272f7d00d5337eda3e2713d4d32c68905a59e0a8475dcf39f65d15cda9bc0a23"
+    },
+    "book/assets/p05-reopened.jpg": {
+      "bytes": 72137,
+      "sha256": "de29ea319a69161d7f1f5e3d9bf096a28693b62ef9448ad0872d3706f8c3fef4"
+    },
+    "book/assets/p05-restored.jpg": {
+      "bytes": 55664,
+      "sha256": "01b4f518cc143fcb108b3bb978ca999b2ba426ad5a5c106c1fac5ef22e1ae1c2"
+    },
+    "book/assets/p05-rows.jpg": {
+      "bytes": 52176,
+      "sha256": "1c2792c449ffb8889f1636587e8879a3a6f9a14827253ffbd1bc73a927794841"
+    },
+    "book/assets/p05-saved.jpg": {
+      "bytes": 39888,
+      "sha256": "2f8c8cbd5c20415d06f81a59a3bdb39b900fbc1e393e3ef1abf1105f60871135"
+    },
     "book/assets/p05-shared.jpg": {
       "bytes": 57259,
       "sha256": "17778f1096c0ad41c3b760fc829098b038733017b4a08436f8e8311464e2982c"
@@ -43,20 +73,40 @@
       "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
     },
     "book/practice/p05/solution/app/build.gradle.kts": {
-      "bytes": 1637,
-      "sha256": "6bf1a478e402f7a88b57ad7b7ff6da2d01f44ed4495b92e442ac00504e7e1ec5"
+      "bytes": 2053,
+      "sha256": "5ef56360178fa429625ab33ded588880ccf2b351324823fa729af264b720d65e"
     },
     "book/practice/p05/solution/app/src/main/AndroidManifest.xml": {
       "bytes": 1051,
       "sha256": "5a28e3db9149503401e5017549b9ce6df93f8799643edf96bfd9e141631bfc99"
     },
+    "book/practice/p05/solution/app/src/main/assets/walk-v1.db": {
+      "bytes": 12288,
+      "sha256": "02dcc9196dc3b437e4ec8df64c102a2cb0491bf3732aecc7cd1bae561cd6514b"
+    },
     "book/practice/p05/solution/app/src/main/java/org/androidatlas/notes/Editor.kt": {
-      "bytes": 721,
-      "sha256": "185a2335ce9852f4d9d4af0d74ea176588b4cfdcebd20cb05a75ecba38afc9d4"
+      "bytes": 808,
+      "sha256": "3cfc2894b6f882fe64624654de262efd1009111f0996e05aa719b37be8fe3f67"
     },
     "book/practice/p05/solution/app/src/main/java/org/androidatlas/notes/MainActivity.kt": {
-      "bytes": 3527,
-      "sha256": "5882d461a6123a63509fffeeb380b466f56d15aa0b405d39f8961685836308d7"
+      "bytes": 5573,
+      "sha256": "5e97f71cd796f7c9b7280b78b4a64fcf8ad40bcc9bfa5ace42be0bdb08de5c10"
+    },
+    "book/practice/p05/solution/app/src/main/java/org/androidatlas/notes/Notebook.kt": {
+      "bytes": 1652,
+      "sha256": "7105b42eae082cc89839d654b54515c13415e7bbdc8db7202a132eb2f3007a42"
+    },
+    "book/practice/p05/solution/app/src/main/java/org/androidatlas/notes/Notes.kt": {
+      "bytes": 1461,
+      "sha256": "bcbfd932e7f3a1110687fce5fd8e3c1987323c3a5cfd84455a9ba277da09f68a"
+    },
+    "book/practice/p05/solution/app/src/main/java/org/androidatlas/notes/Search.kt": {
+      "bytes": 322,
+      "sha256": "242ebb9ced0bb4f9b2dae14d23a4f6929b6a986ebecc22c0bba7a13b71d20738"
+    },
+    "book/practice/p05/solution/app/src/main/java/org/androidatlas/notes/Sort.kt": {
+      "bytes": 665,
+      "sha256": "a8d32e9d1452fe27f257619a304a8a4f6c15ccc8b6bad599f1e2b312723734b4"
     },
     "book/practice/p05/solution/app/src/main/keepRules/rules.keep": {
       "bytes": 418,
@@ -142,6 +192,18 @@
       "bytes": 1080,
       "sha256": "4dce58a34e6506c64d7ccb5ea5dee83f7ada77ecd638013f6ac8862ab68cd866"
     },
+    "book/practice/p05/solution/app/src/test/java/org/androidatlas/notes/RowsTest.kt": {
+      "bytes": 693,
+      "sha256": "e7d6ce6a5c0d19bde813f5a31702719643358fbaef9d19df8a0b1e95d80ed0df"
+    },
+    "book/practice/p05/solution/app/src/test/java/org/androidatlas/notes/SaveTest.kt": {
+      "bytes": 614,
+      "sha256": "4ad67975537a9ee5d3809fefa31417404f40af536a9b8a95eefa945cf56e477b"
+    },
+    "book/practice/p05/solution/app/src/test/java/org/androidatlas/notes/SearchTest.kt": {
+      "bytes": 589,
+      "sha256": "5dbf6b79c3d8123edcf8d981b81c13bca6354de71134dd06312b8d5cd19c0007"
+    },
     "book/practice/p05/solution/build.gradle.kts": {
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
@@ -193,6 +255,10 @@
     "book/practice/p05/starter/app/src/main/AndroidManifest.xml": {
       "bytes": 1051,
       "sha256": "5a28e3db9149503401e5017549b9ce6df93f8799643edf96bfd9e141631bfc99"
+    },
+    "book/practice/p05/starter/app/src/main/assets/walk-v1.db": {
+      "bytes": 12288,
+      "sha256": "02dcc9196dc3b437e4ec8df64c102a2cb0491bf3732aecc7cd1bae561cd6514b"
     },
     "book/practice/p05/starter/app/src/main/java/org/androidatlas/notes/Editor.kt": {
       "bytes": 680,
@@ -318,6 +384,62 @@
       "bytes": 618,
       "sha256": "2f9da0564cd73a258ec3c68a80ebc2957f1ce84cd3d502f8f12560982c23c6a7"
     },
+    "book/practice/p05/starter/steps/03/Editor.kt": {
+      "bytes": 808,
+      "sha256": "3cfc2894b6f882fe64624654de262efd1009111f0996e05aa719b37be8fe3f67"
+    },
+    "book/practice/p05/starter/steps/03/MainActivity.kt": {
+      "bytes": 4445,
+      "sha256": "1576297941d8ac741690eb2b23f6a5ae64ddf57c54fcf70e4be017f9bbe22e8e"
+    },
+    "book/practice/p05/starter/steps/03/Notebook.kt": {
+      "bytes": 1508,
+      "sha256": "f6a94ba902ae198d4e88ff7997214a73d7d1cd23b149f184d47ed71ede966519"
+    },
+    "book/practice/p05/starter/steps/03/Notes.kt": {
+      "bytes": 1075,
+      "sha256": "9107c1b932a8296793e6ac417c51f757bafeea94eb4354fbee2c10745f629f1c"
+    },
+    "book/practice/p05/starter/steps/03/RowsTest.kt": {
+      "bytes": 693,
+      "sha256": "e7d6ce6a5c0d19bde813f5a31702719643358fbaef9d19df8a0b1e95d80ed0df"
+    },
+    "book/practice/p05/starter/steps/03/SaveTest.kt": {
+      "bytes": 614,
+      "sha256": "4ad67975537a9ee5d3809fefa31417404f40af536a9b8a95eefa945cf56e477b"
+    },
+    "book/practice/p05/starter/steps/03/build.gradle.kts": {
+      "bytes": 1984,
+      "sha256": "377f36dbcbd2e1fae6e60b66759d22f740518bfca3af447870b37a2ef0da98e9"
+    },
+    "book/practice/p05/starter/steps/04/MainActivity.kt": {
+      "bytes": 5082,
+      "sha256": "0038c252ab6dbe9835755075fab4076658e2987f551c8761d9bf2ec674062450"
+    },
+    "book/practice/p05/starter/steps/04/Notebook.kt": {
+      "bytes": 1652,
+      "sha256": "7105b42eae082cc89839d654b54515c13415e7bbdc8db7202a132eb2f3007a42"
+    },
+    "book/practice/p05/starter/steps/04/Notes.kt": {
+      "bytes": 1461,
+      "sha256": "bcbfd932e7f3a1110687fce5fd8e3c1987323c3a5cfd84455a9ba277da09f68a"
+    },
+    "book/practice/p05/starter/steps/04/Sort.kt": {
+      "bytes": 665,
+      "sha256": "a8d32e9d1452fe27f257619a304a8a4f6c15ccc8b6bad599f1e2b312723734b4"
+    },
+    "book/practice/p05/starter/steps/04/build.gradle.kts": {
+      "bytes": 2053,
+      "sha256": "5ef56360178fa429625ab33ded588880ccf2b351324823fa729af264b720d65e"
+    },
+    "media/p05-draft.mp4": {
+      "bytes": 285481,
+      "sha256": "8a776e3f0b67cffe18c2aefd0a7f411e4cda25921c38a7ccc9100410718cb115"
+    },
+    "media/p05-draft.vtt": {
+      "bytes": 679,
+      "sha256": "637be3afab990e34d25f298f0e30e20da17475a5e251ce00533a83ba230f8b68"
+    },
     "media/p05-isolate.mp4": {
       "bytes": 160755,
       "sha256": "698a0722326a5a3b746cf55c043408594634db71ecd1a78b63be297713d1f812"
@@ -333,6 +455,14 @@
     "media/p05-leak.vtt": {
       "bytes": 570,
       "sha256": "eecee85874a305531bb35183149aa5b096c926b3fe5867ed048961ffd5e883f2"
+    },
+    "media/p05-update.mp4": {
+      "bytes": 486653,
+      "sha256": "eda744750b627bbd30a1bfb853ea2d76df81d3c97a810a7715d5eaf3a2bda8eb"
+    },
+    "media/p05-update.vtt": {
+      "bytes": 797,
+      "sha256": "774ee6e64cb5bd1fb47fb4137a6a4217b877acbacb73d22fe1c16696a6a2066e"
     }
   }
 }

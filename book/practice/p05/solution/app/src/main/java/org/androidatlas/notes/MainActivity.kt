@@ -2,6 +2,8 @@
 package org.androidatlas.notes
 
 import android.os.Bundle
+import androidx.activity.viewModels
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -10,53 +12,80 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
+    private val book by viewModels<Notebook>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme(lightColorScheme(primary = Color(0xFF14655C))) {
-                NotePad()
+                NotePad(book)
             }
         }
     }
 }
 
 @Composable
-fun NotePad() {
-    val editor = remember { Editor(sampleNote()) }
-    var detail by remember { mutableStateOf(false) }
-    val draft = editor.draft
-    fun back() {
-        if (draft != null) editor.cancel() else detail = false
-    }
-    BackHandler(enabled = detail) { back() }
+fun NotePad(book: Notebook) {
+    val rows by book.rows.collectAsStateWithLifecycle(emptyList())
+    var query by rememberSaveable { mutableStateOf("") }
+    val selected = rows.find { it.id == book.selected }
+    val editor = book.editor
+    BackHandler(enabled = book.selected != null) { book.back() }
     Surface(Modifier.fillMaxSize(), color = Color(0xFFF6F8F7)) {
         Column(
             Modifier.safeDrawingPadding().imePadding()
                 .verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            Text("산책 일지   /   01", color = MaterialTheme.colorScheme.primary)
-            Text(
-                when {
-                    !detail -> "메모 목록"
-                    draft == null -> "메모 상세"
-                    else -> "메모 편집"
-                },
-                style = MaterialTheme.typography.headlineLarge
-            )
-            Summary(if (detail) "원본" else "12월 17일", editor.original)
+            Text("산책 일지   /   DB 2", color = MaterialTheme.colorScheme.primary)
             when {
-                !detail -> Button({ detail = true }) { Text("상세 열기") }
-                draft == null -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Button(editor::begin) { Text("편집") }
-                    OutlinedButton(::back) { Text("목록") }
+                selected == null -> {
+                    Text("메모 목록", style = MaterialTheme.typography.headlineLarge)
+                    val byTitle by book.byTitle.collectAsStateWithLifecycle(false)
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(if (byTitle) "현재 제목순" else "현재 번호순",
+                            Modifier.align(androidx.compose.ui.Alignment.CenterVertically))
+                        OutlinedButton(book::toggleOrder) {
+                            Text(if (byTitle) "번호순" else "제목순")
+                        }
+                    }
+                    OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(),
+                        label = { Text("제목 검색") }, singleLine = true)
+                    val shown = visible(rows, byTitle, query)
+                    if (query.isNotEmpty()) {
+                        if (shown.isEmpty()) Text("검색 결과가 없습니다")
+                        OutlinedButton({ query = "" }) { Text("전체 보기") }
+                    }
+                    shown.forEach { row ->
+                        Summary("번호 ${row.id}   ·   저장 ${row.saves}회", row.note())
+                        Button({ book.selected = row.id }) { Text("상세 열기") }
+                    }
                 }
-                else -> DraftForm(draft, editor::rename, editor::addTag, editor::cancel)
+                editor == null -> {
+                    Text("메모 상세", style = MaterialTheme.typography.headlineLarge)
+                    Summary("저장본", selected.note())
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Button({ book.begin(selected) }) { Text("편집") }
+                        OutlinedButton(book::back) { Text("목록") }
+                    }
+                }
+                else -> {
+                    Text("메모 편집", style = MaterialTheme.typography.headlineLarge)
+                    Summary("저장본", selected.note())
+                    if (book.writing) Text("저장 중…")
+                    else {
+                        if (book.error) Text("저장할 수 없습니다. 다시 시도하세요.")
+                        editor.draft?.let {
+                            DraftForm(it, editor::rename, editor::addTag, book::back, book::save)
+                        }
+                    }
+                }
             }
         }
     }
@@ -81,7 +110,8 @@ private fun DraftForm(
     draft: Note,
     onRename: (String) -> Unit,
     onTag: (String) -> Unit,
-    onCancel: () -> Unit
+    onCancel: () -> Unit,
+    onSave: () -> Unit
 ) {
     OutlinedTextField(
         value = draft.title,
@@ -95,5 +125,8 @@ private fun DraftForm(
         OutlinedButton({ onRename("겨울 산책") }) { Text("겨울 산책") }
         OutlinedButton({ onTag("눈") }, enabled = "눈" !in draft.tags) { Text("눈 추가") }
     }
-    Button(onCancel) { Text("취소") }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onSave, enabled = draft.title.isNotBlank()) { Text("저장") }
+        OutlinedButton(onCancel) { Text("취소") }
+    }
 }
