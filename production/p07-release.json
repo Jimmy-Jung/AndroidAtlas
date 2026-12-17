@@ -26,12 +26,21 @@
       "title": "Kotlin 두 번으로 초판과 개정판 순서 뒤집기",
       "seconds": 9,
       "note": "첫 접수 뒤 다시 검색했습니다. 마지막 화면을 잠시 유지했습니다."
+    },
+    "p07-rx-search": {
+      "title": "RxJava로 판본, 취소와 재시도, 늦은 응답 확인하기",
+      "seconds": 24,
+      "note": "최근 기록에서 3번 취소와 5번 제외를 구분하세요. 마지막 화면을 잠시 유지했습니다."
     }
   },
   "files": {
     "book/assets/p07-cancel.jpg": {
       "bytes": 76768,
       "sha256": "0384640479580b3ccb1933c7ae29f095a509ae9e6c7f34aedc981744411f6ca8"
+    },
+    "book/assets/p07-coroutine.jpg": {
+      "bytes": 122118,
+      "sha256": "8707ec33ba8443d2278908f0174aa47277320531587da0aa2464d1cec9ec18c7"
     },
     "book/assets/p07-drop.jpg": {
       "bytes": 74394,
@@ -73,9 +82,21 @@
       "bytes": 89817,
       "sha256": "ccac054ee1133a934bc517c8d0742bcbfda67fdcd5f21202c105e5e0b163cc25"
     },
+    "book/assets/p07-rx-retry.jpg": {
+      "bytes": 110376,
+      "sha256": "25b82b68f3d0a60dea97e0aba0e4de5adfbc3e14d9d0ad19cdbdb6fe9d24a45e"
+    },
+    "book/assets/p07-rx.jpg": {
+      "bytes": 122163,
+      "sha256": "57cf0a4bc9839342c34842eda7fcd806a2e38dff191aa5b256f40ad665a1db06"
+    },
     "book/assets/p07-same.jpg": {
       "bytes": 122645,
       "sha256": "76e87a7a8a463826ac14d7feebc47f792919fea42d3b61255b0f4d70375d8edc"
+    },
+    "book/assets/p07-swift.jpg": {
+      "bytes": 144384,
+      "sha256": "a8f8c972a0e2252987a30fc7615ea72eafe0cf7bfde9fb401bd5176259b2f6f1"
     },
     "book/practice/p07/solution/.gitignore": {
       "bytes": 225,
@@ -86,8 +107,8 @@
       "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
     },
     "book/practice/p07/solution/app/build.gradle.kts": {
-      "bytes": 2047,
-      "sha256": "21e03565759ddd0ae34ffbaa3c5d357122f078bf26f9c2899f82f82918f652ba"
+      "bytes": 2231,
+      "sha256": "555d69232f4b378ee861e4751235f271b42e99d9e3ad4c963034deb34565ead9"
     },
     "book/practice/p07/solution/app/src/debug/AndroidManifest.xml": {
       "bytes": 184,
@@ -102,16 +123,20 @@
       "sha256": "8277c7826f2838c23974e45d5dd1714e5a7ed294344ce5ea3ba2d7c0ad465f3a"
     },
     "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/Catalog.kt": {
-      "bytes": 1844,
-      "sha256": "e00a27e76e68abca236cae6079a94ed6e7d355f80c4efb0b49b05e78ff8ef3a4"
+      "bytes": 1923,
+      "sha256": "6729a1bad5e5b6e22d38304cb122a2610bf87ffa375dd4720a5faa74d6584f0d"
     },
     "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/Controls.kt": {
       "bytes": 2384,
       "sha256": "0411cf50995ae4c5ee1b5126c764ef878f093cf90c0e3174376f9fe8539fc8fe"
     },
     "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/MainActivity.kt": {
-      "bytes": 2372,
-      "sha256": "339a5a1971f3a169d63036236a934bf46cc56388e8cb54c067716b76f3b56960"
+      "bytes": 2374,
+      "sha256": "06cff9f06f94198cce4bb7109d21aa90122d6ff0657443961bb5b0189edae339"
+    },
+    "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/RxSearchModel.kt": {
+      "bytes": 3307,
+      "sha256": "d6623512eb3d3b291d56bcd4302b849777191bf0918f2b4c89c306c2941bdfb6"
     },
     "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/SearchModel.kt": {
       "bytes": 1920,
@@ -197,6 +222,10 @@
       "bytes": 3692,
       "sha256": "578123d7aef949ad8d3406512d383bc4bacfcd0d1398ddefe16b1b6a5f19a634"
     },
+    "book/practice/p07/solution/app/src/test/java/org/androidatlas/books/RxRequestsTest.kt": {
+      "bytes": 2792,
+      "sha256": "cb47ff21fed4b084ff48bc35ff5cf5c431fc548568341ad52868430e4ecea8ed"
+    },
     "book/practice/p07/solution/app/src/test/java/org/androidatlas/books/SearchTest.kt": {
       "bytes": 2115,
       "sha256": "c2f86452f2b2013f835ac96e83f8ed5128e6770e822187311e27cb9c51d6a541"
@@ -249,6 +278,10 @@
       "bytes": 1920,
       "sha256": "2b3ccb4d2b02550387081b1aa2c6d7f408eef20c6d7d94b0ca3c1ee9394e8db0"
     },
+    "book/practice/p07/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
     "book/practice/p07/solution/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -265,10 +298,6 @@
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
     },
-    "book/practice/p07/solution/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
-    },
     "book/practice/p07/solution/gradlew": {
       "bytes": 8728,
       "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
@@ -276,6 +305,30 @@
     "book/practice/p07/solution/gradlew.bat": {
       "bytes": 2937,
       "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p07/solution/iOS/BookSearch.xcodeproj/project.pbxproj": {
+      "bytes": 13328,
+      "sha256": "c802fe89023b6acfd9fbcfbd3478d00ed9db50b563d56ef6389f9d521871a190"
+    },
+    "book/practice/p07/solution/iOS/BookSearch.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    "book/practice/p07/solution/iOS/BookSearch.xcodeproj/xcshareddata/xcschemes/BookSearch.xcscheme": {
+      "bytes": 3977,
+      "sha256": "7e97590bc85a108ce2dd2b1e115deb34b9318259cd57a81ddfbed8bdb1f9c266"
+    },
+    "book/practice/p07/solution/iOS/SwiftUI/BookSearchApp.swift": {
+      "bytes": 5608,
+      "sha256": "8591b6e5bba57607fee9bcb8cc7c020cdc20684f63370920f946ca1fe4c60cda"
+    },
+    "book/practice/p07/solution/iOS/Tests/SearchTests.swift": {
+      "bytes": 1864,
+      "sha256": "6a08c8c8d4f58916b62d650a3d6c1b1580dcd148ede5752a3029af5c7c9ed1a2"
+    },
+    "book/practice/p07/solution/iOS/project.yml": {
+      "bytes": 709,
+      "sha256": "9b26050a55afb3ffe420ab5579dbbeedcd0bdbb8d9354d08e947f917babca1de"
     },
     "book/practice/p07/solution/server/books.py": {
       "bytes": 2226,
@@ -405,6 +458,10 @@
       "bytes": 218,
       "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
     },
+    "book/practice/p07/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
     "book/practice/p07/starter/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -420,10 +477,6 @@
     "book/practice/p07/starter/gradle/wrapper/gradle-wrapper.properties": {
       "bytes": 369,
       "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
-    },
-    "book/practice/p07/starter/gradle.properties": {
-      "bytes": 1120,
-      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
     },
     "book/practice/p07/starter/gradlew": {
       "bytes": 8728,
@@ -480,6 +533,14 @@
     "media/p07-reverse.vtt": {
       "bytes": 436,
       "sha256": "7a2e76ddda4e4e9b9d62dc92ff17f11c3a8482bf34e25a5082952d90d011b910"
+    },
+    "media/p07-rx-search.mp4": {
+      "bytes": 250054,
+      "sha256": "5763ff49fe8c30dbba483b7440a46cf9f234bd1a200c3b26d7ef991c223a5c33"
+    },
+    "media/p07-rx-search.vtt": {
+      "bytes": 936,
+      "sha256": "5582b05a766f811b9de0f5ab6d36054d40bbc140b491c3839f966034e3fbdb47"
     },
     "media/p07-same-query.mp4": {
       "bytes": 69985,
