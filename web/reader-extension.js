@@ -50,34 +50,101 @@ const watch = new IntersectionObserver(entries => {
   }
 })
 
-function player(clip) {
+function clock(seconds) {
+  const total = Math.round(seconds)
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0')
+}
+
+function film(label, seconds) {
   const panel = document.createElement('details')
   panel.className = 'aa-film'
   const heading = document.createElement('summary')
   const title = document.createElement('strong')
-  title.textContent = clip.title
+  title.textContent = label
   const time = document.createElement('span')
-  time.textContent = Math.floor(clip.seconds / 60) + ':' + String(clip.seconds % 60).padStart(2, '0')
+  time.textContent = clock(seconds)
   heading.append(title, time)
+  panel.append(heading)
+  return panel
+}
+
+function projectFilm(lesson) {
+  const steps = book.sections.filter(section => lessons[section.id]?.project === lesson.project)
+    .sort((a, b) => lessons[a.id].number - lessons[b.id].number)
+  const total = lessons[steps.at(-1).id].end
+  const panel = film('전체 진행 영상', total)
+  const video = attachVideo(panel)
+  const now = document.createElement('div')
+  now.className = 'aa-scene'
+  const label = document.createElement('span')
+  label.setAttribute('aria-live', 'polite')
+  const position = document.createElement('span')
+  now.append(label, position)
+  const list = document.createElement('div')
+  list.className = 'aa-timeline'
+  const scenes = []
+  let current = 0
+
+  function select(index, play) {
+    scenes[current].button.removeAttribute('aria-current')
+    current = index
+    const {clip, button, number} = scenes[index]
+    button.setAttribute('aria-current', 'step')
+    label.textContent = number + '단계 · ' + clip.title
+    setClip(video, clip)
+    position.textContent = clock(clip.start) + ' / ' + clock(total)
+    if (play) video.play().catch(error => {
+      if (error.name !== 'AbortError' && current === index) {
+        label.textContent = '영상에서 재생을 눌러 주세요. · ' + clip.title
+      }
+    })
+  }
+
+  for (const {id, title} of steps) {
+    const row = document.createElement('div')
+    const button = document.createElement('button')
+    button.type = 'button'
+    const time = document.createElement('span')
+    time.textContent = clock(lessons[id].start)
+    button.append(time, title)
+    const start = scenes.length
+    for (const clip of lessons[id].clips) scenes.push({clip, button, number: lessons[id].number})
+    button.addEventListener('click', () => {
+      video.scrollIntoView({block: 'center', behavior: 'instant'})
+      select(start, true)
+    })
+    const link = document.createElement('a')
+    link.href = '#book/' + id
+    link.textContent = '실습'
+    link.setAttribute('aria-label', title + ' 실습')
+    link.addEventListener('click', () => {
+      video.pause()
+      panel.open = false
+    })
+    row.append(button, link)
+    list.append(row)
+  }
+  panel.append(now, list)
+  video.addEventListener('timeupdate', () => {
+    position.textContent = clock(scenes[current].clip.start + video.currentTime) + ' / ' + clock(total)
+  })
+  video.addEventListener('ended', () => {
+    if (!panel.open || !panel.isConnected) return
+    if (current + 1 < scenes.length) select(current + 1, true)
+    else select(0, false)
+  })
+  panel.addEventListener('toggle', () => {
+    if (panel.open && !video.hasAttribute('src')) select(0, false)
+  })
+  return panel
+}
+
+function attachVideo(panel) {
   const video = document.createElement('video')
   video.controls = true
   video.playsInline = true
   video.preload = 'none'
-  video.src = 'media/' + clip.id + '.mp4'
-  video.dataset.clip = clip.id
-  video.setAttribute('aria-label', clip.title)
-  const track = document.createElement('track')
-  track.kind = 'captions'
-  track.label = '한국어'
-  track.srclang = 'ko'
-  track.src = 'media/' + clip.id + '.vtt'
-  track.default = true
-  video.append(track)
-  const note = document.createElement('p')
-  note.textContent = clip.note || (clip.id === 'launch'
-    ? '가상 기기 연속 녹화 · 설치 대기 시간을 포함합니다. 인사말이 나온 뒤에는 화면 변화가 거의 없습니다.'
-    : 'Studio 실습 장면을 순서대로 편집했습니다. 전체 화면으로 보면 코드가 더 잘 보입니다.')
-  panel.append(heading, video, note)
+  panel.append(video)
   panel.addEventListener('toggle', () => {
     if (panel.open) video.preload = 'auto'
     else video.pause()
@@ -91,6 +158,31 @@ function player(clip) {
     watch.unobserve(video)
     if (playing === video) playing = null
   })
+  return video
+}
+
+function setClip(video, clip) {
+  video.src = 'media/' + clip.id + '.mp4'
+  video.setAttribute('aria-label', clip.title)
+  const track = document.createElement('track')
+  track.kind = 'captions'
+  track.label = '한국어'
+  track.srclang = 'ko'
+  track.src = 'media/' + clip.id + '.vtt'
+  track.default = true
+  video.replaceChildren(track)
+}
+
+function player(clip) {
+  const panel = film(clip.title, clip.seconds)
+  const video = attachVideo(panel)
+  video.dataset.clip = clip.id
+  setClip(video, clip)
+  const note = document.createElement('p')
+  note.textContent = clip.note || (clip.id === 'launch'
+    ? '가상 기기 연속 녹화 · 설치 대기 시간을 포함합니다. 인사말이 나온 뒤에는 화면 변화가 거의 없습니다.'
+    : 'Studio 실습 장면을 순서대로 편집했습니다. 전체 화면으로 보면 코드가 더 잘 보입니다.')
+  panel.append(note)
   return panel
 }
 
@@ -156,6 +248,7 @@ export const extension = {
       tools.append(link)
     }
     article.querySelector('h1').after(tools)
+    if (lesson.number === 1 && lesson.total > 1) tools.after(projectFilm(lesson))
     const images = article.querySelectorAll('img[src*="assets/"]')
     // 앞 절의 사진을 내려받기 전에도 현재 절의 시작 위치가 같아야 한다.
     for (const image of images) {

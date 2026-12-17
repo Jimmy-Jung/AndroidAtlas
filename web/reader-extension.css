@@ -27,7 +27,7 @@
 }
 .aa-film[open] summary::before { content: '−'; }
 .aa-film summary span { font-variant-numeric: tabular-nums; }
-.aa-film video { width: 100%; aspect-ratio: 8 / 5; max-height: 70vh; display: block; background: #16191d; }
+.aa-film video { width: 100%; aspect-ratio: auto 8 / 5; max-height: 70vh; display: block; background: #16191d; }
 .aa-film video[data-clip="launch"] { aspect-ratio: 1; }
 article[data-book-id^="p01-"] .aa-film video { aspect-ratio: 1; background: #122023; }
 article[data-book-id^="p02-"] .aa-film video { aspect-ratio: 3 / 4; background: #102833; }
@@ -128,3 +128,42 @@ pre .language-kotlin .hljs-type { color: #086375; }
   .aa-tools b { width: 100%; }
   .aa-film summary { gap: .55rem; }
 }
+
+.aa-scene {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  justify-content: space-between;
+  padding: .7rem 1rem;
+  background: #163038;
+  color: white;
+}
+.aa-scene span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.aa-timeline > div {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #cbe1d9;
+}
+.aa-timeline button, .aa-timeline a[href] {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.aa-timeline button {
+  flex: 1;
+  text-align: left;
+  gap: .8rem;
+  line-height: 1.5;
+  background: transparent;
+}
+.aa-timeline button span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.aa-timeline a[href] { white-space: nowrap; }
+.aa-timeline button:hover, .aa-timeline a:hover { text-decoration: underline; }
+.aa-timeline button[aria-current] { font-weight: 700; background: #dceee8; }
