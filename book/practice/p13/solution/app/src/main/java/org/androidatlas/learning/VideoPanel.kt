@@ -1,7 +1,7 @@
 // JunyoungJung · 2026-12-17
 package org.androidatlas.learning
 
-import android.view.View
+import android.view.TextureView
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -11,10 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.Player
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.ui.PlayerView
 
-@androidx.annotation.OptIn(UnstableApi::class)
 @Composable
 fun VideoPanel(player: LecturePlayer) {
     val video = player.video
@@ -37,14 +34,13 @@ fun VideoPanel(player: LecturePlayer) {
     Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
         AndroidView(
             factory = { context ->
-                PlayerView(context).apply {
-                    useController = false
-                    subtitleView?.visibility = View.GONE
+                TextureView(context).also {
+                    video.setVideoTextureView(it)
+                    video.prepare()
                 }
             },
             modifier = Modifier.fillMaxSize(),
-            update = { it.player = video },
-            onRelease = { it.player = null },
+            onRelease = { video.clearVideoTextureView(it) },
         )
         if (caption.isNotEmpty()) {
             Surface(

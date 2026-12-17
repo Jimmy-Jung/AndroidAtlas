@@ -56,7 +56,6 @@ fun rememberLecturePlayer(id: String): LecturePlayer {
         )
         val video = ExoPlayer.Builder(context).build()
         video.setMediaItem(lectureItem(id), progress.savedMs ?: 0L)
-        video.prepare()
         LecturePlayer(video, progress)
     }
     DisposableEffect(player) {
