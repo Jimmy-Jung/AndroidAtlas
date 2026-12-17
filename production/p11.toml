@@ -56,8 +56,14 @@ id = "p11-5"
 title = "데이터를 기다리는 동안 일시정지하기"
 topics = ["v13-5"]
 start = "영상별 위치가 남는 앱과 응답 지연을 조절할 서버가 있다."
-actions = ["루프백 서버와 기기 연결", "재생을 요청한 채 버퍼링 관찰", "같은 요청 중 일시정지", "준비가 끝난 두 화면 대조"]
-expect = "버퍼링 중에도 재생 의사가 표시된다. 일시정지를 누른 경우에는 준비가 끝나도 멈춘다."
-recovery = "연결 오류가 나면 로컬로 복귀한 뒤 서버와 포트 전달을 확인하고 다시 시도한다."
-shots = [{id="p11-wait",surface="emulator",label="버퍼링 중 재생 요청 상태"},{id="p11-hold",surface="emulator",label="버퍼링 도중 일시정지를 요청한 상태"},{id="p11-still",surface="emulator",label="데이터가 도착한 뒤에도 유지되는 일시정지 상태"}]
-clips = [{id="p11-buffer",surface="emulator",label="5초 지연을 두고 재생을 기다릴 때와 일시정지를 누를 때의 차이"}]
+actions = ["루프백 서버와 기기 연결", "재생을 요청한 채 버퍼링 관찰", "같은 요청 중 일시정지", "준비가 끝난 두 화면 대조", "A를 두 플랫폼에서 재생하고 일시정지한 뒤 30초로 이동"]
+expect = "버퍼링 중에도 재생 의사가 표시된다. 일시정지를 누른 경우에는 준비가 끝나도 멈춘다. Media3와 AVPlayer에서 요청과 확인 여섯 줄, A 00:30, 파도 자막과 정지가 보인다."
+recovery = "연결 오류가 나면 로컬로 복귀한 뒤 서버와 포트 전달을 확인하고 다시 시도한다. 비교는 다시 시작을 눌러 첫 자막부터 확인한다."
+shots = [{id="p11-wait",surface="emulator",label="버퍼링 중 재생 요청 상태"},{id="p11-hold",surface="emulator",label="버퍼링 도중 일시정지를 요청한 상태"},{id="p11-still",surface="emulator",label="데이터가 도착한 뒤에도 유지되는 일시정지 상태"},
+  {id="p11-media3-time",surface="emulator",label="Media3의 30초 버퍼링과 정지 확인"},
+  {id="p11-avplayer-time",surface="simulator",label="AVPlayer의 탐색 전후 위치와 정지 확인"},
+]
+clips = [{id="p11-buffer",surface="emulator",label="5초 지연을 두고 재생을 기다릴 때와 일시정지를 누를 때의 차이"},
+  {id="p11-media3",surface="emulator",label="Media3에서 재생, 일시정지, 30초 이동과 확인"},
+  {id="p11-avplayer",surface="simulator",label="AVPlayer에서 재생, 일시정지, 30초 이동과 확인"},
+]

@@ -26,6 +26,16 @@
       "title": "같은 5초 동안 다른 재생 요청 보내기",
       "seconds": 19,
       "note": "첫 전송은 기다리고 두 번째 전송 도중에는 일시정지를 누릅니다. 두 요청의 시계와 버튼을 비교합니다."
+    },
+    "p11-media3": {
+      "title": "Media3에서 30초 위치와 버퍼링 비교하기",
+      "seconds": 11,
+      "note": "탐색 요청과 확인 두 줄을 비교하세요. 마지막 정지 장면은 3초 늘렸습니다."
+    },
+    "p11-avplayer": {
+      "title": "AVPlayer에서 같은 순서로 영상 A 제어하기",
+      "seconds": 13,
+      "note": "탐색 요청과 확인 두 줄에서 영상 위치가 언제 30초로 바뀌는지 확인합니다."
     }
   },
   "files": {
@@ -520,6 +530,118 @@
     "media/p11-window.vtt": {
       "bytes": 750,
       "sha256": "b94d866b67eb8ef5cd0a151cd884a868e6c482c62fac690813e96d30e4028db5"
+    },
+    "book/practice/p11/solution/iOS/Player/App.swift": {
+      "bytes": 524,
+      "sha256": "dc52ba0ebaffa6905a33f8f92b4855665a7f14f5ca1fccccde0e1d2327f248b8"
+    },
+    "book/practice/p11/solution/iOS/Player/Comparison.swift": {
+      "bytes": 5240,
+      "sha256": "8ef18c5a5749f96749db338abb1596290bd50deb779e734556de70970c73a142"
+    },
+    "book/practice/p11/solution/iOS/Tests/WaveTests.swift": {
+      "bytes": 957,
+      "sha256": "83c076535130a2beea69b5510d417f58516d149ddcec9beefe0069c619f5903a"
+    },
+    "book/practice/p11/solution/iOS/WaveLab.xcodeproj/project.pbxproj": {
+      "bytes": 14716,
+      "sha256": "aa15ad1ba4e94a582737a2863ab2bb43cfdb3e54c2d10e07f7a14240f604c477"
+    },
+    "book/practice/p11/solution/iOS/WaveLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    "book/practice/p11/solution/iOS/WaveLab.xcodeproj/xcshareddata/xcschemes/WaveLab.xcscheme": {
+      "bytes": 3922,
+      "sha256": "53d36886bfb22a8d89d81eb0bdabdcbf9cbecf0ab620667e8f17b26ec6a907e1"
+    },
+    "book/practice/p11/solution/iOS/project.yml": {
+      "bytes": 832,
+      "sha256": "18d9e8caf8e5b7d3566edb78c9c0cb4244453149b338db935533fbc15c69b459"
+    },
+    "book/practice/p11/solution/steps/compare/ComparisonTest.kt": {
+      "bytes": 868,
+      "sha256": "00210a65da4906d676a0f758a6013e5c4992b98b3832ac465353486cd9865a68"
+    },
+    "book/practice/p11/solution/steps/compare/MainActivity.kt": {
+      "bytes": 6353,
+      "sha256": "fad5caac03b03ef19442ad4051565d9e747193f6e08896b5a01a5837b60a0156"
+    },
+    "book/practice/p11/solution/steps/compare/Playback.kt": {
+      "bytes": 1352,
+      "sha256": "398a8c581961a7ce45c51b2c8d8d4c1e1b7b8617667ba4ba7f8a93003c4d0488"
+    },
+    "book/practice/p11/starter/iOS/Player/App.swift": {
+      "bytes": 524,
+      "sha256": "dc52ba0ebaffa6905a33f8f92b4855665a7f14f5ca1fccccde0e1d2327f248b8"
+    },
+    "book/practice/p11/starter/iOS/Player/Comparison.swift": {
+      "bytes": 440,
+      "sha256": "8c7e1ae5023ecd2136ae3ff9d956efd67b5496049e1aba15225809f05f79db1f"
+    },
+    "book/practice/p11/starter/iOS/Tests/WaveTests.swift": {
+      "bytes": 254,
+      "sha256": "aabeb2517642f4284eae1a6ec4c019ae79d604c8ac413db6c0e7a271b45c2ebc"
+    },
+    "book/practice/p11/starter/iOS/WaveLab.xcodeproj/project.pbxproj": {
+      "bytes": 14716,
+      "sha256": "aa15ad1ba4e94a582737a2863ab2bb43cfdb3e54c2d10e07f7a14240f604c477"
+    },
+    "book/practice/p11/starter/iOS/WaveLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata": {
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    "book/practice/p11/starter/iOS/WaveLab.xcodeproj/xcshareddata/xcschemes/WaveLab.xcscheme": {
+      "bytes": 3922,
+      "sha256": "53d36886bfb22a8d89d81eb0bdabdcbf9cbecf0ab620667e8f17b26ec6a907e1"
+    },
+    "book/practice/p11/starter/iOS/project.yml": {
+      "bytes": 832,
+      "sha256": "18d9e8caf8e5b7d3566edb78c9c0cb4244453149b338db935533fbc15c69b459"
+    },
+    "book/practice/p11/starter/steps/compare/Comparison.swift": {
+      "bytes": 5240,
+      "sha256": "8ef18c5a5749f96749db338abb1596290bd50deb779e734556de70970c73a142"
+    },
+    "book/practice/p11/starter/steps/compare/ComparisonTest.kt": {
+      "bytes": 868,
+      "sha256": "00210a65da4906d676a0f758a6013e5c4992b98b3832ac465353486cd9865a68"
+    },
+    "book/practice/p11/starter/steps/compare/MainActivity.kt": {
+      "bytes": 6353,
+      "sha256": "fad5caac03b03ef19442ad4051565d9e747193f6e08896b5a01a5837b60a0156"
+    },
+    "book/practice/p11/starter/steps/compare/Playback.kt": {
+      "bytes": 1352,
+      "sha256": "398a8c581961a7ce45c51b2c8d8d4c1e1b7b8617667ba4ba7f8a93003c4d0488"
+    },
+    "book/practice/p11/starter/steps/compare/WaveTests.swift": {
+      "bytes": 957,
+      "sha256": "83c076535130a2beea69b5510d417f58516d149ddcec9beefe0069c619f5903a"
+    },
+    "book/assets/p11-avplayer-time.jpg": {
+      "bytes": 187591,
+      "sha256": "d3264db1875adb7e8902bdfd6220ff52dbec9f203e8c50f13eb807a2ee67a076"
+    },
+    "book/assets/p11-media3-time.jpg": {
+      "bytes": 162870,
+      "sha256": "6d1d89fa3b4f0c750be8c018d7813b365037dc24a1c071e4b153de5797777fa7"
+    },
+    "media/p11-avplayer.mp4": {
+      "bytes": 273334,
+      "sha256": "dad77617d3d8f6e0bd47e752e4f036d71d5beef8d2ec15d96f545d1e096afbf9"
+    },
+    "media/p11-avplayer.vtt": {
+      "bytes": 565,
+      "sha256": "956aef18f16185052ec9c24be61ca7e632c96112a7f9f2582aa70700af56d353"
+    },
+    "media/p11-media3.mp4": {
+      "bytes": 213510,
+      "sha256": "ab748599da7b964357dd2983d4cf5787c1107040640f496c3e19be43c9216eeb"
+    },
+    "media/p11-media3.vtt": {
+      "bytes": 533,
+      "sha256": "a3fc68eb655ac41df0de3fccd83647e937d399b6059b9ea7dbed1edc91392eb9"
     }
   }
 }
