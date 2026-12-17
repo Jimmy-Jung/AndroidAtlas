@@ -4,15 +4,26 @@
 
 [전체 설계](../../README.md) · [Atlas 확장](atlas.md) · [촬영과 검수](evidence.md) · [전용 집필 스킬](../../skills/android-atlas-author/SKILL.md)
 
-2단계에서 제작 설계와 촬영 계획, 계획 검사기를 만들었다. 3단계에서 이 절차를 적용한 [P00 파일럿의 검증 기록](p00-result.md)에 실제 앱과 촬영 범위, 웹 교재의 확인 결과를 정리했다.
+## 프로젝트별 촬영 계획과 검증 기록
 
-이어서 [P01 촬영 계획](../../production/p01.toml)에 맞춰 두 번째 프로젝트를 제작했다. [P01 검증 기록](p01-result.md)에는 단계별 소스와 촬영 화면의 차이, 실습 재현 결과를 적었다.
+계획에는 독자가 볼 장면과 예상 결과를, 기록에는 실제로 관찰한 결과와 확인하지 못한 조건을 적는다. [실습 첫 단계와 소스](../../README.md#프로젝트별-실습과-소스)에서 같은 번호의 앱을 찾을 수 있다.
 
-[P02 촬영 계획](../../production/p02.toml)과 [P02 검증 기록](p02-result.md)에서는 같은 입력을 다섯 화면에 재생하고, 회전과 백그라운드 프로세스 종료를 구별한다.
-
-[P03 촬영 계획](../../production/p03.toml)과 [P03 검증 기록](p03-result.md)에서는 같은 입력의 정확한 변환값과 반올림한 표시를 따로 확인한다.
-
-[P04 촬영 계획](../../production/p04.toml)과 [P04 검증 기록](p04-result.md)에서는 동명 항목 두 건의 체크와 필터를 세 화면에서 비교하고 DB를 조회한다.
+| 프로젝트 | 촬영 계획 | 실행과 촬영 기록 | 배포 파일과 해시 |
+|---|---|---|---|
+| P00 Hello Android | [계획](../../production/p00.toml) | [Preview와 설치 앱](p00-result.md) | [목록](../../production/p00-release.json) |
+| P01 프로필 카드 | [계획](../../production/p01.toml) | [글꼴과 접근성](p01-result.md) | [목록](../../production/p01-release.json) |
+| P02 정수 계산기 | [계획](../../production/p02.toml) | [다섯 화면의 키 입력](p02-result.md) | [목록](../../production/p02-release.json) |
+| P03 단위 변환기 | [계획](../../production/p03.toml) | [반올림 경계값](p03-result.md) | [목록](../../production/p03-release.json) |
+| P04 할 일 | [계획](../../production/p04.toml) | [목록과 DB](p04-result.md) | [목록](../../production/p04-release.json) |
+| P05 메모장 | [계획](../../production/p05.toml) | [원본과 초안](p05-result.md) | [목록](../../production/p05-release.json) |
+| P06 가계부 | [계획](../../production/p06.toml) | [월 합계와 잔액](p06-result.md) | [목록](../../production/p06-release.json) |
+| P07 도서 검색 | [계획](../../production/p07.toml) | [요청과 응답 순서](p07-result.md) | [목록](../../production/p07-release.json) |
+| P08 날씨 | [계획](../../production/p08.toml) | [도시와 관측 시각](p08-result.md) | [목록](../../production/p08-release.json) |
+| P09 사진 일기 | [계획](../../production/p09.toml) | [사진과 획 좌표](p09-result.md) | [목록](../../production/p09-release.json) |
+| P10 음악 플레이어 | [계획](../../production/p10.toml) | [두 곡과 재생 세션](p10-result.md) | [목록](../../production/p10-release.json) |
+| P11 동영상 플레이어 | [계획](../../production/p11.toml) | [프레임과 자막](p11-result.md) | [목록](../../production/p11-release.json) |
+| P12 AI 채팅 | [계획](../../production/p12.toml) | [질문과 응답 순번](p12-result.md) | [목록](../../production/p12-release.json) |
+| P13 학습 앱 | [계획](../../production/p13.toml) | [강의 전환과 재연결](p13-result.md) | [목록](../../production/p13-release.json) |
 
 ## 한 단계가 교재가 되기까지
 

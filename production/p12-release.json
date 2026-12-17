@@ -16,6 +16,16 @@
       "title": "첫 문구 뒤 홈으로 나갔다 돌아오기",
       "seconds": 20,
       "note": "홈에서 약 5초 기다렸습니다. 복귀 뒤 after=3을 찾으세요. 끝 화면을 잠시 유지했습니다."
+    },
+    "p12-stop": {
+      "title": "직접 중지하고 홈에서 복귀하기",
+      "seconds": 13,
+      "note": "서버 취소 확인 뒤에도 같은 턴의 3번이 남습니다. 끝 화면을 약 2초 유지했습니다."
+    },
+    "p12-late": {
+      "title": "두 턴의 4번 구별하기",
+      "seconds": 14,
+      "note": "앱에서 재현한 이전 문구를 제외하고 새 질문을 완료합니다. 끝 화면을 약 3초 유지했습니다."
     }
   },
   "files": {
@@ -35,6 +45,10 @@
       "bytes": 111986,
       "sha256": "505a19b3654bc1a068e7640b2bf0b157056a3ebb42ea5188c1be8cdda0826040"
     },
+    "book/assets/p12-next.jpg": {
+      "bytes": 104355,
+      "sha256": "535fa9aa790161b817b48f94cd47a5baa92846e5ba3c1107a2b4a4268dd21b2a"
+    },
     "book/assets/p12-replay.jpg": {
       "bytes": 116099,
       "sha256": "5d58465fcd4bcb8c6c200132b8a08c0afd1115f250089261b5acae824ee059c4"
@@ -46,6 +60,10 @@
     "book/assets/p12-resumed.jpg": {
       "bytes": 110523,
       "sha256": "c3501c084408e9f8fa507631c7a38f81e985aadcc79cf454b10cbdc6f4f222a8"
+    },
+    "book/assets/p12-stopped.jpg": {
+      "bytes": 102384,
+      "sha256": "eed7631cb9fd6f5f28e5613b842ed96a9d5876ade9c6b7627e7844166be8201b"
     },
     "book/practice/p12/solution/.gitignore": {
       "bytes": 262,
@@ -72,20 +90,20 @@
       "sha256": "26dc379c28f8768ed2fa2ec8c6437d79f0627586dc151ecde0a438bd9753bd04"
     },
     "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Answer.kt": {
-      "bytes": 572,
-      "sha256": "b86c5add3b810d739ef258682d28b937e952dd24a51313b72e0315ee4f477887"
+      "bytes": 684,
+      "sha256": "346c5d18ce615819c6de1e8b64d926812cef01d69b41f0a77eb9cff69feb27d1"
     },
     "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Chat.kt": {
-      "bytes": 3308,
-      "sha256": "155292a5a96c689693713392facc2774cdb8a60ab4549113a0d51eeaa09663b8"
+      "bytes": 4868,
+      "sha256": "fb40ed6469967c82f98afe9bb0b620aa89739c316621e934b80419421b94abdd"
     },
     "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/MainActivity.kt": {
-      "bytes": 1448,
-      "sha256": "b81a28d0336d26e37bba889485fbaab7a9fdb63b61297ec962cabe3572076f8d"
+      "bytes": 1982,
+      "sha256": "471fdd09a57c3d2705be82335cf02123d28cf18f976b05770fef536323190610"
     },
     "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Page.kt": {
-      "bytes": 1813,
-      "sha256": "7838f9186123816c3d80d0e97a597f4865e8265a19f8feaf1022177ffac2db6f"
+      "bytes": 1926,
+      "sha256": "fd8d49b0ba39b859fcf5a568145a49214e86da30ca8f418d8eb7e3730103e6ae"
     },
     "book/practice/p12/solution/app/src/main/java/org/androidatlas/chat/Server.kt": {
       "bytes": 3165,
@@ -171,9 +189,17 @@
       "bytes": 480,
       "sha256": "1b478d7e979e19f4c1577542b5dbe048d6a892db4f71078d181cf6e28174abf4"
     },
+    "book/practice/p12/solution/app/src/test/java/org/androidatlas/chat/OtherTurnTest.kt": {
+      "bytes": 715,
+      "sha256": "9017f71e375189fb59a7a425e6a1c3db638d2ba49c5f92ec1b4e2d3eff9128d6"
+    },
     "book/practice/p12/solution/app/src/test/java/org/androidatlas/chat/ReplayTest.kt": {
       "bytes": 733,
       "sha256": "91c98eeee91dc3dbdbfd53a4ad5dc871a308919208916d8c9cf83a54cb145103"
+    },
+    "book/practice/p12/solution/app/src/test/java/org/androidatlas/chat/StopTest.kt": {
+      "bytes": 492,
+      "sha256": "e5c1ca367c4172c6a3a12f9679ee31ce7aa42a970de65c9c86264e57ad57f453"
     },
     "book/practice/p12/solution/build.gradle.kts": {
       "bytes": 218,
@@ -318,6 +344,14 @@
     "book/practice/p12/solution/steps/03/MainActivity.kt": {
       "bytes": 1448,
       "sha256": "b81a28d0336d26e37bba889485fbaab7a9fdb63b61297ec962cabe3572076f8d"
+    },
+    "book/practice/p12/solution/steps/04/Chat.kt": {
+      "bytes": 4217,
+      "sha256": "053469e3c5c7555ede4a4973b02f1380e2800b0e0aa1d7aa7e1764d8a230eecd"
+    },
+    "book/practice/p12/solution/steps/04/MainActivity.kt": {
+      "bytes": 1724,
+      "sha256": "08ade91c9459fb23c18649eaf8a362a5fccba8b27bac042afcbb34fe040d1210"
     },
     "book/practice/p12/starter/.gitignore": {
       "bytes": 262,
@@ -563,6 +597,14 @@
       "bytes": 550,
       "sha256": "76b35d299d13b41db37e014ceaa335184c9950f7435395441ef2db42646d747c"
     },
+    "media/p12-late.mp4": {
+      "bytes": 138543,
+      "sha256": "b5b007b415b4198092b321eb33abf5f732aa6d9eb7345485d3fc9dd825376b82"
+    },
+    "media/p12-late.vtt": {
+      "bytes": 518,
+      "sha256": "6bc940c80c247c5f2b9a00106a7b3c41a54a76696862118de4cbdabfe5ae27be"
+    },
     "media/p12-retry.mp4": {
       "bytes": 152067,
       "sha256": "d6a4b868e2d89834997fa0fd73f2d2a7f2ee7cdae8656d507078c9906d53453e"
@@ -570,6 +612,14 @@
     "media/p12-retry.vtt": {
       "bytes": 551,
       "sha256": "e6053128b0febc935f2a6465edadf9ab7ec5d0710c352087a4405e3c3efbb692"
+    },
+    "media/p12-stop.mp4": {
+      "bytes": 318045,
+      "sha256": "8052c49d3cfb1825da561cb38e3fa548f9b1d4a1bb91b28035fec5d13354d15b"
+    },
+    "media/p12-stop.vtt": {
+      "bytes": 421,
+      "sha256": "690ee353fe96d9ad2ec86810a82cf4e647f57ac6b7d1df33f1c2b47e4b2ef384"
     },
     "media/p12-stream.mp4": {
       "bytes": 104009,

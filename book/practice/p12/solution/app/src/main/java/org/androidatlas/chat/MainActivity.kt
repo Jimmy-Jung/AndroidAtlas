@@ -23,14 +23,25 @@ class MainActivity : ComponentActivity() {
                     chat.receive()
                 }
             }
-            Page(lesson, chat.answer, chat.status, chat.history) {
+            Page(chat.question, chat.answer, chat.status, chat.history) {
+                val answer = chat.answer
                 if (chat.retry) {
-                    Button(onClick = chat::reconnect) { Text("이어 받기") }
-                } else {
-                    Button(onClick = { chat.ask(false) }, enabled = chat.attempt == 0) {
+                    Button(onClick = chat::reconnect) {
+                        Text(if (answer.stopped) "취소 다시 요청" else "이어 받기")
+                    }
+                }
+                if (answer.seq > 0 && !answer.done && !answer.stopped) {
+                    OutlinedButton(onClick = chat::stop) { Text("중지") }
+                }
+                if (chat.confirmed) {
+                    Button(onClick = { chat.ask(false) }) {
+                        Text(if (chat.question == lesson && answer.stopped) "다음 질문 · 안녕" else "교재 질문")
+                    }
+                } else if (chat.attempt == 0) {
+                    Button(onClick = { chat.ask(false) }) {
                         Text("질문 보내기")
                     }
-                    OutlinedButton(onClick = { chat.ask(true) }, enabled = chat.attempt == 0) {
+                    OutlinedButton(onClick = { chat.ask(true) }) {
                         Text("누락 실험")
                     }
                 }
