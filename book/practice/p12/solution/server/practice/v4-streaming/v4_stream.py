@@ -68,9 +68,20 @@ def create_app(db_path=".tutor-atlas/v4.db", tutor=run, *, delay=0.15,
         return finish(number, seq, "cancelled")
 
     @app.get("/turns/{number}/events")
-    def subscribe(number: int, after: int = Query(0, ge=0), gap: bool = False):
+    def subscribe(number: int, after: int = Query(0, ge=0), gap: bool = False,
+                  late_from: int | None = None):
         with closing(sqlite3.connect(db_path)) as db:
             turn = read(db, number)
+            # 실습 요청에만 취소된 교재 질문의 다음 조각을 새 구독에 섞는다.
+            late = None
+            if late_from is not None:
+                previous = read(db, late_from)
+                receipt = previous["delivery"]
+                if receipt["state"] != "cancelled" or receipt["seq"] != 3:
+                    raise HTTPException(409, "3번에서 중지한 턴을 선택하세요.")
+                late = frames(previous)[3]
+                if late["type"] != "delta":
+                    raise HTTPException(409, "4번이 문구인 턴을 선택하세요.")
 
         if turn["delivery"]["state"] == "cancelled":
             raise HTTPException(410, "중지한 턴입니다.")
@@ -85,12 +96,16 @@ def create_app(db_path=".tutor-atlas/v4.db", tutor=run, *, delay=0.15,
                 batch = [events[i] for i in (0, 1, 1, 3)]
             else:
                 batch = events[after:]
+            if late and after == 0 and not gap:
+                batch.insert(3, late)
             for event in batch:
-                sleep(delay * (4 if event["seq"] == 4 and after == 0 and not gap else 1))
+                sleep(delay * (4 if event["seq"] == 4 and event is not late and after == 0 and not gap else 1))
                 # 구독을 시작한 뒤 다른 요청이 중지했을 수도 있다.
                 with closing(sqlite3.connect(db_path)) as db:
                     if read(db, number)["delivery"]["state"] == "cancelled":
                         return
+                if event is late:
+                    print(f"late turn={late_from} seq=4 -> turn={number} before=4", flush=True)
                 yield json.dumps(event, ensure_ascii=False) + "\n"
 
         return StreamingResponse(stream(), media_type="application/x-ndjson")

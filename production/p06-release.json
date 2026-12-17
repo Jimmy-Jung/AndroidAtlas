@@ -425,8 +425,8 @@
       "sha256": "009a338a049cb60a30d4cff9d933b9e068988abdca69e17df1d2cf7fffdd833e"
     },
     "media/p06-edit.vtt": {
-      "bytes": 645,
-      "sha256": "7baa8382272fd9adf73e5d2145a525ecda9764ddc0358977e12d7b5651dd14f6"
+      "bytes": 678,
+      "sha256": "294e926547d270507a8ba2405f5fb552c6139e9806180ff0384738353ee43f0c"
     },
     "media/p06-entry.mp4": {
       "bytes": 155292,
@@ -449,8 +449,8 @@
       "sha256": "28c5198384d23273fd7debb61f099ced02aa883ccbace8c12262ee8df734e44a"
     },
     "media/p06-transfer.vtt": {
-      "bytes": 449,
-      "sha256": "b5841053216d3cfee4a58df9ac06f600114b218864c07fdb1eca17d0b145facb"
+      "bytes": 482,
+      "sha256": "ad4ebbbd05db64158c5f54bb1dc0b53416f8c0fd73a1889450f7e4e36b8c6c27"
     }
   }
 }

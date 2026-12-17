@@ -56,3 +56,11 @@ Gradle Wrapper 9.5.0, JBR 21.0.10, AGP 9.3.3, Kotlin Compose 플러그인 2.2.10
 - 재구성본의 재연결 검사 1개와 완성본의 곡 전환·재연결·시스템 제어 계측 검사 3개가 통과했다. 로컬 JVM 검사에는 소스가 없다. 완성본 설치 후 두 번째 곡을 고르고 실제 홈으로 이동했다. 20:27:11.285에 세션 ca2be69b의 hill 1893ms에서 연결을 놓고 20:27:15.488에 hill 6096ms로 다시 연결했다. 직후 화면에 같은 세션의 여름 언덕 00:07, 재생 중이 표시됐다.
 - Chrome과 Playwright CLI로 첫 절의 전체 진행 영상과 0:00, 0:10, 0:25, 0:42의 실습 주소를 확인했다. 3단계를 선택하고 재생 속도를 높여 4단계의 두 장면까지 영상과 자막이 바뀌는지, 접었을 때 멈추는지 확인했다. 3단계에서 알림 지식으로 이동한 후 응용 링크로 돌아왔다.
 - [오디오 포커스](https://developer.android.com/media/optimize/audio-focus), [세션 복귀 대상](https://developer.android.com/reference/androidx/media3/session/MediaSession.Builder), [알림 채널](https://developer.android.com/develop/ui/views/notifications/channels), [PendingIntent](https://developer.android.com/reference/android/app/PendingIntent)와 대조했다. FocusLab은 포커스 획득·반납만 한다. 실기기의 음향, 전화 수신·일시 포커스·음량 감소, IDE 실행 버튼, 장기 실행 중 시스템의 서비스 종료는 확인하지 않았다.
+
+## 재연결 검사와 곡 전환 검사가 같은 대기 함수를 쓴 판본
+
+기존 녹화의 앱 동작은 그대로 두었다. 계측 검사에서 `screen.awaitText`를 먼저 호출하면 참조 오류가 났다. [같은 폴더의 확장 함수](../../book/practice/p10/solution/app/src/androidTest/java/org/androidatlas/music/AwaitText.kt)를 추가한 뒤 다시 확인했다.
+
+- 로컬 HTTP로 받은 시작 ZIP 38개 파일과 완성 ZIP 55개 파일을 각각 원본과 비교했다. ZIP SHA-256 앞 12자리는 `1dc1b813b382`, `656cae52ac19`다.
+- 완성본부터 빌드하지 않아도 되도록 4단계에 대기 함수 원문을 넣었다. 시작본에서 네 단계의 코드 인용 17개를 순서대로 확인·적용하고 모듈을 등록했다. 단계 보관본과 완성본 전용 검사 2개를 제외한 46개 파일이 완성본과 일치했다.
+- 두 ZIP과 재구성본의 앱을 빌드했다. 재구성본과 완성본에서 FocusLab도 빌드했고 음악 앱 debug APK SHA-256 앞 12자리는 둘 다 `88eea536614b`였다. AtlasPhone에서 재구성본의 재연결 검사 1건과 완성본의 곡 전환·재연결·시스템 제어 검사 3건이 통과했다.

@@ -82,6 +82,31 @@ SwiftUI의 UI 검사 두 건이 통과했다. 실행 전 서버에서 Kotlin을 
 - 원고에서 인용한 5단계 변경을 이어서 적용해 완성본의 앱 Kotlin 파일, 두 요청 검사 파일, 앱 빌드 설정, 서버 응답 파일과 바이트 단위로 대조했다. 복원한 프로젝트도 debug APK 빌드와 JVM 검사 7건을 통과했다. 완성본의 응답 처리 검사 5건은 이 복원 절차에 포함하지 않았다.
 - 내려받은 완성 ZIP과 시작 ZIP에서 복원한 앱을 에뮬레이터에 각각 설치하고 독립 과제를 다시 실행했다. 서버를 매번 초기화하고 첫 요청 접수 후 0.82초를 기다린 다음 두 번째 검색을 눌렀다. 두 앱 모두 개정판과 ‘응답 #2 표시’, ‘응답 #1 제외’가 남았다. 상태 표시줄을 제외한 화면 상단의 같은 영역(가로 1080px, 세로 1600px, 위에서 160px 아래)의 픽셀 해시도 일치했다.
 
+### 중단점과 기록 대조
+
+완성본에서 코루틴 검사 한 건을 골라 다음 명령으로 멈췄다.
+
+```sh
+./gradlew :app:testDebugUnitTest --tests '*RequestsTest.lateAIsDeliveredButDoesNotReplaceB' --debug-jvm --rerun
+```
+
+다른 터미널에서 `jdb -attach localhost:5005`로 연결하고 아래 두 중단점을 설정한 뒤 `cont`를 입력했다.
+
+```text
+stop at org.androidatlas.books.SearchModel:32
+stop at org.androidatlas.books.RequestsTest$lateAIsDeliveredButDoesNotReplaceB$1:75
+```
+
+첫 두 번은 `print query`, `print id`로 읽고 각각 `cont`로 진행했다. 마지막에는 `print arrivals.toString()`, `print model.getState().getValue().getEvents().toString()`, `print model.getState().getValue().getQuery()`를 사용했다. 마지막 `cont` 뒤 검사가 통과했다.
+
+| JVM 검사에서 멈춘 지점 | JDB 출력 | 별도로 실행한 4단계 에뮬레이터와 HTTP 서버 |
+|---|---|---|
+| submit 첫 호출 | A, 1 | #1 A 접수, 3,000ms 지연 |
+| submit 두 번째 호출 | B, 2 | #2 B 접수, 300ms 지연 |
+| 가상 시계 진행 후 | [2, 1], 요청 #1 A, 요청 #2 B, 응답 #2 표시, 응답 #1 제외, 최종 검색어 B | #2 B 응답 뒤 #1 A 응답, [B의 제목 유지](../../book/assets/p07-late.jpg) |
+
+[JDB 영상](../../media/p07-debug.mp4)은 서버를 사용하지 않는 가상 시간 검사다. JDB 원본 로그에서 스레드 프롬프트를 덜어 내고 중단 위치와 출력값을 Chrome에 표시해 캡처했다. 세 장면을 4초, 4초, 8초씩 보여 준다. 1152 × 810 무음 영상이며 [한국어 자막](../../media/p07-debug.vtt)을 붙였다. Studio 디버거 화면은 촬영하지 않았다.
+
 ### 전체 영상과 복귀 링크
 
 [5단계 영상](../../media/p07-rx-search.mp4)은 720 × 1200, 무음 24초다. RxJava에서 요청 1~6의 화면을 녹화하고 상단을 잘라 마지막 장면을 잠시 유지했다. [한국어 자막](../../media/p07-rx-search.vtt)과 화면 전환을 대조했다.
@@ -92,6 +117,6 @@ SwiftUI의 UI 검사 두 건이 통과했다. 실행 전 서버에서 Kotlin을 
 | 0:08 | [빈 목록과 연결 실패](../../book/content/01-실습/08-도서%20검색/02-빈%20목록과%20연결%20실패%20구별하기.md) | 19초 |
 | 0:27 | [취소와 재시도](../../book/content/01-실습/08-도서%20검색/03-취소와%20재시도.md) | 14초 |
 | 0:41 | [순서 역전](../../book/content/01-실습/08-도서%20검색/04-순서%20역전.md) | 11초와 9초 |
-| 1:01 | [SwiftUI와 RxJava 비교](../../book/content/01-실습/08-도서%20검색/05-같은%20검색을%20SwiftUI와%20RxJava로%20대조하기.md) | 24초 |
+| 1:01 | [SwiftUI와 RxJava 비교](../../book/content/01-실습/08-도서%20검색/05-같은%20검색을%20SwiftUI와%20RxJava로%20대조하기.md) | 24초와 16초 |
 
-로컬 사이트의 Chrome에서 다섯 시각과 각 실습 주소를 대조했다. 4단계 시간표를 눌러 두 장면과 5단계로 이어질 때 재생과 VTT 교체를 확인했다. 전체 영상을 접으면 재생이 멈췄고 5단계 실습 링크가 해당 본문을 열었다. 너비 1280px과 390px에서 본문의 V09.5 링크를 따라갔다가 P07 5단계로 돌아왔다.
+로컬 사이트의 Chrome에서 다섯 시각과 각 실습 주소를 대조했다. 4단계 시간표를 눌러 두 장면과 5단계로 이어질 때 재생과 VTT 교체를 확인했다. 1:25에 RxJava에서 JDB 장면으로 넘어갈 때도 재생과 새 자막을 확인했다. 전체 영상을 접으면 재생이 멈췄고 5단계 실습 링크가 해당 본문을 열었다. 너비 1280px과 390px에서 본문의 V09.5 링크를 따라갔다가 P07 5단계로 돌아왔다.

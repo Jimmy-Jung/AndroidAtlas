@@ -31,6 +31,11 @@
       "title": "RxJava로 판본, 취소와 재시도, 늦은 응답 확인하기",
       "seconds": 24,
       "note": "최근 기록에서 3번 취소와 5번 제외를 구분하세요. 마지막 화면을 잠시 유지했습니다."
+    },
+    "p07-debug": {
+      "title": "두 검색의 중단점과 응답 기록 대조하기",
+      "seconds": 16,
+      "note": "JVM 가상 시간 검사에서 읽은 JDB 출력 세 장입니다. 4단계의 실제 HTTP 기록과 비교하세요."
     }
   },
   "files": {
@@ -501,6 +506,14 @@
     "book/practice/p07/starter/settings.gradle.kts": {
       "bytes": 621,
       "sha256": "800e148193541fa500f2900f0cecc014f8051d649b85d7f3cc5b9d11c9681e4f"
+    },
+    "media/p07-debug.mp4": {
+      "bytes": 101503,
+      "sha256": "bff78256213179eb7e30d3c47ebdefcbac52e0c5e2220fca91f2c68ec82742d2"
+    },
+    "media/p07-debug.vtt": {
+      "bytes": 499,
+      "sha256": "93b1a181c010273c464615ee940565a2fc63801bb953d0956cc1b13c0b848e59"
     },
     "media/p07-editions.mp4": {
       "bytes": 54461,

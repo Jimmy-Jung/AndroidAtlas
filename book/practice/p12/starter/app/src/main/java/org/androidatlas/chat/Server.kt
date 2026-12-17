@@ -38,8 +38,9 @@ object Server {
             receipt.getString("text") != answer.text) throw IOException("수신 기록 불일치")
     }
 
-    fun events(turn: Long, after: Int, gap: Boolean) = callbackFlow {
-        val url = "$base/$turn/events?after=$after&gap=$gap"
+    fun events(turn: Long, after: Int, gap: Boolean, lateFrom: Long? = null) = callbackFlow {
+        val late = if (after == 0 && lateFrom != null) "&late_from=$lateFrom" else ""
+        val url = "$base/$turn/events?after=$after&gap=$gap$late"
         val call = http.newCall(Request.Builder().url(url).build())
         call.enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) { close(e) }

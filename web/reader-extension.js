@@ -1,11 +1,18 @@
 // JunyoungJung · 2026-12-17
 import {book} from './book-data.js'
+// Atlas가 같은 버전 주소로 묶도록 from을 써서 기본 언어부터 등록한다.
+import {} from './code-block.js'
 import hljs from './highlight-core.min.js'
 import kotlin from './highlight-kotlin.min.js'
 import swift from './highlight-swift.min.js'
 import xml from './highlight-xml.min.js'
 import java from './highlight-java.min.js'
 import sql from './highlight-sql.min.js'
+
+// Atlas의 Bash 규칙을 유지하면서 행 첫머리의 실행 파일도 강조한다.
+hljs.getLanguage('bash').contains.unshift({
+  scope: 'built_in', match: /^[ \t]*(?:[./\w-]+\/)?[\w-]+(?=\s|$)/
+})
 
 hljs.registerLanguage('kotlin', api => {
   const grammar = kotlin(api)
