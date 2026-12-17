@@ -1,0 +1,30 @@
+# JunyoungJung · 2026-12-17
+project = "p07"
+folder = "BookSearch"
+package = "org.androidatlas.books"
+variant = "compose"
+title = "도서 검색"
+goal = "로컬 도서 서버에서 받은 제목을 표시하고 빈 목록과 실패를 구분한다."
+challenge = "같은 검색어로 받은 두 판본을 요청 번호로 구분한다."
+
+[[steps]]
+id = "p07-1"
+title = "같은 검색어로 초판과 개정판 읽기"
+topics = ["v10-1", "v10-2"]
+start = "시작 앱이 검색어만 표시하고 로컬 서버의 요청 기록은 비어 있다."
+actions = ["도서 서버 실행", "Kotlin 검색", "응답 뒤 같은 검색어 재요청"]
+expect = "첫 제목이 초판에서 개정판으로 바뀌고 두 요청 번호가 남는다."
+recovery = "서버를 재시작해 판본 순서를 초기화하고 에뮬레이터 주소와 포트를 확인한다."
+shots = [{id="p07-first",surface="emulator",label="첫 검색으로 받은 초판"}, {id="p07-revised",surface="emulator",label="다시 검색해 받은 개정판"}]
+clips = [{id="p07-editions",surface="emulator",label="검색어를 유지하고 두 번 요청하기"}]
+
+[[steps]]
+id = "p07-2"
+title = "빈 목록과 연결 실패 구별하기"
+topics = ["v09-3"]
+start = "서버와 앱을 다시 시작하고 모든 제목을 표시하도록 바꿨다."
+actions = ["Kotlin으로 두 권 확인", "empty와 drop을 차례로 검색", "error의 상태 코드 확인", "Kotlin 재검색"]
+expect = "빈 배열과 응답 없는 연결 종료가 서로 다른 안내로 보이고 마지막에 두 권이 돌아온다."
+recovery = "화면의 요청 번호와 같은 서버 로그를 찾고 서버 연결과 JSON 변환을 따로 확인한다."
+shots = [{id="p07-rows",surface="emulator",label="응답 순서대로 표시한 두 권"}, {id="p07-empty",surface="emulator",label="정상 응답의 빈 배열"}, {id="p07-drop",surface="emulator",label="응답 전 연결 종료"}, {id="p07-error",surface="emulator",label="서버가 보낸 503"}]
+clips = [{id="p07-outcomes",surface="emulator",label="검색 결과와 세 가지 안내를 대조하고 목록 복구하기"}]
