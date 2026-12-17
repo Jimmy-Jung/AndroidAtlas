@@ -28,3 +28,36 @@ expect = "A와 B의 30초 화면에서 각 영상의 자막이 보이고 일시�
 recovery = "이전 자막이 남으면 자막 URI와 영상 ID를 대조하고 새 항목으로 교체하는지 확인한다."
 shots = [{id="p11-a30",surface="emulator",label="A의 30초 표식과 파도 자막"},{id="p11-b0",surface="emulator",label="교체 직후 B의 첫 프레임과 노을 자막"}]
 clips = [{id="p11-seek",surface="emulator",label="일시정지 후 30초 탐색과 자막 교체"}]
+
+[[steps]]
+id = "p11-3"
+title = "회전과 화면 속 화면에서 같은 재생기 쓰기"
+topics = ["v06-2"]
+start = "A를 일시정지한 채 30초로 이동할 수 있다."
+actions = ["회전과 PiP 처리 선언", "30초에서 회전 후 자막 대조", "재생 중 PiP 진입과 복귀", "일반 홈 이동 후 복귀"]
+expect = "회전해도 30초를 유지한다. PiP에서는 시계가 계속 가고, 일반 홈 이동 뒤에는 멈춘다."
+recovery = "PiP 권한과 지원 여부를 확인하고 재생기 생성과 정지 콜백을 대조한다."
+shots = [{id="p11-rotate",surface="emulator",label="가로 화면의 30초 파도 자막과 일시정지 상태"},{id="p11-pip",surface="emulator",label="홈 화면 위 작은 창에 남은 A 00:37"},{id="p11-home",surface="emulator",label="일반 홈 이동에서 돌아온 뒤 멈춘 A 00:45"}]
+clips = [{id="p11-window",surface="emulator",label="30초 탐색과 회전, PiP 복귀, 일반 홈 이동을 연속해서 비교"}]
+
+[[steps]]
+id = "p11-4"
+title = "A로 돌아왔을 때 30초 되찾기"
+topics = ["v11-2"]
+start = "A에서 B로 바꿨다가 돌아오면 A가 처음부터 열린다."
+actions = ["영상 ID별 밀리초 저장", "A에서 30초 이동", "B의 첫 장면과 A의 복원 장면 대조", "앱을 다시 시작해 확인"]
+expect = "B는 0초에서 시작하고 A는 다시 30초에서 파도 자막과 함께 멈춘다."
+recovery = "A의 위치를 저장할 때 현재 재생기 항목의 ID를 읽는지 확인한다."
+shots = [{id="p11-first-b",surface="emulator",label="A를 30초에 두고 처음 연 B의 0초 노을 자막"},{id="p11-back-a",surface="emulator",label="B에서 돌아온 A의 30초 파도 자막"}]
+clips = [{id="p11-restore",surface="emulator",label="A와 B의 위치를 바꿔 보고 새 실행에서 A를 다시 열기"}]
+
+[[steps]]
+id = "p11-5"
+title = "데이터를 기다리는 동안 일시정지하기"
+topics = ["v13-5"]
+start = "영상별 위치가 남는 앱과 응답 지연을 조절할 서버가 있다."
+actions = ["루프백 서버와 기기 연결", "재생을 요청한 채 버퍼링 관찰", "같은 요청 중 일시정지", "준비가 끝난 두 화면 대조"]
+expect = "버퍼링 중에도 재생 의사가 표시된다. 일시정지를 누른 경우에는 준비가 끝나도 멈춘다."
+recovery = "연결 오류가 나면 로컬로 복귀한 뒤 서버와 포트 전달을 확인하고 다시 시도한다."
+shots = [{id="p11-wait",surface="emulator",label="버퍼링 중 재생 요청 상태"},{id="p11-hold",surface="emulator",label="버퍼링 도중 일시정지를 요청한 상태"},{id="p11-still",surface="emulator",label="데이터가 도착한 뒤에도 유지되는 일시정지 상태"}]
+clips = [{id="p11-buffer",surface="emulator",label="5초 지연을 두고 재생을 기다릴 때와 일시정지를 누를 때의 차이"}]

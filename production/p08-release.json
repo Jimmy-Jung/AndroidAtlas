@@ -1,0 +1,464 @@
+{
+  "author": "JunyoungJung",
+  "date": "2026-12-17",
+  "clips": {
+    "p08-cities": {
+      "title": "서울과 부산의 관측 시각 비교하기",
+      "seconds": 11,
+      "note": "두 번째로 선택한 서울의 관측 시각을 첫 서울 화면과 비교하세요."
+    },
+    "p08-permit": {
+      "title": "부산을 고른 뒤 위치를 거절하고 다시 허용하기",
+      "seconds": 22,
+      "note": "거절 직후에는 부산이 남습니다. 허용 직후에는 실습 위치인 서울이 나옵니다. 두 경우 모두 직접 선택해 보세요."
+    },
+    "p08-cache": {
+      "title": "저장본 없이 시작해 연결을 두 번 복구하기",
+      "seconds": 20,
+      "note": "스위치가 켜진 동안 서울의 값은 남고 부산의 기온은 비어 있습니다."
+    },
+    "p08-work": {
+      "title": "서울을 세 번 예약하고 부산에서 기다리기",
+      "seconds": 25,
+      "note": "버튼의 횟수와 미완료 건수를 대조한 뒤 오프라인으로 두 도시의 시각을 읽으세요."
+    }
+  },
+  "files": {
+    "book/assets/p08-bug.jpg": {
+      "bytes": 111223,
+      "sha256": "6bc1a4b5aeeed66af69730cc7ca8cc66c04450801d929dc74d4283648a296742"
+    },
+    "book/assets/p08-busan.jpg": {
+      "bytes": 111024,
+      "sha256": "07d20caaea7d397828f36912dbb9775dfd725cfd9ce150bb92bb26d898f00766"
+    },
+    "book/assets/p08-cached.jpg": {
+      "bytes": 168532,
+      "sha256": "1945a64ec399857188062d230333c7265e3f51d56f1c4805ee3630f6d2d50857"
+    },
+    "book/assets/p08-cross.jpg": {
+      "bytes": 206301,
+      "sha256": "0c569f45dbcf346946a91623004c68f9d5af17388bfaf33c8901644329cd4cbf"
+    },
+    "book/assets/p08-empty.jpg": {
+      "bytes": 142938,
+      "sha256": "0f4c6b8e79f3ca09e9de273415f87f6ded36992e78c0fadd31018e975ad49ead"
+    },
+    "book/assets/p08-granted.jpg": {
+      "bytes": 140290,
+      "sha256": "71e99246433081de5b557a4bc24127b7a2a16e6e04b3d99bc1e6e0d8724f2729"
+    },
+    "book/assets/p08-kept.jpg": {
+      "bytes": 140830,
+      "sha256": "d7215bc04d3a6647c002708f187844c3fdaf43c424049404e7700bc2ca9815cb"
+    },
+    "book/assets/p08-manual.jpg": {
+      "bytes": 140972,
+      "sha256": "22115b14aef01a759d1323f38c53c7dcfbeabd0371b16c40d6df47d9ce37e2be"
+    },
+    "book/assets/p08-new.jpg": {
+      "bytes": 167148,
+      "sha256": "a533f761edd398791ba627d557317bcb028769683dda0bf00aaebd0eb14b1452"
+    },
+    "book/assets/p08-unique.jpg": {
+      "bytes": 204884,
+      "sha256": "4014a86997d3d011e626e9b0bc29006e5fbf54bdef332b96ba5b3f8fe11f5cec"
+    },
+    "book/practice/p08/solution/.gitignore": {
+      "bytes": 225,
+      "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
+    },
+    "book/practice/p08/solution/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p08/solution/app/build.gradle.kts": {
+      "bytes": 1766,
+      "sha256": "0ac788fb14368b6d9c021c25a2547eb32b07b3505672f86aefe6d4986582afed"
+    },
+    "book/practice/p08/solution/app/src/main/AndroidManifest.xml": {
+      "bytes": 1142,
+      "sha256": "f8413ef4d8f2bcc85c5187fee90c7add9f2e6581a253786b757eb31a45e7d3e0"
+    },
+    "book/practice/p08/solution/app/src/main/java/org/androidatlas/weather/MainActivity.kt": {
+      "bytes": 3702,
+      "sha256": "6c343a0c7fca2cd74ff39aba57051844229d94e28c8236d5b2984cb8ee5c10a1"
+    },
+    "book/practice/p08/solution/app/src/main/java/org/androidatlas/weather/Nearby.kt": {
+      "bytes": 1136,
+      "sha256": "c1e0386f3eef5702947fccaa34dadf9c991a8e478feeab884b5067e58df30727"
+    },
+    "book/practice/p08/solution/app/src/main/java/org/androidatlas/weather/Refresh.kt": {
+      "bytes": 2108,
+      "sha256": "c5e7f801e25bf8e12a8e89e472da0079e1ea105a495580deda752b6cae7621d0"
+    },
+    "book/practice/p08/solution/app/src/main/java/org/androidatlas/weather/Weather.kt": {
+      "bytes": 502,
+      "sha256": "bd7800a89061d5d3fa075b82c018761a2fc6fb41a6ce55539195955b357e9cd1"
+    },
+    "book/practice/p08/solution/app/src/main/java/org/androidatlas/weather/WeatherCache.kt": {
+      "bytes": 1782,
+      "sha256": "d5bd8d0051368b7cd1fbda9111bdd797e57db8de211d97f1e12402f592085f4c"
+    },
+    "book/practice/p08/solution/app/src/main/keepRules/rules.keep": {
+      "bytes": 418,
+      "sha256": "cd9f36ade2d8604e1b7cf24eff5b171f9c0816c0aa013ba7eb55be4fe2e1dac7"
+    },
+    "book/practice/p08/solution/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p08/solution/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p08/solution/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p08/solution/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p08/solution/app/src/main/res/values/strings.xml": {
+      "bytes": 149,
+      "sha256": "8b866fd534402f8908d3ef74df47b493afaf04e4b8a3529854d6d08d7ec6af9e"
+    },
+    "book/practice/p08/solution/app/src/main/res/values/themes.xml": {
+      "bytes": 226,
+      "sha256": "71b03e3ecc75643a3b03f1251f16a2f700be89fd5ba754bf2674d8412d7473cb"
+    },
+    "book/practice/p08/solution/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p08/solution/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p08/solution/app/src/test/java/org/androidatlas/weather/CacheTest.kt": {
+      "bytes": 1858,
+      "sha256": "132aa576df430779872292c4dc8bfd3cd45e721dcfdbfc8e7a6ec87c6e1fc7a3"
+    },
+    "book/practice/p08/solution/app/src/test/java/org/androidatlas/weather/NearbyTest.kt": {
+      "bytes": 423,
+      "sha256": "4fc99399d1a32e40ae2ec04fe3163624592fd0c4bcf62fe1499c0f5a0edf536b"
+    },
+    "book/practice/p08/solution/app/src/test/java/org/androidatlas/weather/RefreshTest.kt": {
+      "bytes": 308,
+      "sha256": "34399e55a4e4258aa3f866d89c556e19019d7becf50d08827bf8c27372f52170"
+    },
+    "book/practice/p08/solution/app/src/test/java/org/androidatlas/weather/WeatherTest.kt": {
+      "bytes": 554,
+      "sha256": "d9084b9c111f885f7e1123df7bd9ef644742295360d2c03b747fd64d724bae6a"
+    },
+    "book/practice/p08/solution/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p08/solution/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p08/solution/gradle/libs.versions.toml": {
+      "bytes": 1748,
+      "sha256": "3002071fec1083c751002502ceb9dc4aad4b7ba025593847a1da48c02e9510ca"
+    },
+    "book/practice/p08/solution/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p08/solution/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p08/solution/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p08/solution/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p08/solution/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p08/solution/settings.gradle.kts": {
+      "bytes": 622,
+      "sha256": "93f19c8feb48392eb0bb62a3e05b93fc323857fd3b97ce595966e31de8e1d8cd"
+    },
+    "book/practice/p08/starter/.gitignore": {
+      "bytes": 225,
+      "sha256": "703238443066325af08e3868d1e4b571a633baf68fcc93e323f0066999a97e1b"
+    },
+    "book/practice/p08/starter/app/.gitignore": {
+      "bytes": 6,
+      "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
+    },
+    "book/practice/p08/starter/app/build.gradle.kts": {
+      "bytes": 1641,
+      "sha256": "ef1fb24874f3bb19bca8558cbfb6ae8645bfa76d2ee859e44c3f9e9be126b390"
+    },
+    "book/practice/p08/starter/app/src/main/AndroidManifest.xml": {
+      "bytes": 1060,
+      "sha256": "6ab1b80581afac561113ddea3971dc03ef3eb146a4cd03c98c2fbed99c032d42"
+    },
+    "book/practice/p08/starter/app/src/main/java/org/androidatlas/weather/MainActivity.kt": {
+      "bytes": 2821,
+      "sha256": "1c6699265e2f415d55fb9eb4114fec1c6203223f7b4b64a6b849a88e2c6c5820"
+    },
+    "book/practice/p08/starter/app/src/main/java/org/androidatlas/weather/Weather.kt": {
+      "bytes": 483,
+      "sha256": "227468e5c023f420e72cf55ad46c0de40334a303f3082dffb5c44af5797fc639"
+    },
+    "book/practice/p08/starter/app/src/main/keepRules/rules.keep": {
+      "bytes": 418,
+      "sha256": "cd9f36ade2d8604e1b7cf24eff5b171f9c0816c0aa013ba7eb55be4fe2e1dac7"
+    },
+    "book/practice/p08/starter/app/src/main/res/drawable/ic_launcher_background.xml": {
+      "bytes": 5606,
+      "sha256": "ed423c73a6f40a4d2909f0901e60527b3a807cd59e1b5593bcaae1808b1c6321"
+    },
+    "book/practice/p08/starter/app/src/main/res/drawable/ic_launcher_foreground.xml": {
+      "bytes": 1702,
+      "sha256": "01d1a6a6c1234eb7fe270d097eb283d72b9c95ae5118886f1b6573aad280f1f7"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml": {
+      "bytes": 343,
+      "sha256": "88f7653499ef524126ea5018a99baf9cc3269e7e584d6205dfdd76db39f39cc0"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-hdpi/ic_launcher.webp": {
+      "bytes": 1404,
+      "sha256": "dd00996198640ed28fbc09cdcd7a3807cf8707f3eb255b659634da3ca6a6ff01"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp": {
+      "bytes": 2898,
+      "sha256": "1ed73f5341a69d3b41c7e02e126803f50cc8c3284adf4bbb737f0c93577aef07"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-mdpi/ic_launcher.webp": {
+      "bytes": 982,
+      "sha256": "846219e6f72fe9a6c104ca8919cbee36a101e7d2ff8da9da67b689a5888f060d"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp": {
+      "bytes": 1772,
+      "sha256": "4e2c58b91de01130e6479e00cbbaaf6e77cd961dd2c8e303cf13cd077fa92632"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-xhdpi/ic_launcher.webp": {
+      "bytes": 1900,
+      "sha256": "398340dad816fc9a6338cb151a8cf1e45b926f9bfb70628b24c4bd2523cc94d4"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp": {
+      "bytes": 3918,
+      "sha256": "91b490aef86574901137f0a252272e1f1add99c1ad709e0696ed68929b88d261"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp": {
+      "bytes": 2884,
+      "sha256": "58ae87fa0c5b5d1562d27fd648d2c061553fe20e3ed570bde588162d01ea7a27"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp": {
+      "bytes": 5914,
+      "sha256": "3009fad079f5772f30ecd767f98924367fbe0f81c30048d672d4fda2d5ca7d12"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp": {
+      "bytes": 3844,
+      "sha256": "f98fef5bc3bfe5b65692c40ad1cbae2bec4faf9f1b249c397626740db71b62d8"
+    },
+    "book/practice/p08/starter/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp": {
+      "bytes": 7778,
+      "sha256": "5faf033745c8c882c43bb1b372d4e4a5890caec63d9892a2e756c954108b85dc"
+    },
+    "book/practice/p08/starter/app/src/main/res/values/colors.xml": {
+      "bytes": 378,
+      "sha256": "b5626527d503417f0d8e5b1e08f338de7b31173bf0e122815f03e64932adbd88"
+    },
+    "book/practice/p08/starter/app/src/main/res/values/strings.xml": {
+      "bytes": 149,
+      "sha256": "8b866fd534402f8908d3ef74df47b493afaf04e4b8a3529854d6d08d7ec6af9e"
+    },
+    "book/practice/p08/starter/app/src/main/res/values/themes.xml": {
+      "bytes": 226,
+      "sha256": "71b03e3ecc75643a3b03f1251f16a2f700be89fd5ba754bf2674d8412d7473cb"
+    },
+    "book/practice/p08/starter/app/src/main/res/xml/backup_rules.xml": {
+      "bytes": 478,
+      "sha256": "6cf1a27e6807b1d24e41d3fbe7ddc1bfe1f42226027964f6eaf477d71b43b283"
+    },
+    "book/practice/p08/starter/app/src/main/res/xml/data_extraction_rules.xml": {
+      "bytes": 551,
+      "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
+    },
+    "book/practice/p08/starter/build.gradle.kts": {
+      "bytes": 218,
+      "sha256": "be7dbfa1841b18b020f744e203b995d3dac5709c2a6b8e310fbcfaed0364919a"
+    },
+    "book/practice/p08/starter/gradle/gradle-daemon-jvm.properties": {
+      "bytes": 1138,
+      "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
+    },
+    "book/practice/p08/starter/gradle/libs.versions.toml": {
+      "bytes": 1748,
+      "sha256": "3002071fec1083c751002502ceb9dc4aad4b7ba025593847a1da48c02e9510ca"
+    },
+    "book/practice/p08/starter/gradle/wrapper/gradle-wrapper.jar": {
+      "bytes": 45457,
+      "sha256": "76805e32c009c0cf0dd5d206bddc9fb22ea42e84db904b764f3047de095493f3"
+    },
+    "book/practice/p08/starter/gradle/wrapper/gradle-wrapper.properties": {
+      "bytes": 369,
+      "sha256": "bfb86cb5d6ff812a6379c3cf1d1545d39c62a23bd8d16e805928434b3e3adcee"
+    },
+    "book/practice/p08/starter/gradle.properties": {
+      "bytes": 1120,
+      "sha256": "cf774135f23cd1e6c054168ce772e24140800347f95b29819744c96f97e4ef26"
+    },
+    "book/practice/p08/starter/gradlew": {
+      "bytes": 8728,
+      "sha256": "3238afb2aed5cb16eb7d6718077e7138059108f007b54179e9cc157c5a6e0e89"
+    },
+    "book/practice/p08/starter/gradlew.bat": {
+      "bytes": 2937,
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b"
+    },
+    "book/practice/p08/starter/settings.gradle.kts": {
+      "bytes": 622,
+      "sha256": "93f19c8feb48392eb0bb62a3e05b93fc323857fd3b97ce595966e31de8e1d8cd"
+    },
+    "book/practice/p08/starter/steps/p08-1/Weather.kt": {
+      "bytes": 502,
+      "sha256": "bd7800a89061d5d3fa075b82c018761a2fc6fb41a6ce55539195955b357e9cd1"
+    },
+    "book/practice/p08/starter/steps/p08-1/WeatherTest.kt": {
+      "bytes": 554,
+      "sha256": "d9084b9c111f885f7e1123df7bd9ef644742295360d2c03b747fd64d724bae6a"
+    },
+    "book/practice/p08/starter/steps/p08-2/AndroidManifest.xml": {
+      "bytes": 1142,
+      "sha256": "f8413ef4d8f2bcc85c5187fee90c7add9f2e6581a253786b757eb31a45e7d3e0"
+    },
+    "book/practice/p08/starter/steps/p08-2/MainActivity.kt": {
+      "bytes": 2854,
+      "sha256": "ba88f936c771826a5b9676e6d5c2ae39c30dc3d4484fb38e5ca91005395ebb6b"
+    },
+    "book/practice/p08/starter/steps/p08-2/Nearby.kt": {
+      "bytes": 1136,
+      "sha256": "c1e0386f3eef5702947fccaa34dadf9c991a8e478feeab884b5067e58df30727"
+    },
+    "book/practice/p08/starter/steps/p08-2/NearbyTest.kt": {
+      "bytes": 423,
+      "sha256": "4fc99399d1a32e40ae2ec04fe3163624592fd0c4bcf62fe1499c0f5a0edf536b"
+    },
+    "book/practice/p08/starter/steps/p08-3/CacheTest.kt": {
+      "bytes": 1858,
+      "sha256": "132aa576df430779872292c4dc8bfd3cd45e721dcfdbfc8e7a6ec87c6e1fc7a3"
+    },
+    "book/practice/p08/starter/steps/p08-3/MainActivity.kt": {
+      "bytes": 3671,
+      "sha256": "278e66d9d8d16ff36f9aa712d0829c635e533e56db6abf373efe52ff7362ef49"
+    },
+    "book/practice/p08/starter/steps/p08-3/WeatherCache.kt": {
+      "bytes": 1782,
+      "sha256": "d5bd8d0051368b7cd1fbda9111bdd797e57db8de211d97f1e12402f592085f4c"
+    },
+    "book/practice/p08/starter/steps/p08-3/build.gradle.kts": {
+      "bytes": 1710,
+      "sha256": "6ce037ee3c8f006b1930f20166add7af2fb1fe77e0966958df336985c985aed9"
+    },
+    "book/practice/p08/starter/steps/p08-4/MainActivity.kt": {
+      "bytes": 3702,
+      "sha256": "6c343a0c7fca2cd74ff39aba57051844229d94e28c8236d5b2984cb8ee5c10a1"
+    },
+    "book/practice/p08/starter/steps/p08-4/Refresh.kt": {
+      "bytes": 2108,
+      "sha256": "c5e7f801e25bf8e12a8e89e472da0079e1ea105a495580deda752b6cae7621d0"
+    },
+    "book/practice/p08/starter/steps/p08-4/RefreshTest.kt": {
+      "bytes": 308,
+      "sha256": "34399e55a4e4258aa3f866d89c556e19019d7becf50d08827bf8c27372f52170"
+    },
+    "book/practice/p08/starter/steps/p08-4/build.gradle.kts": {
+      "bytes": 1766,
+      "sha256": "0ac788fb14368b6d9c021c25a2547eb32b07b3505672f86aefe6d4986582afed"
+    },
+    "media/p08-cache.mp4": {
+      "bytes": 147348,
+      "sha256": "a941e786efccaa5494e5d6e1d184ba30a03fd69a9a186a98bfe2892e003b4cf9"
+    },
+    "media/p08-cache.vtt": {
+      "bytes": 708,
+      "sha256": "98d4ecc8c2aab09e84b5825e8de5a4ffd4e472bc09d13e6bbe6f1e7cb23363c0"
+    },
+    "media/p08-cities.mp4": {
+      "bytes": 95858,
+      "sha256": "cca503d4113723957ca26652d65789e287050bd81939236127ef656dc574585c"
+    },
+    "media/p08-cities.vtt": {
+      "bytes": 394,
+      "sha256": "6c6ef393385e31c22e62cff9ad2d74612bc7c6923b113919051bacc223ad14ff"
+    },
+    "media/p08-permit.mp4": {
+      "bytes": 482427,
+      "sha256": "904c9f8077a8cdb986c610a879f0c896b49f8df2e6ec02d0c7dee4acdf4cad6c"
+    },
+    "media/p08-permit.vtt": {
+      "bytes": 965,
+      "sha256": "0dd079290f65febed7a13c0259452f14cf9bb6c797ee24657f91dde82e93f9d7"
+    },
+    "media/p08-work.mp4": {
+      "bytes": 247776,
+      "sha256": "ad6c44ebbfbee22e952547610eba6874cd49fc108410f89d5a6fab485886cc50"
+    },
+    "media/p08-work.vtt": {
+      "bytes": 858,
+      "sha256": "61dae8f10ceaa4ce2413d0f7e38bd4829b7e3a0c38ee20affddbe5ede4310b1e"
+    }
+  }
+}
