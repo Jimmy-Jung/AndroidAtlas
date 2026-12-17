@@ -3,7 +3,7 @@
 id: v09-3
 title: 두 값이 합쳐져 한 화면이 되는 과정
 summary: Room의 Flow와 화면의 StateFlow를 구독하는 시점을 살펴봅니다.
-applications: [p04-4, p07-2]
+applications: [p04-4, p05-3, p07-2]
 ---
 
 ‘미완료’를 누르면 화면이 바뀝니다. 이때 DB가 바뀐 걸까요? 같은 화면에 반영되는 입력이 둘입니다. 하나는 DAO가 보내는 전체 목록이고 다른 하나는 사용자가 고른 필터입니다.
@@ -28,4 +28,4 @@ Compose의 `collectAsStateWithLifecycle`과 XML의 `repeatOnLifecycle(STARTED)`�
 
 화면이 잠시 수집을 멈춰도 같은 ViewModel이 살아 있는 동안 `viewModelScope`의 요청은 계속될 수 있습니다. 다시 수집하면 `StateFlow`에서 현재 값을 읽습니다. 그 사이에 지나간 대기 상태까지 순서대로 다시 보인다는 보장은 없습니다. 모든 요청의 이력을 확인할 때 서버 로그를 함께 보는 이유입니다.
 
-[P07 2단계로 돌아가기](#book/p07-2)
+[P07 2단계로 돌아가기](#book/p07-2) · [P05 3단계로 돌아가기](#book/p05-3)

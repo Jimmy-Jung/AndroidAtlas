@@ -28,3 +28,25 @@ expect = "편집 중에는 초안에만 눈이 보이고 취소 후에는 강변
 recovery = "이미 바뀐 원본으로 다시 편집하지 않도록 앱을 종료하고 다시 실행한다."
 shots = [{id="p05-after",surface="browser",label="JDB에서 확인한 서로 다른 태그 목록"}, {id="p05-draft",surface="emulator",label="눈이 초안에만 보이는 편집 화면"}, {id="p05-cancel",surface="emulator",label="취소한 뒤의 메모 목록"}]
 clips = [{id="p05-isolate",surface="emulator",label="초안만 바꾸고 취소한 뒤 목록과 상세 확인"}]
+
+[[steps]]
+id = "p05-3"
+title = "회전 뒤에 이어 쓰고 저장하기"
+topics = ["v11-3", "v11-4", "v09-3", "v06-4"]
+start = "2단계에서 편집을 시작하고 회전하면 초안이 사라진다."
+actions = ["이전 DB에서 두 행 읽기", "겨울 산책과 눈을 입력하고 가로와 세로로 회전", "뒤로 가기와 취소 후 원본 대조", "같은 내용을 저장하고 새로 실행"]
+expect = "회전 후에는 초안이 남고, 취소하면 원본만, 저장하면 바뀐 행이 남는다."
+recovery = "회전 시 편집이 끝나면 Notebook을 Activity에서 viewModels로 얻었는지 확인한다."
+shots = [{id="p05-restored",surface="emulator",label="두 번 회전한 뒤 저장본과 초안"}, {id="p05-saved",surface="emulator",label="저장한 뒤의 메모 상세"}]
+clips = [{id="p05-draft",surface="emulator",label="회전 후 뒤로 가기, 취소, 저장"}]
+
+[[steps]]
+id = "p05-4"
+title = "이전 메모를 열고 정렬 순서 기억하기"
+topics = ["v11-2", "v11-5"]
+start = "버전 1의 walk.db에 겨울 산책과 가을 소풍이 있다."
+actions = ["앱을 지우지 않고 업데이트", "행 번호와 제목, 태그와 저장 횟수 읽기", "제목순 선택 후 강제 종료와 재실행", "xyz 검색 후 전체 보기"]
+expect = "이전 메모 두 건이 유지되고 재실행과 검색 해제 뒤 모두 2번이 먼저 나온다."
+recovery = "초기 제목으로 돌아오면 파일명과 앱 ID, 설치 대상을 확인하고 버전 1에서 저장한 시험 기기를 다시 연다."
+shots = [{id="p05-rows",surface="browser",label="취소와 저장, 이전 뒤 각 DB를 조회한 결과"}, {id="p05-reopened",surface="emulator",label="다시 실행한 완성 앱의 제목순 목록"}, {id="p05-empty",surface="emulator",label="검색 결과가 없는 화면에서 전체 보기"}]
+clips = [{id="p05-update",surface="emulator",label="이전 DB를 열고 정렬과 검색 결과 확인"}]

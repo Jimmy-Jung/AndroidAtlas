@@ -28,3 +28,5 @@ class Editor(val original: Note) {
         draft = null
     }
 }
+
+fun Editor.snapshot(): Note? = draft?.let { it.copy(tags = it.tags.toMutableList()) }

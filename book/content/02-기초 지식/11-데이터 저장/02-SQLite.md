@@ -3,7 +3,7 @@
 id: v11-3
 title: SQLite에서 한 건과 한 달을 찾는 법
 summary: 기본 키와 외래 키, 날짜 인덱스의 쓰임을 구분하고 조회한 행과 합계를 대조합니다.
-applications: [p06-2]
+applications: [p05-3, p06-2]
 related: [v11-4]
 ---
 
@@ -48,4 +48,4 @@ WHERE day >= '2026-12-01' AND day < '2027-01-01'
 
 첫 쿼리의 `SELECT` 앞에 `EXPLAIN QUERY PLAN`을 붙여 보세요. `SEARCH ... USING INDEX`라면 어떤 열의 조건에 인덱스를 사용했는지 확인합니다. `SCAN`은 전체를 훑는 계획입니다. 세 행뿐이라면 모두 읽는 비용도 작습니다. 인덱스가 있어도 어떤 계획을 선택할지는 달라지며 결과 순서는 쿼리에 적은 정렬 조건으로 확인합니다.
 
-[SQLite의 쿼리 계획](https://www.sqlite.org/queryplanner.html) · [합계 함수](https://www.sqlite.org/lang_aggfunc.html) · [외래 키](https://www.sqlite.org/foreignkeys.html) · [P06 2단계로 돌아가기](#book/p06-2)
+[SQLite의 쿼리 계획](https://www.sqlite.org/queryplanner.html) · [합계 함수](https://www.sqlite.org/lang_aggfunc.html) · [외래 키](https://www.sqlite.org/foreignkeys.html) · [P06 2단계로 돌아가기](#book/p06-2) · [P05 3단계로 돌아가기](#book/p05-3)
