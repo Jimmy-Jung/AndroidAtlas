@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JunyoungJung · 2026-12-17 -->
+<resources>
+    <string name="app_name">프로필 카드</string>
+    <string name="next_profile">다른 프로필 보기</string>
+    <string name="first_name">한여름</string>
+    <string name="first_role">iOS 개발자</string>
+    <string name="first_bio">산길을 걷고 지도를 그립니다.\n요즘은 Compose로 앱을 만들어요.</string>
+    <string name="first_email">yeoreum@example.com</string>
+    <string name="second_name">이바다</string>
+    <string name="second_role">프로덕트 디자이너</string>
+    <string name="second_bio">바닷가 마을을 기록합니다.\n누구나 읽기 쉬운 지도를 만들어요.</string>
+    <string name="contact">이메일</string>
+    <string name="cheer">응원하기 · %1$d회</string>
+</resources>

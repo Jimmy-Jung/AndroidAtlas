@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JunyoungJung · 2026-12-17 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#F2F5FA">
+    <LinearLayout android:id="@+id/listPane" android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:padding="16dp">
+        <TextView android:id="@+id/summary" android:textStyle="bold" android:textSize="23sp"
+            android:textColor="#172E4D" android:layout_marginTop="14dp" android:layout_marginBottom="14dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <EditText android:id="@+id/draft" android:hint="할 일 입력"
+                android:saveEnabled="false" android:inputType="text"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+            <Button android:id="@+id/add" android:text="추가"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/water" android:text="물 주기"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <Button android:id="@+id/read" android:text="책 읽기"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Button android:id="@+id/all" android:text="전체"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <Button android:id="@+id/pending" android:text="미완료"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <CheckBox android:id="@+id/reject" android:text="한 번 거절" android:saveEnabled="false"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <TextView android:id="@+id/empty" android:text="표시할 항목이 없어요"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rows"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/details" android:orientation="vertical"
+        android:visibility="gone" android:padding="20dp"
+        android:layout_width="match_parent" android:layout_height="match_parent">
+        <Button android:id="@+id/back" android:text="목록"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/description" android:textSize="24sp" android:textColor="#172E4D"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>
