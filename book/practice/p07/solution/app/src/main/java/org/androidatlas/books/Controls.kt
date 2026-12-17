@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun BookPage(
-    busy: Boolean,
     onSearch: (String) -> Unit,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -35,7 +34,7 @@ fun BookPage(
                         label = { Text("검색어") }, modifier = Modifier.weight(1f)
                     )
                     Button(
-                        enabled = query.isNotBlank() && !busy,
+                        enabled = query.isNotBlank(),
                         onClick = {
                             focus.clearFocus()
                             onSearch(query.trim())

@@ -1,0 +1,30 @@
+# JunyoungJung · 2026-12-17
+project = "p10"
+folder = "MusicLab"
+package = "org.androidatlas.music"
+variant = "compose"
+title = "음악 플레이어"
+goal = "홈을 거쳐 앱으로 돌아온 뒤에도 한 세션에서 같은 곡을 듣고 시스템에서 재생을 제어한다."
+challenge = "두 번째 곡을 재생하고 나중에 연결한 화면에서 제목과 위치를 확인한다."
+
+[[steps]]
+id = "p10-1"
+title = "두 곡의 제목과 시간 확인하기"
+topics = ["v13-1", "v13-2"]
+start = "시작 앱에는 두 곡의 제목과 파일 주소가 보인다."
+actions = ["재생 목록을 플레이어에 전달", "새벽 부두 재생", "여름 언덕으로 이동", "일시정지"]
+expect = "전체 길이가 36초에서 1분으로 바뀌고 위치가 다시 처음부터 증가한다."
+recovery = "곡이 바뀌지 않으면 항목 ID와 파일 경로를 대조하고 순서대로 다시 준비한다."
+shots = [{id="p10-pier",surface="emulator",label="첫 곡의 재생 위치와 전체 길이"},{id="p10-hill",surface="emulator",label="두 번째 곡의 달라진 재생 시간"}]
+clips = [{id="p10-tracks",surface="emulator",label="두 곡의 전환과 일시정지"}]
+
+[[steps]]
+id = "p10-2"
+title = "홈에서 돌아와 같은 세션 찾기"
+topics = ["v13-3", "v14-3"]
+start = "1단계에서 화면이 멈추면 재생도 멈춘다."
+actions = ["플레이어를 서비스에 배치", "화면을 세션에 연결", "두 번째 곡 재생", "홈에서 기다린 뒤 앱으로 복귀"]
+expect = "같은 세션 번호와 제목이 보이고 위치가 홈에서 기다린 만큼 진행한다."
+recovery = "복귀 시 처음으로 돌아가면 생성 기록을 세고 목록을 설정하는 위치를 서비스 생성 시점으로 옮긴다."
+shots = [{id="p10-leave",surface="emulator",label="홈 이동 전의 세션과 위치"},{id="p10-return",surface="emulator",label="복귀한 화면의 같은 세션과 진행된 위치"}]
+clips = [{id="p10-home",surface="emulator",label="재생 중 홈으로 이동하고 같은 세션에 다시 연결"}]

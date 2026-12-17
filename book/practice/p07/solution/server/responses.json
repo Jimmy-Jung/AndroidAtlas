@@ -8,7 +8,7 @@
     "A": [{"ms": 3000, "body": {"books": [{"title": "Android 첫걸음"}]}}],
     "B": [{"ms": 300, "body": {"books": [{"title": "반응형 UI"}]}}],
     "Kotlin": [
-      {"ms": 950, "body": {"books": [{"title": "코틀린 산책 · 초판"}, {"title": "함께 읽는 코루틴"}]}},
+      {"ms": 3000, "body": {"books": [{"title": "코틀린 산책 · 초판"}, {"title": "함께 읽는 코루틴"}]}},
       {"ms": 450, "body": {"books": [{"title": "코틀린 산책 · 개정판"}, {"title": "함께 읽는 코루틴"}]}}
     ]
   }

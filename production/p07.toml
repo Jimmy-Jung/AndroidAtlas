@@ -28,3 +28,25 @@ expect = "빈 배열과 응답 없는 연결 종료가 서로 다른 안내로 �
 recovery = "화면의 요청 번호와 같은 서버 로그를 찾고 서버 연결과 JSON 변환을 따로 확인한다."
 shots = [{id="p07-rows",surface="emulator",label="응답 순서대로 표시한 두 권"}, {id="p07-empty",surface="emulator",label="정상 응답의 빈 배열"}, {id="p07-drop",surface="emulator",label="응답 전 연결 종료"}, {id="p07-error",surface="emulator",label="서버가 보낸 503"}]
 clips = [{id="p07-outcomes",surface="emulator",label="검색 결과와 세 가지 안내를 대조하고 목록 복구하기"}]
+
+[[steps]]
+id = "p07-3"
+title = "취소한 검색과 끊어진 연결 구별하기"
+topics = ["v10-3"]
+start = "2단계에서 한 번에 한 요청만 보낸다. 로컬 도서 서버를 실행한다."
+actions = ["A를 검색하고 3초 안에 취소", "서버를 끄고 B 검색", "입력란을 Kotlin으로 바꾸고 서버 재실행", "B 재시도"]
+expect = "직접 취소한 A와 통신에 실패한 B의 안내가 다르고 B를 새 번호로 다시 검색해 반응형 UI가 나온다."
+recovery = "서버와 앱을 다시 시작한다. A는 응답을 받기 전에 취소하고 B는 서버가 완전히 멈춘 뒤 검색한다."
+shots = [{id="p07-cancel",surface="emulator",label="사용자가 취소한 A"}, {id="p07-offline",surface="emulator",label="서버가 멈춘 동안 보낸 B"}, {id="p07-restored",surface="emulator",label="입력과 구분한 B 재시도 결과"}]
+clips = [{id="p07-retry",surface="emulator",label="취소와 통신 실패를 구분하고 서버 재시작 뒤 재시도하기"}]
+
+[[steps]]
+id = "p07-4"
+title = "늦게 도착한 초판 제외하기"
+topics = ["v18-2"]
+start = "3단계 검색 앱에서 동시에 두 요청을 허용하고 최근 기록을 추가한다."
+actions = ["A 다음 B를 요청", "B의 결과가 보일 때와 A가 도착한 뒤 비교", "앱과 판본 순서를 초기화하고 Kotlin 두 번 검색"]
+expect = "응답 #2 표시 다음에 응답 #1 제외가 남는다. 같은 검색어로도 마지막 화면은 개정판이다."
+recovery = "로그의 첫 요청을 확인한다. 초판부터 나오는 서버로 다시 시작하고 두 번째 요청을 더 빨리 보낸다."
+shots = [{id="p07-fast",surface="emulator",label="응답 2가 먼저 도착한 화면"}, {id="p07-late",surface="emulator",label="응답 1을 제외한 뒤 유지된 B"}, {id="p07-same",surface="emulator",label="Kotlin 두 요청의 판본과 처리 순서"}]
+clips = [{id="p07-reverse",surface="emulator",label="A 다음 B의 도착 순서 뒤집기"}, {id="p07-same-query",surface="emulator",label="검색어가 같을 때도 개정판 유지하기"}]
