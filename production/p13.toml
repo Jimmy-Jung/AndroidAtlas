@@ -28,3 +28,14 @@ expect = "처음 연 B는 0초다. 다시 열면 B의 노을과 50초, A의 파�
 recovery = "각 강의의 파일명, 저장 키와 MediaItem의 시작 위치를 대조한다."
 shots = [{id="p13-b-start",surface="emulator",label="A 기록이 있는 상태에서 처음 연 B의 0초"},{id="p13-b-resume",surface="emulator",label="재실행한 B의 50초 화면과 기록"},{id="p13-a-resume",surface="emulator",label="A로 돌아온 뒤의 30초 화면과 기록"}]
 clips = [{id="p13-progress",surface="emulator",label="A와 B의 재생과 일시정지, 강제 종료 후 강의별 시점 복원"}]
+
+[[steps]]
+id = "p13-3"
+title = "필기와 북마크"
+topics = ["v11-4"]
+start = "두 강의가 동기화됐고 A와 B에 필기가 없다. 오프라인으로 A를 연다."
+actions = ["A 30초에서 메모와 두 획, 북마크를 저장", "저장한 필기의 메모를 수정하고 한 획 취소", "A를 50초로 옮긴 뒤 B 30초의 화면과 Room 행 대조", "다시 실행한 B에서 복습 목록의 A 북마크 선택"]
+expect = "B의 필기는 비어 있고 A 30000 행만 수정된다. A 북마크는 마지막 진도 50초를 지나 30초로 돌아간다."
+recovery = "선택한 행의 ID와 밀리초를 복합 키, 상세 화면, pauseAt 인자에서 비교한다."
+shots = [{id="p13-edit",surface="emulator",label="수정한 A 메모와 한 획, 북마크"},{id="p13-empty-b",surface="emulator",label="같은 30초에서 B의 빈 필기"},{id="p13-jump",surface="emulator",label="B에서 복습 목록을 열어 이동한 A의 30초와 필기"}]
+clips = [{id="p13-notes",surface="emulator",label="두 획 저장과 수정, B 비교부터 재실행 후 A 30초로 복습하기까지"}]
