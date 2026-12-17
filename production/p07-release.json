@@ -11,9 +11,28 @@
       "title": "빈 배열과 통신 실패, 503을 구분하고 다시 검색하기",
       "seconds": 19,
       "note": "서버를 새로 시작했습니다. 목록이 사라진 세 번의 이유를 비교하세요. 마지막 화면을 잠시 유지했습니다."
+    },
+    "p07-retry": {
+      "title": "취소와 통신 실패를 구분하고 B 재시도하기",
+      "seconds": 14,
+      "note": "서버를 끄고 다시 켠 뒤 입력란과 요청의 검색어를 비교합니다."
+    },
+    "p07-reverse": {
+      "title": "먼저 도착한 B와 늦은 A 비교하기",
+      "seconds": 11,
+      "note": "최근 기록에 응답 1이 추가된 뒤에도 제목을 확인하세요."
+    },
+    "p07-same-query": {
+      "title": "Kotlin 두 번으로 초판과 개정판 순서 뒤집기",
+      "seconds": 9,
+      "note": "첫 접수 뒤 다시 검색했습니다. 마지막 화면을 잠시 유지했습니다."
     }
   },
   "files": {
+    "book/assets/p07-cancel.jpg": {
+      "bytes": 76768,
+      "sha256": "0384640479580b3ccb1933c7ae29f095a509ae9e6c7f34aedc981744411f6ca8"
+    },
     "book/assets/p07-drop.jpg": {
       "bytes": 74394,
       "sha256": "9e876d3491f53890a4c62253dc43b98047d3a0abcb6e59622b2a1c3ab4df79d0"
@@ -26,9 +45,25 @@
       "bytes": 69353,
       "sha256": "33cf552f4c5b5cd871e28b3cdc43490535a41b0268d815e9b43571c6c6795de4"
     },
+    "book/assets/p07-fast.jpg": {
+      "bytes": 93448,
+      "sha256": "9d5061cf38eacd62bf4dda976a4051309ce1c70f0cc2db9ee54b550865756960"
+    },
     "book/assets/p07-first.jpg": {
       "bytes": 71354,
       "sha256": "201ff33b531a371e38635121577820e7d1c8a29b782bd46cbd02d5f30f4d5c52"
+    },
+    "book/assets/p07-late.jpg": {
+      "bytes": 97819,
+      "sha256": "ef38fed11de3700412663f71c5a645d3156264009174afecd6a1a45cf7071bd0"
+    },
+    "book/assets/p07-offline.jpg": {
+      "bytes": 79128,
+      "sha256": "f3dbcabe7b60b27c912b1ae2df42d78fc31e0619e86c2cb23ac3bcea02c34c36"
+    },
+    "book/assets/p07-restored.jpg": {
+      "bytes": 74735,
+      "sha256": "66d381ffe3aa7d9a0e86adaa02a5671cabb63bdf36d5052d5cf475854fa4045a"
     },
     "book/assets/p07-revised.jpg": {
       "bytes": 72495,
@@ -37,6 +72,10 @@
     "book/assets/p07-rows.jpg": {
       "bytes": 89817,
       "sha256": "ccac054ee1133a934bc517c8d0742bcbfda67fdcd5f21202c105e5e0b163cc25"
+    },
+    "book/assets/p07-same.jpg": {
+      "bytes": 122645,
+      "sha256": "76e87a7a8a463826ac14d7feebc47f792919fea42d3b61255b0f4d70375d8edc"
     },
     "book/practice/p07/solution/.gitignore": {
       "bytes": 225,
@@ -47,8 +86,8 @@
       "sha256": "5c3174b74edc6f2b9e0743594b8bd3c7f31e4f4405758cc9872b3fe1de1d28b4"
     },
     "book/practice/p07/solution/app/build.gradle.kts": {
-      "bytes": 1968,
-      "sha256": "e1d6740514f4bde8adf708e793c1c21dd3aef8fcaca64838498c4db7637ba49d"
+      "bytes": 2047,
+      "sha256": "21e03565759ddd0ae34ffbaa3c5d357122f078bf26f9c2899f82f82918f652ba"
     },
     "book/practice/p07/solution/app/src/debug/AndroidManifest.xml": {
       "bytes": 184,
@@ -67,16 +106,16 @@
       "sha256": "e00a27e76e68abca236cae6079a94ed6e7d355f80c4efb0b49b05e78ff8ef3a4"
     },
     "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/Controls.kt": {
-      "bytes": 2412,
-      "sha256": "73bb61ff804badc3078848c18d7f424eef1f146ca7e8ebd30915c0b393fd8c96"
+      "bytes": 2384,
+      "sha256": "0411cf50995ae4c5ee1b5126c764ef878f093cf90c0e3174376f9fe8539fc8fe"
     },
     "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/MainActivity.kt": {
-      "bytes": 1818,
-      "sha256": "03cda5c7401a63547f446485ee50149a3a2e24b969d18f3006ed2f1de3cd793e"
+      "bytes": 2372,
+      "sha256": "339a5a1971f3a169d63036236a934bf46cc56388e8cb54c067716b76f3b56960"
     },
     "book/practice/p07/solution/app/src/main/java/org/androidatlas/books/SearchModel.kt": {
-      "bytes": 921,
-      "sha256": "18432fd895e088c4f0e5a4e91c30bb48fbce57d66d4b723cc9a7009c0c201703"
+      "bytes": 1920,
+      "sha256": "2b3ccb4d2b02550387081b1aa2c6d7f408eef20c6d7d94b0ca3c1ee9394e8db0"
     },
     "book/practice/p07/solution/app/src/main/res/drawable/ic_launcher_background.xml": {
       "bytes": 5606,
@@ -154,6 +193,10 @@
       "bytes": 551,
       "sha256": "cb1fc47ab4a984530ed60e0e6ee638929c3038290e7e7e0b4b03a3a30fbe7381"
     },
+    "book/practice/p07/solution/app/src/test/java/org/androidatlas/books/RequestsTest.kt": {
+      "bytes": 3692,
+      "sha256": "578123d7aef949ad8d3406512d383bc4bacfcd0d1398ddefe16b1b6a5f19a634"
+    },
     "book/practice/p07/solution/app/src/test/java/org/androidatlas/books/SearchTest.kt": {
       "bytes": 2115,
       "sha256": "c2f86452f2b2013f835ac96e83f8ed5128e6770e822187311e27cb9c51d6a541"
@@ -177,6 +220,34 @@
     "book/practice/p07/solution/checkpoints/p07-2/SearchModel.kt": {
       "bytes": 921,
       "sha256": "18432fd895e088c4f0e5a4e91c30bb48fbce57d66d4b723cc9a7009c0c201703"
+    },
+    "book/practice/p07/solution/checkpoints/p07-3/MainActivity.kt": {
+      "bytes": 2225,
+      "sha256": "802155ce20f72ab40f0f3c909ad3be8512ddf031c744faa4339eee77defaabb7"
+    },
+    "book/practice/p07/solution/checkpoints/p07-3/RequestsTest.kt": {
+      "bytes": 1993,
+      "sha256": "eb38a51c95090ef87916a1ff69a0f6093338e713310773cd65a7dba0de039bcc"
+    },
+    "book/practice/p07/solution/checkpoints/p07-3/SearchModel.kt": {
+      "bytes": 1439,
+      "sha256": "47d6b3153a166b979508de2a0131d428b7e306d55241514c24c3b6cc7b0bc201"
+    },
+    "book/practice/p07/solution/checkpoints/p07-4/Controls.kt": {
+      "bytes": 2384,
+      "sha256": "0411cf50995ae4c5ee1b5126c764ef878f093cf90c0e3174376f9fe8539fc8fe"
+    },
+    "book/practice/p07/solution/checkpoints/p07-4/MainActivity.kt": {
+      "bytes": 2372,
+      "sha256": "339a5a1971f3a169d63036236a934bf46cc56388e8cb54c067716b76f3b56960"
+    },
+    "book/practice/p07/solution/checkpoints/p07-4/RequestsTest.kt": {
+      "bytes": 3692,
+      "sha256": "578123d7aef949ad8d3406512d383bc4bacfcd0d1398ddefe16b1b6a5f19a634"
+    },
+    "book/practice/p07/solution/checkpoints/p07-4/SearchModel.kt": {
+      "bytes": 1920,
+      "sha256": "2b3ccb4d2b02550387081b1aa2c6d7f408eef20c6d7d94b0ca3c1ee9394e8db0"
     },
     "book/practice/p07/solution/gradle/gradle-daemon-jvm.properties": {
       "bytes": 1138,
@@ -211,8 +282,8 @@
       "sha256": "6509dfa787bec0741414bad6fdf0579969af217847c8c573b05438b2b2834ded"
     },
     "book/practice/p07/solution/server/responses.json": {
-      "bytes": 657,
-      "sha256": "2cfa85b2cf63d90ec3b1b518e52974ebdbbfa0d294bcfaf1dcc17cea44f41a1d"
+      "bytes": 658,
+      "sha256": "65af9326adc240bb966fa8bf7c78b0edd04c010679f9150023638d9e35394433"
     },
     "book/practice/p07/solution/server/test_server.py": {
       "bytes": 1622,
@@ -393,6 +464,30 @@
     "media/p07-outcomes.vtt": {
       "bytes": 712,
       "sha256": "516ac05312235f9439f0005c3c0c4837dc2077dbd8c8e0b4a39ce32a98a8d3b6"
+    },
+    "media/p07-retry.mp4": {
+      "bytes": 106682,
+      "sha256": "219b1b8b51789d6668a7c95c13d2a3cdbfd1f327153423c2bfa3e911d640f006"
+    },
+    "media/p07-retry.vtt": {
+      "bytes": 552,
+      "sha256": "57dbeeeb822622c51f0f1a4a314a376bf06ffd92f01ac1b816c2dee01cb8e166"
+    },
+    "media/p07-reverse.mp4": {
+      "bytes": 89596,
+      "sha256": "fed16dce79236f8288149b62288dab17e6938383d5c45a75b463de9acf14f90f"
+    },
+    "media/p07-reverse.vtt": {
+      "bytes": 436,
+      "sha256": "7a2e76ddda4e4e9b9d62dc92ff17f11c3a8482bf34e25a5082952d90d011b910"
+    },
+    "media/p07-same-query.mp4": {
+      "bytes": 69985,
+      "sha256": "828f1b0768a87b930f7f52ed4ecc0541face75b588f8851d4e428e0b1c2e3b15"
+    },
+    "media/p07-same-query.vtt": {
+      "bytes": 374,
+      "sha256": "2af420353c0a24d1160b7bdfa0885aca3a65ecde98cf10c0cdc8c83cfad09564"
     }
   }
 }
