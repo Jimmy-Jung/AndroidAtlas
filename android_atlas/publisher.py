@@ -46,6 +46,38 @@ def project_zip(files, plan, variant):
     return output.getvalue()
 
 
+def mp4_box(data, kind):
+    # mdat 안의 우연한 문자열과 구별하도록 같은 깊이의 상자만 순회한다.
+    while len(data) >= 8:
+        size = int.from_bytes(data[:4])
+        header = 8
+        if size == 1:
+            size = int.from_bytes(data[8:16])
+            header = 16
+        elif size == 0:
+            size = len(data)
+        if not header <= size <= len(data):
+            break
+        if data[4:8] == kind:
+            return data[header:size]
+        data = data[size:]
+    raise ValueError(f"MP4 상자를 읽을 수 없습니다. {kind!r}")
+
+
+def movie_seconds(movie):
+    header = mp4_box(mp4_box(memoryview(movie), b"moov"), b"mvhd")
+    # mvhd 버전 1에서는 생성 시각, 수정 시각, 재생 길이가 64비트다.
+    if not header or header[0] not in (0, 1):
+        raise ValueError("MP4 재생 길이 형식을 확인하세요.")
+    width = 8 if header[0] else 4
+    offset = 4 + 2 * width
+    scale = int.from_bytes(header[offset:offset + 4])
+    ticks = int.from_bytes(header[offset + 4:offset + 4 + width])
+    if len(header) < offset + 4 + width or not scale or ticks in (0, 2 ** (width * 8) - 1):
+        raise ValueError("MP4 재생 길이가 없습니다.")
+    return ticks / scale
+
+
 def attach_project(root, release_path, sections, assets, playlist):
     project = release_path.stem.removesuffix("-release")
     plan = tomllib.loads((release_path.parent / f"{project}.toml").read_text())
@@ -55,6 +87,7 @@ def attach_project(root, release_path, sections, assets, playlist):
     verified = verified_files(root, release["files"])
     # P00을 읽던 독자의 기존 다운로드 주소를 유지한다.
     download = "downloads/" if project == "p00" else f"downloads/{project}/"
+    elapsed = 0
     for index, step in enumerate(plan["steps"], 1):
         key = step["id"]
         if key in playlist or key != f"{project}-{index}":
@@ -72,7 +105,7 @@ def attach_project(root, release_path, sections, assets, playlist):
                 raise ValueError(f"사진 크기를 읽을 수 없습니다. {path}")
             dimensions[path] = size
         clips = []
-        playlist[key] = dict(title=plan["title"], folder=plan["folder"], download=download,
+        playlist[key] = dict(project=project, start=elapsed, title=plan["title"], folder=plan["folder"], download=download,
                              number=index, total=len(plan["steps"]), clips=clips, dimensions=dimensions)
         for clip in step["clips"]:
             slug = clip["id"]
@@ -83,7 +116,9 @@ def attach_project(root, release_path, sections, assets, playlist):
                 if name in assets:
                     raise ValueError(f"영상 또는 자막 경로 중복. {name}")
                 assets[name] = verified.pop(name)
-            clips.append({"id": slug, **release["clips"][slug]})
+            clips.append({**release["clips"][slug], "id": slug, "start": elapsed})
+            elapsed += movie_seconds(assets[f"media/{slug}.mp4"])
+        playlist[key]["end"] = elapsed
     for variant in ("starter", "solution"):
         assets[download + variant + ".zip"] = project_zip(verified, plan, variant)
     if verified:
