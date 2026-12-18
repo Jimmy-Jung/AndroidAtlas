@@ -1,4 +1,4 @@
-<!-- Author: JunyoungJung · Created: 2026-12-17 -->
+<!-- Author: 정준영 · Created: 2026-12-17 · Updated: 2026-12-18 -->
 
 # Atlas에 실습과 영상을 연결하는 방법
 
@@ -14,9 +14,7 @@ AndroidAtlas는 **Atlas의 기본 Markdown 리더와 AndroidAtlas 전용 출판 
 
 ### 확인한 패키지
 
-2026-12-17 기준 TutorAtlas의 [의존성 선언](https://github.com/Jimmy-Jung/TutorAtlas/blob/f27834fec30735794e4a1cb228841d503ad27a2b/pyproject.toml)과 그 저장소에 포함된 `atlas_book_engine-0.4.0-py3-none-any.whl`을 기준으로 삼았다. SHA-256은 `aefb9d478e962b71df87eceb5e7b70731f5e93d82760bbab2205be8907d04d42`다. 설치된 패키지의 atlas 파일들과 wheel 내부의 해당 파일을 바이트 단위로 비교했다.
-
-인접 Atlas의 커밋 `8391c02`에는 `reader_files(book)`만 있고 작업 폴더에는 미커밋 확장 코드가 있었다. 확보한 wheel은 `reader_files(book, *, extensions=None)`을 지원한다. 첫 구현은 확인한 패키지의 해시를 고정하고 새 버전은 아래 검사로 교체 여부를 판단한다. 인접 프로젝트의 가상환경이나 변경 중인 소스 폴더를 배포 의존성으로 두지 않는다.
+[프로젝트 설정](../../pyproject.toml)과 [잠금 파일](../../uv.lock)은 Atlas 0.5.1을 사용한다. [실행 스크립트](../../Start.command)는 저장소에 포함된 wheel의 SHA-256을 확인한다. 패키지를 교체할 때는 세 파일을 함께 갱신한다. 인접 Atlas 작업 폴더에 의존하지 않는다.
 
 ## 파일 배치와 변환 순서
 
@@ -43,6 +41,12 @@ AndroidAtlas/
 3. **자료 결합**은 AndroidAtlas가 맡는다. 촬영 계획의 장면 키를 검증 기록과 대조해 승인된 공개 항목만 추린다. 절 ID별 자료 목록을 데이터로 직렬화한다. 파일 이름과 URL에는 상대 경로를 사용하고 상위 경로·심볼릭 링크·중복 이름·원본 로그는 거부한다.
 4. **화면 변환**은 `reader_files(book, extensions=...)`로 처리한다. 확장 JS와 CSS는 텍스트로 전달한다. 반환된 정적 파일에 원고 이미지, 허용한 영상과 자막, 검증 소스 묶음을 이름 충돌 검사 후 추가한다. 최종 반환은 상대 파일 이름과 바이트의 사전이다. 충돌 시 덮어쓰지 않고 양쪽 출처를 보고한다.
 5. **결과 확인**은 루트 기준 `atlas check .`와 `atlas build . -o "$agent_build_dir/site"`로 진행한다. 출판 함수 설치와 외장 경로 준비가 선행돼야 한다. `atlas check book`은 원고만 따로 점검할 때 쓴다. 기본 생성기만 통과한 상태로 영상 연결 성공을 판정하지 않는다.
+
+## 번호 없는 두 글을 이어 읽기
+
+[교재 설정](../../book/atlas.yaml)의 `front_matter`에 [들어가며](../../book/intro.md)와 [이 책의 구성과 학습 경로](../../book/learning-path.md)를 순서대로 등록한다. Atlas가 두 원고의 링크와 이미지를 검사하고 목차, 통합 검색과 연속 읽기에 연결한다. 두 글의 읽던 위치는 저장하고 절 번호와 진도는 첫 실습부터 센다.
+
+[학습 메뉴](../../web/study-navigation.js)는 `frontMatterTabs: ['path']`로 기존 주소 `#path`를 유지한다. 원고에서 `learning-path.md`로 연결해도 같은 글이 열린다. [브라우저 검사](../../tests/front-matter.js)는 양방향 스크롤, 목차와 탭, 새로고침, 1.1절 번호를 확인한다.
 
 ## 한 단계가 한 주소가 되는 원칙
 

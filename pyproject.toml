@@ -8,13 +8,12 @@ name = "android-atlas"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "atlas-book-engine==0.4.0",
+    "atlas-book-engine==0.5.1",
     "imagesize>=1.4,<2",
-    "markdown-it-py>=4,<5",
 ]
 
 [tool.uv.sources]
-atlas-book-engine = { path = "vendor/atlas_book_engine-0.4.0-py3-none-any.whl" }
+atlas-book-engine = { path = "vendor/atlas_book_engine-0.5.1-py3-none-any.whl" }
 
 [project.entry-points."atlas.publishers"]
 android-atlas = "android_atlas.publisher:build_site"

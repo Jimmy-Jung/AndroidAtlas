@@ -25,15 +25,18 @@ class ReaderTest(unittest.TestCase):
             cls.plans[project] = tomllib.loads(release.with_name(f"{project}.toml").read_text())
 
     def test_preface_and_learning_path_keep_the_first_exercise_at_1_1(self):
-        intro = self.book["intro"]
+        intro, guide = self.book["frontMatter"]
+        self.assertEqual(intro["id"], "intro")
         self.assertEqual(intro["title"], "들어가며")
-        self.assertIn('href="#path"', intro["html"])
+        self.assertIn('href="#book/path"', intro["html"])
         self.assertIn('href="#book/p00-1"', intro["html"])
+        self.assertEqual(guide["id"], "path")
+        self.assertTrue({"intro", "path"}.isdisjoint(s["id"] for s in self.book["sections"]))
         first = self.book["sections"][0]
         self.assertEqual((first["id"], first["label"]), ("p00-1", "1.1"))
 
     def test_learning_path_links_to_first_step_of_each_release(self):
-        guide = self.book["learningPath"]
+        guide = self.book["frontMatter"][1]
         self.assertEqual(guide["title"], "이 책의 구성과 학습 경로")
         links = re.findall(r'href="#book/([^"]+)"', guide["html"])
         self.assertIn("intro", links)

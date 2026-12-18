@@ -275,7 +275,6 @@ function addCopyButton(figure) {
 export const extension = {
   ...studyNavigation,
   decorateArticle(article, section) {
-    article.querySelector(':scope > .atlas-article-nav')?.remove()
     const lesson = lessons[section.id]
     if (article.querySelector('.aa-tools')) return
     for (const code of article.querySelectorAll('pre > code')) {

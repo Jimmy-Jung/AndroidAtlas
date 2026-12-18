@@ -24,6 +24,9 @@ async page => {
     for (const id of ids) {
       await go('book/' + id)
       const result = await article(id).evaluate(node => {
+        if (node.querySelector('.atlas-section-actions, .atlas-article-nav')) {
+          throw Error(node.dataset.bookId + '에 절 하단 버튼이 남아 있음')
+        }
         const pres = [...node.querySelectorAll('pre')]
         return [pres.length, pres.filter(pre => pre.scrollWidth > pre.clientWidth + 1).length]
       })

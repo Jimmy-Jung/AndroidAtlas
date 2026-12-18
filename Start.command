@@ -20,8 +20,8 @@ export UV_CACHE_DIR="$agent_build_dir/uv-cache" UV_PROJECT_ENVIRONMENT="$agent_b
 
 python3 -B - <<'PY'
 import os, pathlib, hashlib
-wheel = pathlib.Path("vendor/atlas_book_engine-0.4.0-py3-none-any.whl")
-if hashlib.sha256(wheel.read_bytes()).hexdigest() != "aefb9d478e962b71df87eceb5e7b70731f5e93d82760bbab2205be8907d04d42":
+wheel = pathlib.Path("vendor/atlas_book_engine-0.5.1-py3-none-any.whl")
+if hashlib.sha256(wheel.read_bytes()).hexdigest() != "0f834268bee06bc2160d47c479e66aba2eb854534ff3a279d300cfdfcf9cfdda":
     raise SystemExit("Atlas 패키지의 해시가 다릅니다.")
 base = pathlib.Path(os.environ["agent_build_dir"])
 for name in ("uv-cache", "venv", "site", "atlas.log", "http.log"):

@@ -10,7 +10,6 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import imagesize
 from atlas.compiler import compile_book
 from atlas.site import reader_files
-from markdown_it import MarkdownIt
 
 
 def verified_files(root, entries):
@@ -126,27 +125,10 @@ def attach_project(root, release_path, sections, assets, playlist):
         raise ValueError(f"연결되지 않은 검수 파일 {list(verified)}")
 
 
-def learning_path(path: Path, section_ids: set[str]) -> dict[str, str]:
-    """장 번호와 학습 진도에 포함하지 않는 앞부분의 독립 원고를 읽는다."""
-    source = re.sub(r"^<!--[^\n]*-->\s*", "", path.read_text(encoding="utf-8"))
-    heading, _, body = source.partition("\n")
-    if not heading.startswith("# ") or not body.strip():
-        raise ValueError(f"{path.name}의 제목과 본문을 확인하세요.")
-    markdown = MarkdownIt("commonmark", {"html": False})
-    tokens = markdown.parse(body)
-    destinations = {f"#book/{key}" for key in section_ids}
-    for block in tokens:
-        for token in block.children or []:
-            if token.type == "link_open" and token.attrGet("href") not in destinations:
-                raise ValueError(f"{path.name}에 연결할 수 없는 주소가 있습니다. {token.attrGet('href')}")
-    return {"title": heading[2:].strip(), "html": markdown.renderer.render(tokens, markdown.options, {})}
-
-
 def build_site(root: Path) -> dict[str, bytes]:
     root = root.resolve()
     book, assets = compile_book(root / "book")
     sections = {s["id"]: s for s in book["sections"]}
-    book["learningPath"] = learning_path(root / "book/learning-path.md", {*sections, book["intro"]["id"]})
     playlist = {}
     for release in sorted((root / "production").glob("p[0-9][0-9]-release.json")):
         attach_project(root, release, sections, assets, playlist)

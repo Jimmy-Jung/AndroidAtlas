@@ -3,6 +3,10 @@ id: android-atlas
 title: AndroidAtlas
 subtitle: iOS 개발자를 위한 Android 실습
 description: 첫 인사말부터 강의 영상과 필기, 질문을 연결하는 학습 앱까지 14개 프로젝트로 Android를 익힙니다. Swift와 Kotlin에서 같은 입력을 주고 결과가 달라지는 지점을 찾아봅니다.
-intro: intro.md
+front_matter:
+  - id: intro
+    file: intro.md
+  - id: path
+    file: learning-path.md
 preset: textbook
 sources: [practice]

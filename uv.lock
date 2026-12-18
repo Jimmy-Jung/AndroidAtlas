@@ -9,27 +9,25 @@ source = { editable = "." }
 dependencies = [
     { name = "atlas-book-engine" },
     { name = "imagesize" },
-    { name = "markdown-it-py" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "atlas-book-engine", path = "vendor/atlas_book_engine-0.4.0-py3-none-any.whl" },
+    { name = "atlas-book-engine", path = "vendor/atlas_book_engine-0.5.1-py3-none-any.whl" },
     { name = "imagesize", specifier = ">=1.4,<2" },
-    { name = "markdown-it-py", specifier = ">=4,<5" },
 ]
 
 [[package]]
 name = "atlas-book-engine"
-version = "0.4.0"
-source = { path = "vendor/atlas_book_engine-0.4.0-py3-none-any.whl" }
+version = "0.5.1"
+source = { path = "vendor/atlas_book_engine-0.5.1-py3-none-any.whl" }
 dependencies = [
     { name = "jsonschema" },
     { name = "markdown-it-py" },
     { name = "pyyaml" },
 ]
 wheels = [
-    { filename = "atlas_book_engine-0.4.0-py3-none-any.whl", hash = "sha256:aefb9d478e962b71df87eceb5e7b70731f5e93d82760bbab2205be8907d04d42" },
+    { filename = "atlas_book_engine-0.5.1-py3-none-any.whl", hash = "sha256:0f834268bee06bc2160d47c479e66aba2eb854534ff3a279d300cfdfcf9cfdda" },
 ]
 
 [package.metadata]

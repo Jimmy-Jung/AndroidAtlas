@@ -228,9 +228,5 @@ article[data-book-id="p11-3"] p button {
 }
 .aa-wrap .hljs-title:focus { background: #ffe7af; }
 
-.textbook.aa-path { --text-size: 17px; margin-inline: auto; padding-top: 0; }
-.textbook.aa-path li { margin-block: .5em; line-height: 1.8; color: var(--body); }
-.book-intro a[href="#path"] { font-weight: 650; }
-@media (max-width: 740px) {
-  .textbook.aa-path { --text-size: 16px; }
-}
+.book-intro[data-book-id="path"] li { margin-block: .5em; line-height: 1.8; color: var(--body); }
+.book-intro a[href="#book/path"] { font-weight: 650; }

@@ -20,30 +20,7 @@ function lab(main) {
       `<a class="result" href="#book/${esc(s.id)}/experiment">${esc(s.label)}　${esc(s.title)}</a>`).join('')}</div>`
 }
 
-function learningPath(main) {
-  const {title, html} = book.learningPath
-  main.innerHTML = `<article class="textbook reading aa-path">
-    <h1 tabindex="-1">${esc(title)}</h1>${html}
-  </article>`
-}
-
-export const studyNavigation = {groups, pages: {lab, path: learningPath}}
-
-// Atlas는 장을 옮기거나 목차를 검색할 때마다 목록을 다시 그린다.
-// 학습 경로는 서문과 나란히 두되 절 번호와 진도에는 포함하지 않는다.
-const shelf = document.querySelector('#shelf')
-new MutationObserver(() => {
-  const toc = shelf.querySelector('#toc-list')
-  if (!toc || toc.querySelector('a[href="#path"]')) return
-  const query = shelf.querySelector('#toc-query')?.value.trim().normalize('NFC') ?? ''
-  if (!book.learningPath.title.includes(query)) return
-  const link = document.createElement('a')
-  link.className = 'toc-intro'
-  link.href = '#path'
-  link.textContent = book.learningPath.title
-  toc.querySelector(':scope > p')?.remove()
-  toc.insertBefore(link, toc.querySelector('.toc-part'))
-}).observe(shelf, {childList: true, subtree: true})
+export const studyNavigation = {groups, frontMatterTabs: ['path'], pages: {lab}}
 
 // 공통 검색의 메모·제목 검색을 유지하면서 프로젝트 번호도 같은 색인에 포함한다.
 const paragraphs = new Map()
