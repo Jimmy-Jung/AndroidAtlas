@@ -26,7 +26,7 @@ start = "두 정수를 입력할 수 있다."
 actions = ["calculate와 등호 분기 추가", "합계와 0 나눗셈 확인", "C로 복귀", "로컬 테스트 실행"]
 expect = "15와 오류를 차례로 확인하고 초기화 후 0으로 복귀한다."
 recovery = "등호를 무시하면 숫자 판정에 앞서 계산 분기를 넣는다."
-shots = [{id="p02-error",surface="emulator",label="0으로 나눌 때의 오류와 C 키"},{id="p02-tests",surface="browser",label="Gradle 로컬 단위 테스트 결과 보고서"}]
+shots = [{id="p02-error",surface="emulator",label="0으로 나눌 때의 오류와 C 키"},{id="p02-tests",reference="계산 테스트 결과",surface="browser",label="Gradle 로컬 단위 테스트 결과 보고서"}]
 clips = [{id="p02-calc",surface="emulator",label="합계와 오류에서 초기화"}]
 
 [[steps]]

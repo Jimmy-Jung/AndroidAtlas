@@ -62,9 +62,19 @@ function languageLabel(code) {
 
 // 기초 지식 팝업은 decorateArticle을 거치지 않는다. 두 화면이 공유하는 절을 한 번만 처리한다.
 for (const section of book.sections) {
-  if (!section.html.includes('<pre>')) continue
+  const lesson = lessons[section.id]
+  if (!lesson && !section.html.includes('<pre>')) continue
   const template = document.createElement('template')
   template.innerHTML = section.html
+  // 본문을 붙이기 전에 촬영 사진을 영상 위치로 바꿔 중복 이미지 요청을 막는다.
+  if (lesson) {
+    for (const image of template.content.querySelectorAll('img')) {
+      const path = image.getAttribute('src')
+      if (!Object.hasOwn(lesson.shots, path)) continue
+      image.dataset.shot = path
+      image.removeAttribute('src')
+    }
+  }
   for (const code of template.content.querySelectorAll('pre > code')) {
     const caption = code.closest('.atlas-code')?.querySelector('figcaption')?.textContent
     const suffix = caption?.split(' · ')[0].split('.').pop()
@@ -91,9 +101,9 @@ function clock(seconds) {
 }
 
 function film(label, seconds) {
-  const panel = document.createElement('details')
+  const panel = document.createElement('figure')
   panel.className = 'aa-film'
-  const heading = document.createElement('summary')
+  const heading = document.createElement('figcaption')
   const title = document.createElement('strong')
   title.textContent = label
   const time = document.createElement('span')
@@ -107,7 +117,8 @@ function projectFilm(lesson) {
   const steps = book.sections.filter(section => lessons[section.id]?.project === lesson.project)
     .sort((a, b) => lessons[a.id].number - lessons[b.id].number)
   const total = lessons[steps.at(-1).id].end
-  const panel = film('전체 진행 영상 펼치기', total)
+  const panel = film('전체 진행 영상', total)
+  panel.classList.add('aa-playlist')
   const video = attachVideo(panel)
   const now = document.createElement('div')
   now.className = 'aa-scene'
@@ -128,6 +139,7 @@ function projectFilm(lesson) {
     button.setAttribute('aria-current', 'step')
     label.textContent = number + '단계 · ' + clip.title
     setClip(video, clip)
+    video.nextElementSibling.hidden = !play
     elapsed.textContent = '현재 장면 0:00 / ' + clock(clip.seconds)
     position.textContent = '전체 ' + clock(clip.start) + ' / ' + clock(total)
     if (play) video.play().catch(error => {
@@ -158,10 +170,7 @@ function projectFilm(lesson) {
     link.href = '#book/' + id
     link.textContent = sectionNumber + '절 읽기'
     link.setAttribute('aria-label', link.textContent + ' · ' + title)
-    link.addEventListener('click', () => {
-      video.pause()
-      panel.open = false
-    })
+    link.addEventListener('click', () => video.pause())
     row.append(button, link)
     list.append(row)
   }
@@ -172,14 +181,11 @@ function projectFilm(lesson) {
     position.textContent = '전체 ' + clock(clip.start + video.currentTime) + ' / ' + clock(total)
   })
   video.addEventListener('ended', () => {
-    if (!panel.open || !panel.isConnected) return
+    if (!panel.isConnected) return
     if (current + 1 < scenes.length) select(current + 1, true)
     else select(0, false)
   })
-  panel.addEventListener('toggle', () => {
-    panel.querySelector('strong').textContent = panel.open ? '전체 진행 영상 접기' : '전체 진행 영상 펼치기'
-    if (panel.open && !video.hasAttribute('src')) select(0, false)
-  })
+  select(0, false)
   return panel
 }
 
@@ -187,15 +193,12 @@ function attachVideo(panel) {
   const video = document.createElement('video')
   video.controls = true
   video.playsInline = true
-  video.preload = 'none'
   const caption = document.createElement('div')
   caption.className = 'aa-caption'
+  caption.hidden = true
   panel.append(video, caption)
-  panel.addEventListener('toggle', () => {
-    if (panel.open) video.preload = 'auto'
-    else video.pause()
-  })
   video.addEventListener('play', () => {
+    caption.hidden = false
     if (playing && playing !== video) playing.pause()
     playing = video
     watch.observe(video)
@@ -214,6 +217,10 @@ function setClip(video, clip) {
   for (const old of video.textTracks) old.mode = 'disabled'
   video.replaceChildren()
   video.dataset.clip = clip.id
+  video.style.aspectRatio = clip.ratio
+  video.preload = clip.poster ? 'none' : 'metadata'
+  if (clip.poster) video.poster = clip.poster
+  else video.removeAttribute('poster')
   video.src = 'media/' + clip.id + '.mp4'
   video.setAttribute('aria-label', clip.title)
   const track = document.createElement('track')
@@ -289,7 +296,7 @@ export const extension = {
     }
     article.querySelectorAll('figure.atlas-code').forEach(addCopyButton)
     if (!lesson) {
-      article.querySelectorAll('img').forEach(imageViewer)
+      article.querySelectorAll('img').forEach(image => imageViewer(image))
       return
     }
     const tools = document.createElement('aside')
@@ -309,17 +316,24 @@ export const extension = {
     article.querySelector('h1').after(tools)
     sectionGuide(article, tools)
     if (lesson.number === 1 && lesson.total > 1) tools.after(projectFilm(lesson))
-    const images = article.querySelectorAll('img[src*="assets/"]')
-    // 앞 절의 사진을 내려받기 전에도 현재 절의 시작 위치가 같아야 한다.
-    for (const image of images) {
-      const size = lesson.dimensions[image.getAttribute('src')]
-      if (size) [image.width, image.height] = size
+    for (const image of article.querySelectorAll('img[data-shot]')) {
+      const path = image.dataset.shot
+      const anchor = image.closest('p') || image
+      const clip = lesson.clips.find(item => item.poster === path)
+      if (clip) {
+        const panel = player(clip)
+        panel.querySelector('video').setAttribute('aria-description', image.alt)
+        anchor.replaceWith(panel)
+      } else if (lesson.shots[path]) {
+        imageViewer(image, lesson.shots[path])
+      } else {
+        anchor.remove()
+      }
     }
-    lesson.clips.forEach((clip, index) => {
-      const image = images[index]
-      const anchor = image?.closest('figure, p') || image || tools
-      anchor.after(player(clip))
-    })
-    images.forEach(imageViewer)
+    for (const clip of lesson.clips.filter(item => item.heading)) {
+      const heading = [...article.querySelectorAll('h2')].find(el => el.textContent === clip.heading)
+      heading.after(player(clip))
+    }
+    article.querySelectorAll('img:not([data-shot])').forEach(image => imageViewer(image))
   }
 }

@@ -12,15 +12,24 @@ async page => {
     const first = await go('p00-1')
     const current = page.locator('.toc-sections [data-section="p00-1"][aria-current]')
     await current.waitFor({state: 'attached', timeout: 3000})
-    const {accent} = await current.evaluate(el => ({
-      accent: getComputedStyle(el).color
+    const {accent, tint} = await current.evaluate(el => ({
+      accent: getComputedStyle(el).color, tint: getComputedStyle(el).backgroundColor
     }))
+    const film = first.locator('.aa-film').first()
+    await film.locator('.aa-timeline [aria-current]').waitFor()
     const check = async (root, selector, expected = accent, property = 'color', pseudo = null) => {
       const actual = await root.locator(selector).first().evaluate(
         (el, [key, pseudo]) => getComputedStyle(el, pseudo)[key], [property, pseudo], {timeout: 3000})
       if (actual !== expected) throw Error(selector + ' ' + property + ' ' + actual + ' ≠ ' + expected)
     }
     await check(first, '.aa-tools a')
+    await check(film, '.aa-timeline [aria-current]')
+    await check(film, '.aa-timeline [aria-current]', tint, 'backgroundColor')
+    const reference = await go('p05-4')
+    await check(reference, '.aa-reference')
+    await reference.locator('.aa-reference').first().click()
+    await check(page, '.aa-viewer button')
+    await page.keyboard.press('Escape')
     const section = await go('p13-4')
     await check(section, '.aa-guide button')
     await check(section, '.aa-jump')
@@ -29,6 +38,7 @@ async page => {
     await check(await go('p11-3'), 'p button')
     return accent
   }
+  // 전환 중인 타임라인의 중간 색상은 비교에서 제외한다.
   const style = await page.addStyleTag({content: '* { transition: none !important; }'})
   try {
     const original = await verify()

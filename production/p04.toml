@@ -48,7 +48,7 @@ start = "메모리 목록은 새 실행에서 사라진다."
 actions = ["DAO 연결","두 행 추가 후 첫 행 완료","앱 종료와 재실행","DB 조회"]
 expect = "두 행 중 첫 번째만 완료된 채 다시 보인다."
 recovery = "파일 이름과 UPDATE 조건을 확인한다."
-shots = [{id="p04-reopen",surface="emulator",label="재실행 후 목록"},{id="p04-rows",surface="browser",label="실제 DB 행과 완료 값"}]
+shots = [{id="p04-reopen",surface="emulator",label="재실행 후 목록"},{id="p04-rows",reference="저장한 데이터베이스 행",surface="browser",label="실제 DB 행과 완료 값"}]
 clips = [{id="p04-persist",surface="emulator",label="체크한 뒤 종료하고 다시 실행"}]
 
 [[steps]]

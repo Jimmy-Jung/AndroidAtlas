@@ -63,7 +63,7 @@ shots = [{id="p11-wait",surface="emulator",label="버퍼링 중 재생 요청 �
   {id="p11-media3-time",surface="emulator",label="Media3의 30초 버퍼링과 정지 확인"},
   {id="p11-avplayer-time",surface="simulator",label="AVPlayer의 탐색 전후 위치와 정지 확인"},
 ]
-clips = [{id="p11-buffer",surface="emulator",label="5초 지연을 두고 재생을 기다릴 때와 일시정지를 누를 때의 차이"},
-  {id="p11-media3",surface="emulator",label="Media3에서 재생, 일시정지, 30초 이동과 확인"},
-  {id="p11-avplayer",surface="simulator",label="AVPlayer에서 재생, 일시정지, 30초 이동과 확인"},
+clips = [{id="p11-buffer",poster="p11-wait",surface="emulator",label="5초 지연을 두고 재생을 기다릴 때와 일시정지를 누를 때의 차이"},
+  {id="p11-media3",poster="p11-media3-time",surface="emulator",label="Media3에서 재생, 일시정지, 30초 이동과 확인"},
+  {id="p11-avplayer",poster="p11-avplayer-time",surface="simulator",label="AVPlayer에서 재생, 일시정지, 30초 이동과 확인"},
 ]

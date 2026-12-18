@@ -9,7 +9,7 @@
   line-height: 1.55;
   overflow: hidden;
 }
-.aa-tools, .aa-film summary {
+.aa-tools, .aa-film > figcaption {
   display: flex;
   gap: .5rem 1rem;
   align-items: center;
@@ -18,35 +18,13 @@
 .aa-tools { flex-wrap: wrap; }
 .aa-tools b, .aa-film strong { margin-right: auto; }
 .aa-tools a[href] { color: var(--accent); font-weight: 650; white-space: nowrap; }
-.aa-film summary { cursor: pointer; list-style: none; }
-.aa-film summary::-webkit-details-marker { display: none; }
-.aa-film summary::before {
-  content: "+"; font-size: .85em; color: white; background: var(--accent);
-  display: grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: 50%;
+.textbook.reading .aa-film > figcaption {
+  margin: 0; color: var(--ink); font-size: inherit; text-align: left;
 }
-.aa-film[open] summary::before { content: '−'; }
-.aa-film summary span { font-variant-numeric: tabular-nums; }
-.aa-film video { width: 100%; aspect-ratio: auto 8 / 5; max-height: 70vh; display: block; background: #16191d; }
-.aa-film video[data-clip="launch"] { aspect-ratio: 1; }
-article[data-book-id^="p01-"] .aa-film video { aspect-ratio: 1; }
-article[data-book-id^="p02-"] .aa-film video { aspect-ratio: 3 / 4; }
-article[data-book-id^="p03-"] .aa-film video { aspect-ratio: 9 / 13; background: var(--surface); }
-article[data-book-id^="p03-"] .aa-film video[data-clip="p03-round"] { aspect-ratio: 30 / 19; }
-article[data-book-id^="p04-"] .aa-film video { aspect-ratio: 9 / 11; background: var(--surface); }
-article[data-book-id^="p04-"] img[src*="p04-"]:not([src$="p04-rows.jpg"], [src$="p04-draft.jpg"]) {
-  display: block; width: min(100%, 420px); margin-inline: auto;
-}
-article[data-book-id^="p03-"] img[src*="p03-"]:not([src$="p03-failure.jpg"]),
-article img:is([src$="p02-keys.jpg"], [src$="p02-error.jpg"]) {
-  display: block; width: min(100%, 360px); margin-inline: auto;
-}
-article[data-book-id^="p01-"] img[src$="p01-cheer.jpg"],
-article[data-book-id^="p01-"] img[src$="p01-layout.jpg"] {
-  display: block; width: min(100%, 440px); margin-inline: auto;
-}
+.aa-film > figcaption span { font-variant-numeric: tabular-nums; }
+.aa-film video { width: 100%; max-height: 70vh; display: block; background: #16191d; object-fit: contain; }
 .aa-film video:not(:fullscreen)::cue { background: transparent; color: transparent; text-shadow: none; }
 .aa-film p:last-child { margin: 0; padding: .8rem 1rem; color: var(--body); font-size: .85rem; }
-article:has(.aa-tools) img[src$="/preview.jpg"] { width: min(100%, 240px); height: auto; }
 .textbook.reading .atlas-code figcaption {
   display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
   justify-content: space-between; overflow-wrap: anywhere;
@@ -125,7 +103,7 @@ pre .language-kotlin .hljs-type { color: #086375; }
 }
 @media (max-width: 480px) {
   .aa-tools b { width: 100%; }
-  .aa-film summary { gap: .55rem; }
+  .aa-film > figcaption { gap: .55rem; }
 }
 
 .aa-scene {
@@ -167,7 +145,7 @@ pre .language-kotlin .hljs-type { color: #086375; }
 .aa-timeline button:hover, .aa-timeline a:hover { text-decoration: underline; }
 .aa-timeline button[aria-current] { font-weight: 700; background: var(--tint); }
 
-.aa-caption {
+.aa-caption:not([hidden]) {
   display: grid; place-items: center; text-align: center; white-space: pre-line;
   background: #16191d; color: #fff; padding: .4rem 1rem .65rem; min-height: 4em;
   font-size: var(--text-size); text-wrap: pretty;
@@ -180,12 +158,12 @@ pre .language-kotlin .hljs-type { color: #086375; }
   border-inline-start: 3px solid var(--accent);
   display: flex; gap: .25rem .8rem; flex-wrap: wrap; margin: 1rem 0 2rem; padding-left: .75rem;
 }
-.aa-guide button, .aa-jump {
+.aa-guide button, .aa-jump, .aa-reference {
   color: var(--accent); background: none; cursor: pointer; padding: .35rem 0; text-align: left;
   font-size: .94rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px;
 }
 .aa-jump { display: block; margin-block: .65rem; }
-.aa-guide button:hover, .aa-jump:hover { text-decoration-thickness: 2px; }
+.aa-guide button:hover, .aa-jump:hover, .aa-reference:hover { text-decoration-thickness: 2px; }
 .aa-zoom { display: block; background: transparent; width: 100%; padding: 0; cursor: zoom-in; }
 .aa-zoom img { display: block; margin-inline: auto; object-fit: contain; max-height: 74vh; }
 .aa-zoom::after {

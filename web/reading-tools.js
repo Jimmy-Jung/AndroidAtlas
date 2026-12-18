@@ -47,13 +47,13 @@ function overlay(title, content, extra) {
   dialog.showModal()
 }
 
-export function imageViewer(image) {
-  const button = action('', () => {
+export function imageViewer(image, reference = '') {
+  const button = action(reference, () => {
     const frame = document.createElement('div')
     frame.className = 'aa-photo'
     frame.tabIndex = 0
     const original = new Image()
-    original.src = image.src
+    original.src = image.dataset.shot || image.src
     original.alt = image.alt
     frame.append(original)
     const toggle = action('원본 크기', () => {
@@ -63,6 +63,12 @@ export function imageViewer(image) {
     })
     overlay(image.alt || '교재 그림', frame, toggle)
   })
+  if (reference) {
+    button.className = 'aa-reference'
+    button.setAttribute('aria-haspopup', 'dialog')
+    image.replaceWith(button)
+    return
+  }
   button.className = 'aa-zoom'
   button.setAttribute('aria-label', '확대 보기 · ' + image.alt)
   image.replaceWith(button)

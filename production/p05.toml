@@ -15,7 +15,7 @@ start = "시작 코드에서 아침 산책의 태그는 강변 하나다."
 actions = ["상세를 열고 편집", "겨울 산책과 눈 추가 선택", "취소하고 목록과 상세 확인", "회귀 검사에서 중단한 뒤 두 참조 비교"]
 expect = "제목은 원래대로 남지만 공유한 태그 목록에는 눈이 들어 있다."
 recovery = "앱을 종료하고 시작 코드를 새로 실행해 강변 하나에서 출발한다."
-shots = [{id="p05-shared",surface="emulator",label="취소 전 두 곳에 보이는 눈"}, {id="p05-before",surface="browser",label="JDB에서 읽은 메모와 목록의 참조 비교"}]
+shots = [{id="p05-shared",surface="emulator",label="취소 전 두 곳에 보이는 눈"}, {id="p05-before",reference="수정 전 JDB 출력",surface="browser",label="JDB에서 읽은 메모와 목록의 참조 비교"}]
 clips = [{id="p05-leak",surface="emulator",label="태그가 남는 편집 취소와 중단점 출력"}]
 
 [[steps]]
@@ -26,8 +26,8 @@ start = "태그를 바꾸면 두 테스트가 실패한다."
 actions = ["begin에서 태그 목록 복사", "같은 중단점과 검사 결과 대조", "제목 변경과 태그 추가", "취소한 뒤 목록과 상세 다시 열기"]
 expect = "편집 중에는 초안에만 눈이 보이고 취소 후에는 강변 하나가 남는다."
 recovery = "이미 바뀐 원본으로 다시 편집하지 않도록 앱을 종료하고 다시 실행한다."
-shots = [{id="p05-after",surface="browser",label="JDB에서 확인한 서로 다른 태그 목록"}, {id="p05-draft",surface="emulator",label="눈이 초안에만 보이는 편집 화면"}, {id="p05-cancel",surface="emulator",label="취소한 뒤의 메모 목록"}]
-clips = [{id="p05-isolate",surface="emulator",label="초안만 바꾸고 취소한 뒤 목록과 상세 확인"}]
+shots = [{id="p05-after",reference="수정 후 JDB 출력",surface="browser",label="JDB에서 확인한 서로 다른 태그 목록"}, {id="p05-draft",surface="emulator",label="눈이 초안에만 보이는 편집 화면"}, {id="p05-cancel",surface="emulator",label="취소한 뒤의 메모 목록"}]
+clips = [{id="p05-isolate",poster="p05-draft",surface="emulator",label="초안만 바꾸고 취소한 뒤 목록과 상세 확인"}]
 
 [[steps]]
 id = "p05-3"
@@ -48,5 +48,5 @@ start = "버전 1의 walk.db에 겨울 산책과 가을 소풍이 있다."
 actions = ["앱을 지우지 않고 업데이트", "행 번호와 제목, 태그와 저장 횟수 읽기", "제목순 선택 후 강제 종료와 재실행", "xyz 검색 후 전체 보기"]
 expect = "이전 메모 두 건이 유지되고 재실행과 검색 해제 뒤 모두 2번이 먼저 나온다."
 recovery = "초기 제목으로 돌아오면 파일명과 앱 ID, 설치 대상을 확인하고 버전 1에서 저장한 시험 기기를 다시 연다."
-shots = [{id="p05-rows",surface="browser",label="취소와 저장, 이전 뒤 각 DB를 조회한 결과"}, {id="p05-reopened",surface="emulator",label="다시 실행한 완성 앱의 제목순 목록"}, {id="p05-empty",surface="emulator",label="검색 결과가 없는 화면에서 전체 보기"}]
-clips = [{id="p05-update",surface="emulator",label="이전 DB를 열고 정렬과 검색 결과 확인"}]
+shots = [{id="p05-rows",reference="이전 전후 데이터베이스 행",surface="browser",label="취소와 저장, 이전 뒤 각 DB를 조회한 결과"}, {id="p05-reopened",surface="emulator",label="다시 실행한 완성 앱의 제목순 목록"}, {id="p05-empty",surface="emulator",label="검색 결과가 없는 화면에서 전체 보기"}]
+clips = [{id="p05-update",poster="p05-reopened",surface="emulator",label="이전 DB를 열고 정렬과 검색 결과 확인"}]

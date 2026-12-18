@@ -25,7 +25,7 @@ Mac에 Android Studio가 있다면 바로 아래의 SDK Manager를 열어 보세
 
 ![SDK Manager에서 SDK Platforms 탭의 API 수준과 설치 상태를 대조하는 화면](../../../assets/sdk.jpg)
 
-위 사진은 프로젝트를 만들기 전입니다. 맨 아래 API 36.1의 상태는 Update available입니다. 이 표시만으로 어떤 구성요소가 설치됐는지 알기는 어렵습니다. 실습에 쓴 Mac에서는 프로젝트 동기화를 마친 뒤 SDK 폴더에서 `platforms/android-36.1/android.jar`를 확인했습니다.
+영상에서 SDK Manager를 열었을 때는 아직 프로젝트를 만들기 전입니다. 맨 아래 API 36.1의 상태는 Update available입니다. 이 표시만으로 어떤 구성요소가 설치됐는지 알기는 어렵습니다. 실습에 쓴 Mac에서는 프로젝트 동기화를 마친 뒤 SDK 폴더에서 `platforms/android-36.1/android.jar`를 확인했습니다.
 
 자신의 Studio에서 창 위쪽의 Android SDK Location을 읽어 보세요. Studio가 SDK를 찾는 Mac의 폴더입니다. 여러 개발 도구를 쓰다 보면 다른 폴더에 SDK를 받아 놓고도 여기서는 설치되지 않았다고 나올 수 있습니다. 이럴 때 기존 SDK를 지우기 전에 두 경로부터 대조하는 편이 좋습니다.
 

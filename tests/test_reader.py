@@ -24,6 +24,23 @@ class ReaderTest(unittest.TestCase):
             project = release.stem.removesuffix("-release")
             cls.plans[project] = tomllib.loads(release.with_name(f"{project}.toml").read_text())
 
+    def test_clip_locations_follow_the_scene_instead_of_image_order(self):
+        data = self.site["reader-extension.js"].decode().splitlines()[0]
+        lessons = json.loads(data.removeprefix("const lessons = "))
+        create, avd = lessons["p00-2"]["clips"]
+        self.assertEqual(create["poster"], "assets/template.jpg")
+        self.assertEqual(avd["poster"], "assets/target.jpg")
+        # MP4 표시 폭에는 소수 픽셀이 있지만 브라우저의 videoWidth는 정수다.
+        width, height = map(float, create["ratio"].split("/"))
+        self.assertAlmostEqual(width / height, 1600 / 1000, delta=0.001)
+        self.assertEqual([clip["poster"] for clip in lessons["p09-4"]["clips"]], [
+            "assets/p09-before.jpg", "assets/p09-view-both.jpg",
+            "assets/p09-compose-both.jpg", "assets/p09-uikit-both.jpg",
+        ])
+        debug = lessons["p07-5"]["clips"][1]
+        self.assertNotIn("poster", debug)
+        self.assertIn(debug["heading"], next(s["html"] for s in self.book["sections"] if s["id"] == "p07-5"))
+
     def test_preface_and_learning_path_keep_the_first_exercise_at_1_1(self):
         intro, guide = self.book["frontMatter"]
         self.assertEqual(intro["id"], "intro")

@@ -56,8 +56,8 @@ shots = [{id="p09-lost",surface="emulator",label="3단계에서 다시 열면 �
   {id="p09-uikit-both",surface="simulator",label="UIKit의 기준 두 획"},
   {id="p09-uikit-small",surface="simulator",label="UIKit에서 취소하고 축소한 체크"},
 ]
-clips = [{id="p09-restore",surface="emulator",label="두 획, 한 번 취소, 종료와 크기 변경, 복원, 마지막 취소"},
-  {id="p09-view",surface="emulator",label="Custom View에서 직접 그린 다음 기준 획 취소와 축소"},
-  {id="p09-compose",surface="emulator",label="Compose Canvas에서 직접 그린 다음 기준 획 취소와 축소"},
-  {id="p09-uikit",surface="simulator",label="UIKit에서 직접 그린 다음 기준 획 취소와 축소"},
+clips = [{id="p09-restore",poster="p09-before",surface="emulator",label="두 획, 한 번 취소, 종료와 크기 변경, 복원, 마지막 취소"},
+  {id="p09-view",poster="p09-view-both",surface="emulator",label="Custom View에서 직접 그린 다음 기준 획 취소와 축소"},
+  {id="p09-compose",poster="p09-compose-both",surface="emulator",label="Compose Canvas에서 직접 그린 다음 기준 획 취소와 축소"},
+  {id="p09-uikit",poster="p09-uikit-both",surface="simulator",label="UIKit에서 직접 그린 다음 기준 획 취소와 축소"},
 ]

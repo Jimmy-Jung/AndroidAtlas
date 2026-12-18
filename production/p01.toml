@@ -38,7 +38,7 @@ actions = ["Column에 스크롤 추가", "폭이 같은 두 Preview 조건 비�
 expect = "작은 창에서 글자가 커져도 스크롤해서 연락처와 버튼을 읽을 수 있다."
 recovery = "스크롤할 수 없다면 Column의 높이 제한, verticalScroll, 패딩 순서를 확인한다."
 shots = [{id="p01-preview", surface="studio", label="일반 글자와 큰 글자 미리보기"}, {id="p01-large", surface="emulator", label="확대 화면에서 연락처와 전환 버튼"}]
-clips = [{id="preview-size", surface="studio", label="폭 320dp의 두 Preview 결과 대조"}, {id="large", surface="emulator", label="가상 기기에서 글꼴 배율과 다크 모드 변경, 스크롤"}]
+clips = [{id="preview-size",poster="p01-preview", surface="studio", label="폭 320dp의 두 Preview 결과 대조"}, {id="large",poster="p01-large", surface="emulator", label="가상 기기에서 글꼴 배율과 다크 모드 변경, 스크롤"}]
 
 [[steps]]
 id = "p01-4"

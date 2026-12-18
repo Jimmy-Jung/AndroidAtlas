@@ -78,6 +78,16 @@ def movie_seconds(movie):
     return ticks / scale
 
 
+def movie_ratio(movie):
+    # 실습 MP4의 첫 트랙은 영상이다. tkhd의 마지막 두 값은 16.16 고정소수점이다.
+    track = mp4_box(mp4_box(memoryview(movie), b"moov"), b"trak")
+    header = mp4_box(track, b"tkhd")
+    width, height = int.from_bytes(header[-8:-4]), int.from_bytes(header[-4:])
+    if not width or not height:
+        raise ValueError("첫 영상 트랙의 화면 크기를 확인하세요.")
+    return f"{width / 65536:g} / {height / 65536:g}"
+
+
 def attach_project(root, release_path, sections, assets, playlist):
     project = release_path.stem.removesuffix("-release")
     plan = tomllib.loads((release_path.parent / f"{project}.toml").read_text())
@@ -95,7 +105,7 @@ def attach_project(root, release_path, sections, assets, playlist):
         section = sections[key]
         if section["prerequisites"] != step["topics"]:
             raise ValueError(f"기초 지식 연결을 확인하세요. {key}")
-        dimensions = {}
+        shots = {}
         for shot in step["shots"]:
             path = "assets/" + shot["id"] + ".jpg"
             if path not in section["html"] or assets[path] != verified.pop("book/" + path):
@@ -103,21 +113,41 @@ def attach_project(root, release_path, sections, assets, playlist):
             size = imagesize.get(BytesIO(assets[path]))
             if min(size) <= 0:
                 raise ValueError(f"사진 크기를 읽을 수 없습니다. {path}")
-            dimensions[path] = size
+            shots[path] = shot.get("reference")
         clips = []
         playlist[key] = dict(project=project, start=elapsed, title=plan["title"], folder=plan["folder"], download=download,
-                             number=index, total=len(plan["steps"]), clips=clips, dimensions=dimensions)
+                             number=index, total=len(plan["steps"]), clips=clips, shots=shots)
+        positions = set()
         for clip in step["clips"]:
             slug = clip["id"]
             if not re.fullmatch(r"[a-z0-9-]+", slug):
                 raise ValueError(slug)
+            heading = clip.get("heading")
+            if heading:
+                if "poster" in clip or section["html"].count(f">{heading}</h2>") != 1:
+                    raise ValueError(f"영상 위치의 소제목을 확인하세요. {key} {slug}")
+                location = heading
+                position = {"heading": heading}
+            else:
+                # 한 장면만 있으면 첫 사진 자리를 쓴다. 여러 장면은 원고 순서에 의존하지 않는다.
+                shot = clip.get("poster") or (step["shots"][0]["id"] if len(step["clips"]) == 1 else None)
+                path = f"assets/{shot}.jpg"
+                if path not in shots or shots[path]:
+                    raise ValueError(f"영상 미리보기 사진을 확인하세요. {key} {slug}")
+                location = path
+                position = {"poster": path}
+            if location in positions:
+                raise ValueError(f"영상 위치 중복. {key} {slug}")
+            positions.add(location)
             for suffix in ("mp4", "vtt"):
                 name = f"media/{slug}.{suffix}"
                 if name in assets:
                     raise ValueError(f"영상 또는 자막 경로 중복. {name}")
                 assets[name] = verified.pop(name)
-            clips.append({**release["clips"][slug], "id": slug, "start": elapsed})
-            elapsed += movie_seconds(assets[f"media/{slug}.mp4"])
+            movie = assets[f"media/{slug}.mp4"]
+            clips.append({**release["clips"][slug], "id": slug, "start": elapsed,
+                          "ratio": movie_ratio(movie), **position})
+            elapsed += movie_seconds(movie)
         playlist[key]["end"] = elapsed
     for variant in ("starter", "solution"):
         assets[download + variant + ".zip"] = project_zip(verified, plan, variant)

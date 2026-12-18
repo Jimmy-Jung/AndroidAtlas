@@ -19,7 +19,7 @@ async page => {
   const totals = []
   for (const width of [1280, 720]) {
     await size(width)
-    let blocks = 0
+    let blocks = 0, clips = 0, playlists = 0
     const wide = []
     for (const id of ids) {
       await go('book/' + id)
@@ -27,14 +27,23 @@ async page => {
         if (node.querySelector('.atlas-section-actions, .atlas-article-nav')) {
           throw Error(node.dataset.bookId + '에 절 하단 버튼이 남아 있음')
         }
+        const videos = [...node.querySelectorAll('.aa-film video')]
+        if (node.querySelector('details.aa-film, .aa-film summary, .aa-tools ~ p img[src^="assets/"]') ||
+            videos.some(v => !v.controls || !v.getBoundingClientRect().height || v.autoplay ||
+              !v.querySelector('track[srclang="ko"]') || v.closest('details') || v.clientWidth > node.clientWidth)) {
+          throw Error(node.dataset.bookId + ' 실습 영상 표시 오류')
+        }
         const pres = [...node.querySelectorAll('pre')]
-        return [pres.length, pres.filter(pre => pre.scrollWidth > pre.clientWidth + 1).length]
+        return [pres.length, pres.filter(pre => pre.scrollWidth > pre.clientWidth + 1).length,
+          videos.length, node.querySelectorAll('.aa-playlist').length]
       })
       blocks += result[0]
+      clips += result[2] - result[3]
+      playlists += result[3]
       if (result[1]) wide.push([id, result[1]])
     }
-    totals.push({width, blocks, wide})
-    check(blocks > 300 && !wide.length, JSON.stringify(totals))
+    totals.push({width, blocks, wide, clips, playlists})
+    check(clips === 74 && playlists === 14 && blocks > 300 && !wide.length, JSON.stringify(totals))
   }
   await go('search')
   const query = locate('.atlas-page-search')
@@ -76,8 +85,8 @@ async page => {
     await locate('#type-size').click()
     await settle()
   }
-  await go('book/p00-1')
-  const image = article('p00-1').locator('.aa-zoom').first()
+  await go('book/p05-4')
+  const image = article('p05-4').locator('.aa-reference').first()
   await image.click()
   await locate('.aa-viewer').getByText('원본 크기').click()
   check(await locate('.aa-photo img').evaluate(img => img.width === img.naturalWidth && img.width > 720), '원본 크기')
@@ -104,16 +113,15 @@ async page => {
   for (const height of [800, 1729]) {
     await size(1200, height)
     await go('book/p00-1')
-    const panel = article('p00-1').locator('.aa-film').first()
-    if (!await panel.evaluate(n => n.open)) await panel.locator('summary').click()
+    const panel = article('p00-1').locator('.aa-playlist')
     for (const paused of [false, true]) {
       await panel.locator('.aa-timeline button').first().click()
       const video = panel.locator('video')
-      await page.waitForFunction(() => document.querySelector('.aa-film[open] video')?.currentTime > 0, null, {timeout: 4000})
+      await page.waitForFunction(() => document.querySelector('.aa-playlist video')?.currentTime > 0, null, {timeout: 4000})
       if (paused) await video.evaluate(v => v.pause())
       await panel.locator('.aa-timeline button').nth(3).click()
       await page.waitForFunction(() => {
-        const v = document.querySelector('.aa-film[open] video')
+        const v = document.querySelector('.aa-playlist video')
         return v?.currentTime > 0 && !v.paused && v.nextElementSibling.textContent.includes('AtlasPhone')
       }, null, {timeout: 4000})
       check(new URL(page.url()).hash === '#book/p00-1', '장면 이동 후 현재 절 ' + height)
