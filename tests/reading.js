@@ -27,6 +27,19 @@ async page => {
         if (node.querySelector('.atlas-section-actions, .atlas-article-nav')) {
           throw Error(node.dataset.bookId + '에 절 하단 버튼이 남아 있음')
         }
+        if (node.dataset.bookId.startsWith('p')) {
+          const links = node.querySelectorAll('.aa-tools a[download]')
+          for (const [index, variant] of ['starter', 'solution'].entries()) {
+            const link = links[index]
+            const label = index === 0 ? '시작 코드' : '완성 코드'
+            if (links.length !== 2 || !link.href.endsWith('/' + variant + '.zip') ||
+                !link.download.endsWith('-' + variant + '.zip') || link.textContent.trim() !== label + ' ZIP 다운로드' ||
+                !link.querySelector('svg[aria-hidden=true]') || link.getBoundingClientRect().height < 44 ||
+                link.scrollWidth > link.clientWidth + 1) {
+              throw Error(node.dataset.bookId + ' ' + label + ' 다운로드 버튼 확인')
+            }
+          }
+        }
         const videos = [...node.querySelectorAll('.aa-film video')]
         if (node.querySelector('details.aa-film, .aa-film summary, .aa-tools ~ p img[src^="assets/"]') ||
             videos.some(v => !v.controls || !v.getBoundingClientRect().height || v.autoplay ||

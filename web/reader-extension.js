@@ -305,14 +305,26 @@ export const extension = {
     const step = document.createElement('b')
     step.textContent = lesson.title + '  ·  ' + lesson.number + ' / ' + lesson.total
     tools.append(step)
-    for (const [variant, label] of [['starter', '시작 코드 · 프로젝트 처음부터'], ['solution', '완성 코드 · 프로젝트 완성본']]) {
+    const downloads = document.createElement('div')
+    downloads.className = 'aa-downloads'
+    for (const [variant, label] of [['starter', '시작 코드'], ['solution', '완성 코드']]) {
       const link = document.createElement('a')
       link.href = lesson.download + variant + '.zip'
       link.download = lesson.folder + '-' + variant + '.zip'
-      link.textContent = label + ' ↓'
-      link.title = lesson.folder + ' ' + label + ' ZIP 다운로드'
-      tools.append(link)
+      link.className = 'aa-download-' + variant
+      link.title = lesson.folder + ' 프로젝트 전체 · ' + link.download
+      link.innerHTML = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+      </svg>`
+      const text = document.createElement('span')
+      const action = document.createElement('span')
+      action.textContent = 'ZIP 다운로드'
+      text.append(label + ' ', action)
+      link.append(text)
+      downloads.append(link)
     }
+    tools.append(downloads)
     article.querySelector('h1').after(tools)
     sectionGuide(article, tools)
     if (lesson.number === 1 && lesson.total > 1) tools.after(projectFilm(lesson))

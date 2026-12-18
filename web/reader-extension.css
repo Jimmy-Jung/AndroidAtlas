@@ -17,7 +17,30 @@
 }
 .aa-tools { flex-wrap: wrap; }
 .aa-tools b, .aa-film strong { margin-right: auto; }
-.aa-tools a[href] { color: var(--accent); font-weight: 650; white-space: nowrap; }
+.aa-downloads {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem;
+}
+.aa-downloads a[download] {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  min-height: 44px; padding: .55rem .9rem; border-radius: 8px;
+  border: 1px solid var(--accent); background: white; color: var(--accent);
+  text-decoration: none; font-weight: 650; line-height: 1.4;
+}
+.aa-downloads svg { flex: none; }
+.aa-downloads a.aa-download-starter { background: var(--accent); color: white; }
+.aa-downloads a[download]:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.aa-downloads a[download]:active { transform: translateY(1px); }
+.aa-downloads a[download]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@container (max-width: 41rem) {
+  .aa-downloads { width: 100%; }
+}
+@container (max-width: 29rem) {
+  .aa-downloads a[download] { padding-inline: .35rem; }
+  .aa-downloads span span { display: block; font-size: .875em; font-weight: 550; }
+}
+@container (max-width: 18rem) {
+  .aa-downloads { grid-template-columns: 1fr; }
+}
 .textbook.reading .aa-film > figcaption {
   margin: 0; color: var(--ink); font-size: inherit; text-align: left;
 }
@@ -102,7 +125,6 @@ pre .language-kotlin .hljs-type { color: #086375; }
   border-radius: 6px; padding: .45rem .8rem; cursor: pointer;
 }
 @media (max-width: 480px) {
-  .aa-tools b { width: 100%; }
   .aa-film > figcaption { gap: .55rem; }
 }
 
@@ -194,7 +216,6 @@ pre.aa-wrap, pre.aa-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; 
   .aa-timeline button, .aa-timeline a[href] { padding: .6rem .45rem; font-size: .84rem; }
   .aa-viewer header { flex-wrap: wrap; }
   .aa-viewer strong { flex-basis: 100%; }
-  .aa-tools a[href] { white-space: normal; }
 }
 
 /* Chrome은 투명한 cue에도 별도 배경을 그린다. 전체 화면에서는 기본 자막을 사용한다. */

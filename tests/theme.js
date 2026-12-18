@@ -22,7 +22,9 @@ async page => {
         (el, [key, pseudo]) => getComputedStyle(el, pseudo)[key], [property, pseudo], {timeout: 3000})
       if (actual !== expected) throw Error(selector + ' ' + property + ' ' + actual + ' ≠ ' + expected)
     }
-    await check(first, '.aa-tools a')
+    await check(first, '.aa-download-starter', accent, 'backgroundColor')
+    await check(first, '.aa-download-solution')
+    await check(first, '.aa-download-solution', accent, 'borderTopColor')
     await check(film, '.aa-timeline [aria-current]')
     await check(film, '.aa-timeline [aria-current]', tint, 'backgroundColor')
     const reference = await go('p05-4')
