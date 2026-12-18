@@ -4,7 +4,7 @@ import {reveal} from './reading-tools.js'
 import {esc} from './html.js'
 
 const groups = [
-  {title: '학습', icon: 'book', pages: [['book', book.title]]},
+  {title: '학습', icon: 'book', pages: [['book', book.title], ['path', '학습 경로']]},
   {title: '탐색', icon: 'map', pages: [['map', '지식맵'], ['concept', '개념 사전'], ['search', '통합 검색']]},
   {title: '실험·퀴즈', icon: 'lab', pages: [['lab', '선택 실험'], ['quiz', '이해 확인']]},
   {title: '기록', icon: 'save', pages: [['mine', '나의 학습']]}
@@ -15,12 +15,35 @@ function lab(main) {
   main.innerHTML = `<h1 class="section-title" tabindex="-1">바꿀 곳을 고르고 결과 비교하기</h1>
     <p>먼저 결과를 예상하고 본문의 선택지를 누르세요. 직접 코드를 작성하려면 Android Studio에서 프로젝트를 여세요.</p>
     <p class="row wrap"><a class="btn" href="#book/p00-1">첫 앱 만들기 · 1.1</a>
-      <a class="textlink" href="#book/intro">프로젝트 목록</a></p>
+      <a class="textlink" href="#path">프로젝트 목록</a></p>
     <div class="panel atlas-page-list">${experiments.map(s =>
       `<a class="result" href="#book/${esc(s.id)}/experiment">${esc(s.label)}　${esc(s.title)}</a>`).join('')}</div>`
 }
 
-export const studyNavigation = {groups, pages: {lab}}
+function learningPath(main) {
+  const {title, html} = book.learningPath
+  main.innerHTML = `<article class="textbook reading aa-path">
+    <h1 tabindex="-1">${esc(title)}</h1>${html}
+  </article>`
+}
+
+export const studyNavigation = {groups, pages: {lab, path: learningPath}}
+
+// Atlas는 장을 옮기거나 목차를 검색할 때마다 목록을 다시 그린다.
+// 학습 경로는 서문과 나란히 두되 절 번호와 진도에는 포함하지 않는다.
+const shelf = document.querySelector('#shelf')
+new MutationObserver(() => {
+  const toc = shelf.querySelector('#toc-list')
+  if (!toc || toc.querySelector('a[href="#path"]')) return
+  const query = shelf.querySelector('#toc-query')?.value.trim().normalize('NFC') ?? ''
+  if (!book.learningPath.title.includes(query)) return
+  const link = document.createElement('a')
+  link.className = 'toc-intro'
+  link.href = '#path'
+  link.textContent = book.learningPath.title
+  toc.querySelector(':scope > p')?.remove()
+  toc.insertBefore(link, toc.querySelector('.toc-part'))
+}).observe(shelf, {childList: true, subtree: true})
 
 // 공통 검색의 메모·제목 검색을 유지하면서 프로젝트 번호도 같은 색인에 포함한다.
 const paragraphs = new Map()

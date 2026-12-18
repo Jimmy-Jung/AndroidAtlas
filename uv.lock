@@ -9,12 +9,14 @@ source = { editable = "." }
 dependencies = [
     { name = "atlas-book-engine" },
     { name = "imagesize" },
+    { name = "markdown-it-py" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "atlas-book-engine", path = "vendor/atlas_book_engine-0.4.0-py3-none-any.whl" },
     { name = "imagesize", specifier = ">=1.4,<2" },
+    { name = "markdown-it-py", specifier = ">=4,<5" },
 ]
 
 [[package]]

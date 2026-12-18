@@ -24,9 +24,20 @@ class ReaderTest(unittest.TestCase):
             project = release.stem.removesuffix("-release")
             cls.plans[project] = tomllib.loads(release.with_name(f"{project}.toml").read_text())
 
-    def test_intro_links_to_first_step_of_each_release(self):
-        links = re.findall(r'href="#book/([^"]+)"', self.book["intro"]["html"])
-        self.assertLessEqual(set(links), {section["id"] for section in self.book["sections"]})
+    def test_preface_and_learning_path_keep_the_first_exercise_at_1_1(self):
+        intro = self.book["intro"]
+        self.assertEqual(intro["title"], "들어가며")
+        self.assertIn('href="#path"', intro["html"])
+        self.assertIn('href="#book/p00-1"', intro["html"])
+        first = self.book["sections"][0]
+        self.assertEqual((first["id"], first["label"]), ("p00-1", "1.1"))
+
+    def test_learning_path_links_to_first_step_of_each_release(self):
+        guide = self.book["learningPath"]
+        self.assertEqual(guide["title"], "이 책의 구성과 학습 경로")
+        links = re.findall(r'href="#book/([^"]+)"', guide["html"])
+        self.assertIn("intro", links)
+        self.assertLessEqual(set(links), {"intro", *(section["id"] for section in self.book["sections"])})
         for project in self.plans:
             self.assertIn(f"{project}-1", links)
 
