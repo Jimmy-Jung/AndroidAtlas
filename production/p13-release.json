@@ -1,5 +1,5 @@
 {
-  "author": "JunyoungJung",
+  "author": "정준영",
   "date": "2026-12-17",
   "clips": {
     "p13-offline": {
@@ -535,8 +535,8 @@
       "sha256": "ec1ee6a5ead09cc99e5b80fbbf1fff19a6c327d3252be01cd0899fe91f511a68"
     },
     "media/p13-dialogue.vtt": {
-      "bytes": 1600,
-      "sha256": "ea00ca671eb65df89669c38f4b7d92d5d7d91f1214beb7953edd8091c4248e5d"
+      "bytes": 1548,
+      "sha256": "252494098aa5126b078ae866958aca046e53dbe202410f8a4f31896c2bdf4e45"
     },
     "media/p13-inspect.mp4": {
       "bytes": 1533676,

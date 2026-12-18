@@ -1,11 +1,13 @@
 ---
-# Author: JunyoungJung · Created: 2026-12-17
+# Author: 정준영 · Created: 2026-12-17 · Updated: 2026-12-18
 id: p00-4
 title: Preview와 설치한 앱 대조하기
 summary: 첫 Run으로 앱을 설치합니다. 미리보기의 인자만 바꾼 다음 기기의 문구를 다시 읽고, 한 번 더 실행해 예상과 대조합니다.
 prerequisites: [v08-1]
 related: [v02-3]
 ---
+
+**이 절부터 시작하려면** `MainActivity.kt`에서 앱이 넘기는 값은 `name = "AndroidAtlas"`, 공통 문구는 `"안녕 $name"`, 미리보기 호출은 `Greeting("Android")`인지 확인하세요. 아직 영어로 인사한다면 [1.3절에서 두 줄을 바꾸고](#book/p00-3) 돌아오세요. 완성 코드로 시작했다면 미리보기의 `"Preview"`만 `"Android"`로 되돌리세요.
 
 한쪽에는 Studio 편집기를, 다른 쪽에는 에뮬레이터를 열어 두세요. Studio 안에서 에뮬레이터를 쓰고 있다면 Running Devices 창에서 기기를 볼 수 있습니다. 두 창이 좁으면 번갈아 열어도 좋습니다. 여기서는 **두 번째 Run을 누르기 전**에 기기의 인사말을 한 번 더 읽는 순서가 중요합니다.
 

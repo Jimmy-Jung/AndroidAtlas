@@ -1,0 +1,36 @@
+<!-- Author: 정준영 · Created: 2026-12-18 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="476" viewBox="0 0 800 476" role="img" aria-labelledby="title desc">
+  <title id="title">같은 해를 터치한 두 위치</title>
+  <desc id="desc">회색 칸의 시작은 네모, 파란 사진의 시작은 원입니다. 사진 안에서 해는 오른쪽 120, 아래 90에 있습니다.</desc>
+  <rect width="800" height="476" rx="16" fill="#f6f8fc"/>
+  <defs>
+    <g id="photo">
+      <rect width="270" height="180" fill="#d4edff" stroke="#4583a6"/>
+      <path d="M0 162L125 87L202 141L230 123L270 150V180H0Z" fill="#65aca1"/>
+      <path d="M0 0H60V45" stroke="#234d7f" stroke-width="2" fill="none" stroke-dasharray="5 3"/>
+      <circle r="6" fill="white" stroke="#1266b7" stroke-width="4"/>
+      <circle cx="60" cy="45" r="12" fill="#ffb625" stroke="#994d04" stroke-width="2"/>
+    </g>
+  </defs>
+  <g font-family="sans-serif" font-size="19" fill="#193651">
+    <g font-weight="bold" text-anchor="middle">
+      <text x="165" y="31">세로 칸 · 540 × 800</text>
+      <text x="545" y="31">가로 칸 · 900 × 360</text>
+    </g>
+    <g fill="#e1e6ee" stroke="#8c9daf">
+      <rect x="30" y="54" width="270" height="400"/>
+      <rect x="320" y="164" width="450" height="180"/>
+    </g>
+    <path fill="#193651" d="M23 47h14v14H23zM313 157h14v14H313z"/>
+    <use href="#photo" x="30" y="164"/>
+    <use href="#photo" x="410" y="164"/>
+    <text x="50" y="115">위 여백 220</text>
+    <text x="365" y="230" text-anchor="middle">왼쪽<tspan x="365" dy="26">180</tspan></text>
+    <text x="112" y="216">(120, 310)</text>
+    <text x="492" y="216">(300, 90)</text>
+    <text x="335" y="90">■ 칸의 시작점</text>
+    <text x="335" y="122" fill="#1266b7">○ 사진의 시작점</text>
+    <text x="335" y="395">사진 안의 위치  (120, 90)</text>
+    <text x="335" y="433" font-weight="bold">배율 0.5로 나눈 저장점  (240, 180)</text>
+  </g>
+</svg>

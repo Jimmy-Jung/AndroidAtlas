@@ -1,4 +1,4 @@
-"""JunyoungJung · 2026-12-17 · 실습별 읽기 자료와 배포용 소스를 대조한다."""
+"""정준영 · 2026-12-18 · 실습별 읽기 자료와 배포용 소스를 대조한다."""
 from io import BytesIO
 from html import unescape
 import json
@@ -166,6 +166,14 @@ class ReaderTest(unittest.TestCase):
         for path, content in files.items():
             with self.subTest(file=path):
                 self.assertEqual(content, (solution / path).read_text())
+
+    def test_check_example_matches_task_model(self):
+        section = next(s for s in self.book["sections"] if s["id"] == "v09-2")
+        excerpt = re.search(r"<pre><code[^>]*>(.*?)</code></pre>", section["html"], re.S)
+        source = ROOT / "book/practice/p04/solution/app/src/main/java/org/androidatlas/tasks/TaskModel.kt"
+        code = unescape(excerpt[1])
+        self.assertIn("dao.toggle(task.id)", code)
+        self.assertIn(indent(code, "    "), source.read_text())
 
     def test_every_movie_has_korean_cues(self):
         movies = {path[:-4] for path in self.site if path.endswith(".mp4")}

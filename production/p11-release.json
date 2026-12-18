@@ -1,5 +1,5 @@
 {
-  "author": "JunyoungJung",
+  "author": "정준영",
   "date": "2026-12-17",
   "clips": {
     "p11-switch": {
@@ -632,8 +632,8 @@
       "sha256": "dad77617d3d8f6e0bd47e752e4f036d71d5beef8d2ec15d96f545d1e096afbf9"
     },
     "media/p11-avplayer.vtt": {
-      "bytes": 565,
-      "sha256": "956aef18f16185052ec9c24be61ca7e632c96112a7f9f2582aa70700af56d353"
+      "bytes": 545,
+      "sha256": "17cd4f4fbcf6ea9929543db887a5965c5e00f4dee8e457afe02d99263cd21c41"
     },
     "media/p11-media3.mp4": {
       "bytes": 213510,
