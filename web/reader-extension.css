@@ -1,9 +1,8 @@
 /* 정준영 · 2026-12-18 */
 .aa-tools, .aa-film {
-  --accent: #116a57;
-  color: #163038;
-  background: #f1f7f5;
-  border: 1px solid #cbe1d9;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 12px;
   margin: 1rem 0 1.6rem;
   font-size: .9rem;
@@ -29,11 +28,11 @@
 .aa-film summary span { font-variant-numeric: tabular-nums; }
 .aa-film video { width: 100%; aspect-ratio: auto 8 / 5; max-height: 70vh; display: block; background: #16191d; }
 .aa-film video[data-clip="launch"] { aspect-ratio: 1; }
-article[data-book-id^="p01-"] .aa-film video { aspect-ratio: 1; background: #122023; }
-article[data-book-id^="p02-"] .aa-film video { aspect-ratio: 3 / 4; background: #102833; }
-article[data-book-id^="p03-"] .aa-film video { aspect-ratio: 9 / 13; background: #f6f8f5; }
+article[data-book-id^="p01-"] .aa-film video { aspect-ratio: 1; }
+article[data-book-id^="p02-"] .aa-film video { aspect-ratio: 3 / 4; }
+article[data-book-id^="p03-"] .aa-film video { aspect-ratio: 9 / 13; background: var(--surface); }
 article[data-book-id^="p03-"] .aa-film video[data-clip="p03-round"] { aspect-ratio: 30 / 19; }
-article[data-book-id^="p04-"] .aa-film video { aspect-ratio: 9 / 11; background: #f2f5fa; }
+article[data-book-id^="p04-"] .aa-film video { aspect-ratio: 9 / 11; background: var(--surface); }
 article[data-book-id^="p04-"] img[src*="p04-"]:not([src$="p04-rows.jpg"], [src$="p04-draft.jpg"]) {
   display: block; width: min(100%, 420px); margin-inline: auto;
 }
@@ -46,7 +45,7 @@ article[data-book-id^="p01-"] img[src$="p01-layout.jpg"] {
   display: block; width: min(100%, 440px); margin-inline: auto;
 }
 .aa-film video:not(:fullscreen)::cue { background: transparent; color: transparent; text-shadow: none; }
-.aa-film p:last-child { margin: 0; padding: .8rem 1rem; color: #375e55; font-size: .85rem; }
+.aa-film p:last-child { margin: 0; padding: .8rem 1rem; color: var(--body); font-size: .85rem; }
 article:has(.aa-tools) img[src$="/preview.jpg"] { width: min(100%, 240px); height: auto; }
 .textbook.reading .atlas-code figcaption {
   display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
@@ -121,7 +120,7 @@ pre .language-kotlin .hljs-type { color: #086375; }
 }
 
 .atlas-code figcaption button {
-  font: inherit; font-weight: 650; background: #e4f2ed; color: #145746;
+  font: inherit; font-weight: 650; background: var(--tint); color: var(--accent);
   border-radius: 6px; padding: .45rem .8rem; cursor: pointer;
 }
 @media (max-width: 480px) {
@@ -135,14 +134,14 @@ pre .language-kotlin .hljs-type { color: #086375; }
   gap: .25rem .75rem;
   justify-content: space-between;
   padding: .7rem 1rem;
-  background: #163038;
+  background: var(--ink);
   color: white;
 }
 .aa-scene span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .aa-timeline > div {
   display: flex;
   align-items: center;
-  border-top: 1px solid #cbe1d9;
+  border-top: 1px solid var(--line);
 }
 .aa-timeline button, .aa-timeline a[href] {
   display: flex;
@@ -166,7 +165,7 @@ pre .language-kotlin .hljs-type { color: #086375; }
 }
 .aa-timeline a[href] { white-space: nowrap; }
 .aa-timeline button:hover, .aa-timeline a:hover { text-decoration: underline; }
-.aa-timeline button[aria-current] { font-weight: 700; background: #dceee8; }
+.aa-timeline button[aria-current] { font-weight: 700; background: var(--tint); }
 
 .aa-caption {
   display: grid; place-items: center; text-align: center; white-space: pre-line;
@@ -178,19 +177,19 @@ pre .language-kotlin .hljs-type { color: #086375; }
 .aa-timeline button { min-width: 0; gap: .25rem; }
 .aa-timeline button span { white-space: nowrap; }
 .aa-guide {
-  border-inline-start: 3px solid #cbe1d9;
+  border-inline-start: 3px solid var(--accent);
   display: flex; gap: .25rem .8rem; flex-wrap: wrap; margin: 1rem 0 2rem; padding-left: .75rem;
 }
 .aa-guide button, .aa-jump {
-  color: #116a57; background: none; cursor: pointer; padding: .35rem 0; text-align: left;
+  color: var(--accent); background: none; cursor: pointer; padding: .35rem 0; text-align: left;
   font-size: .94rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px;
 }
 .aa-jump { display: block; margin-block: .65rem; }
-.aa-guide button:hover, .aa-jump:hover { color: var(--accent); }
+.aa-guide button:hover, .aa-jump:hover { text-decoration-thickness: 2px; }
 .aa-zoom { display: block; background: transparent; width: 100%; padding: 0; cursor: zoom-in; }
 .aa-zoom img { display: block; margin-inline: auto; object-fit: contain; max-height: 74vh; }
 .aa-zoom::after {
-  content: '확대 보기'; display: block; color: #116a57; font-size: .87rem; padding: .4rem 0;
+  content: '확대 보기'; display: block; color: var(--accent); font-size: .87rem; padding: .4rem 0;
 }
 .aa-viewer[open] {
   display: flex; flex-direction: column; max-height: 95dvh; width: min(96vw, 1600px); padding: 1rem;
@@ -199,7 +198,7 @@ body:has(.aa-viewer[open]) { overflow: hidden; }
 .aa-viewer header { display: flex; align-items: center; gap: .5rem; padding-bottom: .7rem; }
 .aa-viewer strong { flex: 1; font-size: .95rem; overflow-wrap: anywhere; }
 .aa-viewer button {
-  font-weight: 650; background: #e4f2ed; color: #145746; white-space: nowrap;
+  font-weight: 650; background: var(--tint); color: var(--accent); white-space: nowrap;
   border-radius: 6px; padding: .5rem .75rem; cursor: pointer;
 }
 .aa-photo { overflow: auto; }
@@ -209,7 +208,7 @@ body:has(.aa-viewer[open]) { overflow: hidden; }
 .textbook.reading pre, .aa-viewer pre { font-size: max(14px, var(--text-size, 17px) - 3px); }
 pre.aa-wrap, pre.aa-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
 .atlas-code figcaption span { margin-right: auto; }
-:is(.atlas-code figcaption, .aa-viewer) button[aria-pressed=true] { background: #116a57; color: white; }
+:is(.atlas-code figcaption, .aa-viewer) button[aria-pressed=true] { background: var(--accent); color: white; }
 .result:has(.aa-match) { flex-wrap: wrap; gap: .35rem .65rem; }
 .aa-match { flex-basis: 100%; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
 #workspace-rail a span { white-space: nowrap; }
@@ -223,10 +222,10 @@ pre.aa-wrap, pre.aa-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; 
 /* Chrome은 투명한 cue에도 별도 배경을 그린다. 전체 화면에서는 기본 자막을 사용한다. */
 .aa-film video:not(:fullscreen)::-webkit-media-text-track-container { display: none; }
 article[data-book-id="p11-3"] p button {
-  background: none; color: #116a57; text-decoration: underline; padding: 0; cursor: pointer;
+  background: none; color: var(--accent); text-decoration: underline; padding: 0; cursor: pointer;
   font: inherit; overflow-wrap: anywhere;
 }
-.aa-wrap .hljs-title:focus { background: #ffe7af; }
+.aa-wrap .hljs-title:focus { background: var(--tint); }
 
 .book-intro[data-book-id="path"] li { margin-block: .5em; line-height: 1.8; color: var(--body); }
 .book-intro a[href="#book/path"] { font-weight: 650; }
