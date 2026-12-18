@@ -1,4 +1,4 @@
-"""JunyoungJung · 2026-12-17 · 검수 목록이 있는 실습을 기본 Atlas 리더에 연결한다."""
+"""정준영 · 2026-12-18 · 검수 목록이 있는 실습을 기본 Atlas 리더에 연결한다."""
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -135,7 +135,8 @@ def build_site(root: Path) -> dict[str, bytes]:
     expected = {key for key in sections if re.fullmatch(r"p\d+-\d+", key)}
     if expected != playlist.keys():
         raise ValueError(f"실습 원고와 검수 자료가 다릅니다. {expected ^ playlist.keys()}")
-    web_files = ("reader-extension.js", "reader-extension.css", "highlight-kotlin.min.js",
+    web_files = ("reader-extension.js", "reader-extension.css", "reading-tools.js", "study-navigation.js",
+                 "highlight-kotlin.min.js",
                  "highlight-swift.min.js", "highlight-xml.min.js", "highlight-java.min.js",
                  "highlight-sql.min.js")
     extensions = {name: (root / "web" / name).read_text() for name in web_files}

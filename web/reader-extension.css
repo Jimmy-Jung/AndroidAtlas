@@ -1,4 +1,4 @@
-/* JunyoungJung · 2026-12-17 */
+/* 정준영 · 2026-12-18 */
 .aa-tools, .aa-film {
   --accent: #116a57;
   color: #163038;
@@ -22,7 +22,7 @@
 .aa-film summary { cursor: pointer; list-style: none; }
 .aa-film summary::-webkit-details-marker { display: none; }
 .aa-film summary::before {
-  content: '▶'; font-size: .85em; color: white; background: var(--accent);
+  content: "+"; font-size: .85em; color: white; background: var(--accent);
   display: grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: 50%;
 }
 .aa-film[open] summary::before { content: '−'; }
@@ -45,10 +45,10 @@ article[data-book-id^="p01-"] img[src$="p01-cheer.jpg"],
 article[data-book-id^="p01-"] img[src$="p01-layout.jpg"] {
   display: block; width: min(100%, 440px); margin-inline: auto;
 }
-.aa-film video::cue { font-size: 80%; }
+.aa-film video:not(:fullscreen)::cue { background: transparent; color: transparent; text-shadow: none; }
 .aa-film p:last-child { margin: 0; padding: .8rem 1rem; color: #375e55; font-size: .85rem; }
 article:has(.aa-tools) img[src$="/preview.jpg"] { width: min(100%, 240px); height: auto; }
-article:has(.aa-tools) .atlas-code figcaption {
+.textbook.reading .atlas-code figcaption {
   display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
   justify-content: space-between; overflow-wrap: anywhere;
 }
@@ -167,3 +167,63 @@ pre .language-kotlin .hljs-type { color: #086375; }
 .aa-timeline a[href] { white-space: nowrap; }
 .aa-timeline button:hover, .aa-timeline a:hover { text-decoration: underline; }
 .aa-timeline button[aria-current] { font-weight: 700; background: #dceee8; }
+
+.aa-caption {
+  display: grid; place-items: center; text-align: center; white-space: pre-line;
+  background: #16191d; color: #fff; padding: .4rem 1rem .65rem; min-height: 4em;
+  font-size: var(--text-size); text-wrap: pretty;
+}
+.aa-scene > span:first-child { flex-basis: 100%; font-weight: 650; }
+.aa-scene > span:not(:first-child) { font-variant-numeric: tabular-nums; }
+.aa-timeline button { min-width: 0; gap: .25rem; }
+.aa-timeline button span { white-space: nowrap; }
+.aa-guide {
+  border-inline-start: 3px solid #cbe1d9;
+  display: flex; gap: .25rem .8rem; flex-wrap: wrap; margin: 1rem 0 2rem; padding-left: .75rem;
+}
+.aa-guide button, .aa-jump {
+  color: #116a57; background: none; cursor: pointer; padding: .35rem 0; text-align: left;
+  font-size: .94rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 3px;
+}
+.aa-jump { display: block; margin-block: .65rem; }
+.aa-guide button:hover, .aa-jump:hover { color: var(--accent); }
+.aa-zoom { display: block; background: transparent; width: 100%; padding: 0; cursor: zoom-in; }
+.aa-zoom img { display: block; margin-inline: auto; object-fit: contain; max-height: 74vh; }
+.aa-zoom::after {
+  content: '확대 보기'; display: block; color: #116a57; font-size: .87rem; padding: .4rem 0;
+}
+.aa-viewer[open] {
+  display: flex; flex-direction: column; max-height: 95dvh; width: min(96vw, 1600px); padding: 1rem;
+}
+body:has(.aa-viewer[open]) { overflow: hidden; }
+.aa-viewer header { display: flex; align-items: center; gap: .5rem; padding-bottom: .7rem; }
+.aa-viewer strong { flex: 1; font-size: .95rem; overflow-wrap: anywhere; }
+.aa-viewer button {
+  font-weight: 650; background: #e4f2ed; color: #145746; white-space: nowrap;
+  border-radius: 6px; padding: .5rem .75rem; cursor: pointer;
+}
+.aa-photo { overflow: auto; }
+.aa-photo img { display: block; margin-inline: auto; max-width: 100%; max-height: 78dvh; }
+.aa-photo.original img { max-width: none; max-height: none; }
+.aa-viewer pre { padding: 1rem; margin: 0; }
+.textbook.reading pre, .aa-viewer pre { font-size: max(14px, var(--text-size, 17px) - 3px); }
+pre.aa-wrap, pre.aa-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
+.atlas-code figcaption span { margin-right: auto; }
+:is(.atlas-code figcaption, .aa-viewer) button[aria-pressed=true] { background: #116a57; color: white; }
+.result:has(.aa-match) { flex-wrap: wrap; gap: .35rem .65rem; }
+.aa-match { flex-basis: 100%; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+#workspace-rail a span { white-space: nowrap; }
+@media (max-width: 480px) {
+  .aa-timeline button, .aa-timeline a[href] { padding: .6rem .45rem; font-size: .84rem; }
+  .aa-viewer header { flex-wrap: wrap; }
+  .aa-viewer strong { flex-basis: 100%; }
+  .aa-tools a[href] { white-space: normal; }
+}
+
+/* Chrome은 투명한 cue에도 별도 배경을 그린다. 전체 화면에서는 기본 자막을 사용한다. */
+.aa-film video:not(:fullscreen)::-webkit-media-text-track-container { display: none; }
+article[data-book-id="p11-3"] p button {
+  background: none; color: #116a57; text-decoration: underline; padding: 0; cursor: pointer;
+  font: inherit; overflow-wrap: anywhere;
+}
+.aa-wrap .hljs-title:focus { background: #ffe7af; }

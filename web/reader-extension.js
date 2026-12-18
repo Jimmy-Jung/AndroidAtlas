@@ -1,5 +1,7 @@
-// JunyoungJung · 2026-12-17
+// 정준영 · 2026-12-18
 import {book} from './book-data.js'
+import {codeTools, imageViewer, readingArea, sectionGuide} from './reading-tools.js'
+import {studyNavigation} from './study-navigation.js'
 // Atlas가 같은 버전 주소로 묶도록 from을 써서 기본 언어부터 등록한다.
 import {} from './code-block.js'
 import hljs from './highlight-core.min.js'
@@ -105,14 +107,15 @@ function projectFilm(lesson) {
   const steps = book.sections.filter(section => lessons[section.id]?.project === lesson.project)
     .sort((a, b) => lessons[a.id].number - lessons[b.id].number)
   const total = lessons[steps.at(-1).id].end
-  const panel = film('전체 진행 영상', total)
+  const panel = film('전체 진행 영상 펼치기', total)
   const video = attachVideo(panel)
   const now = document.createElement('div')
   now.className = 'aa-scene'
   const label = document.createElement('span')
   label.setAttribute('aria-live', 'polite')
   const position = document.createElement('span')
-  now.append(label, position)
+  const elapsed = document.createElement('span')
+  now.append(label, elapsed, position)
   const list = document.createElement('div')
   list.className = 'aa-timeline'
   const scenes = []
@@ -125,7 +128,8 @@ function projectFilm(lesson) {
     button.setAttribute('aria-current', 'step')
     label.textContent = number + '단계 · ' + clip.title
     setClip(video, clip)
-    position.textContent = clock(clip.start) + ' / ' + clock(total)
+    elapsed.textContent = '현재 장면 0:00 / ' + clock(clip.seconds)
+    position.textContent = '전체 ' + clock(clip.start) + ' / ' + clock(total)
     if (play) video.play().catch(error => {
       if (error.name !== 'AbortError' && current === index) {
         label.textContent = '영상에서 재생을 눌러 주세요. · ' + clip.title
@@ -133,23 +137,27 @@ function projectFilm(lesson) {
     })
   }
 
-  for (const {id, title} of steps) {
+  for (const {id, title, label: sectionNumber} of steps) {
     const row = document.createElement('div')
     const button = document.createElement('button')
     button.type = 'button'
     const time = document.createElement('span')
     time.textContent = clock(lessons[id].start)
-    button.append(time, title)
+    button.append(time, '부터 재생 · ' + title)
     const start = scenes.length
     for (const clip of lessons[id].clips) scenes.push({clip, button, number: lessons[id].number})
     button.addEventListener('click', () => {
-      video.scrollIntoView({block: 'center', behavior: 'instant'})
       select(start, true)
+      const {top, bottom} = readingArea()
+      const rect = video.getBoundingClientRect()
+      const end = video.nextElementSibling.getBoundingClientRect().bottom
+      const delta = rect.top < top ? rect.top - top : Math.min(rect.top - top, Math.max(0, end - bottom))
+      if (delta) window.scrollBy({top: delta, behavior: 'instant'})
     })
     const link = document.createElement('a')
     link.href = '#book/' + id
-    link.textContent = '실습'
-    link.setAttribute('aria-label', title + ' 실습')
+    link.textContent = sectionNumber + '절 읽기'
+    link.setAttribute('aria-label', link.textContent + ' · ' + title)
     link.addEventListener('click', () => {
       video.pause()
       panel.open = false
@@ -159,7 +167,9 @@ function projectFilm(lesson) {
   }
   panel.append(now, list)
   video.addEventListener('timeupdate', () => {
-    position.textContent = clock(scenes[current].clip.start + video.currentTime) + ' / ' + clock(total)
+    const clip = scenes[current].clip
+    elapsed.textContent = '현재 장면 ' + clock(video.currentTime) + ' / ' + clock(clip.seconds)
+    position.textContent = '전체 ' + clock(clip.start + video.currentTime) + ' / ' + clock(total)
   })
   video.addEventListener('ended', () => {
     if (!panel.open || !panel.isConnected) return
@@ -167,6 +177,7 @@ function projectFilm(lesson) {
     else select(0, false)
   })
   panel.addEventListener('toggle', () => {
+    panel.querySelector('strong').textContent = panel.open ? '전체 진행 영상 접기' : '전체 진행 영상 펼치기'
     if (panel.open && !video.hasAttribute('src')) select(0, false)
   })
   return panel
@@ -177,7 +188,9 @@ function attachVideo(panel) {
   video.controls = true
   video.playsInline = true
   video.preload = 'none'
-  panel.append(video)
+  const caption = document.createElement('div')
+  caption.className = 'aa-caption'
+  panel.append(video, caption)
   panel.addEventListener('toggle', () => {
     if (panel.open) video.preload = 'auto'
     else video.pause()
@@ -195,6 +208,12 @@ function attachVideo(panel) {
 }
 
 function setClip(video, clip) {
+  // 장면을 바꿀 때 이전 트랙의 늦은 cuechange를 새 자막과 섞지 않는다.
+  const caption = video.nextElementSibling
+  caption.textContent = ''
+  for (const old of video.textTracks) old.mode = 'disabled'
+  video.replaceChildren()
+  video.dataset.clip = clip.id
   video.src = 'media/' + clip.id + '.mp4'
   video.setAttribute('aria-label', clip.title)
   const track = document.createElement('track')
@@ -203,13 +222,17 @@ function setClip(video, clip) {
   track.srclang = 'ko'
   track.src = 'media/' + clip.id + '.vtt'
   track.default = true
-  video.replaceChildren(track)
+  track.track.addEventListener('cuechange', () => {
+    if (track.parentNode !== video) return
+    caption.textContent = [...track.track.activeCues ?? []].map(cue => cue.text).join(' ')
+  })
+  video.append(track)
+  track.track.mode = 'showing'
 }
 
 function player(clip) {
   const panel = film(clip.title, clip.seconds)
   const video = attachVideo(panel)
-  video.dataset.clip = clip.id
   setClip(video, clip)
   const note = document.createElement('p')
   note.textContent = clip.note || (clip.id === 'launch'
@@ -246,14 +269,15 @@ function addCopyButton(figure) {
     }
     setTimeout(() => { copy.textContent = '코드 복사' }, 2200)
   })
-  caption.replaceChildren(name, copy)
+  codeTools(figure, name, copy)
 }
 
 export const extension = {
+  ...studyNavigation,
   decorateArticle(article, section) {
     article.querySelector(':scope > .atlas-article-nav')?.remove()
     const lesson = lessons[section.id]
-    if (!lesson || article.querySelector('.aa-tools')) return
+    if (article.querySelector('.aa-tools')) return
     for (const code of article.querySelectorAll('pre > code')) {
       if (code.closest('.atlas-code')) continue
       const pre = code.parentElement
@@ -265,13 +289,17 @@ export const extension = {
       figure.append(caption, pre)
     }
     article.querySelectorAll('figure.atlas-code').forEach(addCopyButton)
+    if (!lesson) {
+      article.querySelectorAll('img').forEach(imageViewer)
+      return
+    }
     const tools = document.createElement('aside')
     tools.className = 'aa-tools'
     tools.setAttribute('aria-label', '실습 자료')
     const step = document.createElement('b')
     step.textContent = lesson.title + '  ·  ' + lesson.number + ' / ' + lesson.total
     tools.append(step)
-    for (const [variant, label] of [['starter', '시작 코드'], ['solution', '완성 코드']]) {
+    for (const [variant, label] of [['starter', '시작 코드 · 프로젝트 처음부터'], ['solution', '완성 코드 · 프로젝트 완성본']]) {
       const link = document.createElement('a')
       link.href = lesson.download + variant + '.zip'
       link.download = lesson.folder + '-' + variant + '.zip'
@@ -280,6 +308,7 @@ export const extension = {
       tools.append(link)
     }
     article.querySelector('h1').after(tools)
+    sectionGuide(article, tools)
     if (lesson.number === 1 && lesson.total > 1) tools.after(projectFilm(lesson))
     const images = article.querySelectorAll('img[src*="assets/"]')
     // 앞 절의 사진을 내려받기 전에도 현재 절의 시작 위치가 같아야 한다.
@@ -292,5 +321,6 @@ export const extension = {
       const anchor = image?.closest('figure, p') || image || tools
       anchor.after(player(clip))
     })
+    images.forEach(imageViewer)
   }
 }

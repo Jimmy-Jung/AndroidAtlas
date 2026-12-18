@@ -1,4 +1,4 @@
-// JunyoungJung · 2026-12-17 · 로컬 교재를 연 playwright-cli 세션의 run-code --filename으로 실행한다.
+// 정준영 · 2026-12-18 · 로컬 교재를 연 playwright-cli 세션의 run-code --filename으로 실행한다.
 async page => {
   await page.goto(new URL('#book/p00-1', page.url()).href)
   await page.reload()
@@ -34,7 +34,7 @@ async page => {
   await checkPlaying('create')
   await video.evaluate(v => { v.playbackRate = 8 })
   await checkPlaying('avd')
-  if (!await playlist.getByText(/^0:2[2-9] \/ 4:26$/).count()) throw Error('2단계 두 번째 장면의 누적 재생 시각 불일치')
+  if (!await playlist.getByText(/^전체 0:2[2-9] \/ 4:26$/).count()) throw Error('2단계 두 번째 장면의 누적 재생 시각 불일치')
   await video.evaluate(v => { v.playbackRate = 8 })
   await checkPlaying('edit')
   await summary.click()
