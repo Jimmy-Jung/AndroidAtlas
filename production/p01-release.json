@@ -1,6 +1,6 @@
 {
   "author": "JunyoungJung",
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "clips": {
     "profiles": {
       "title": "시작 화면과 바뀐 배치 비교",
@@ -24,8 +24,9 @@
     },
     "cheer": {
       "title": "응원 버튼 두 번 누르기",
-      "seconds": 13,
-      "note": "에뮬레이터 녹화 · 프로필을 바꾼 뒤 버튼 이름 끝의 숫자를 확인하세요."
+      "seconds": 21,
+      "note": "13초부터 폭 320dp, 글자 1.6배에서 다시 녹화했습니다. 연락처가 사라질 때 소개와 응원 버튼 사이를 보세요.",
+      "captionSpace": true
     }
   },
   "files": {
@@ -338,12 +339,12 @@
       "sha256": "76bb0cf68431d841096198a58fe7a8755075d25c96dc9ac11c65d07bead8f883"
     },
     "media/cheer.mp4": {
-      "bytes": 87822,
-      "sha256": "bb8b912e98c4b43f675ed3cb7dda6e5986c49002abb5c00983971e84186d7c59"
+      "bytes": 312215,
+      "sha256": "23110d2588447ac15f4d66937cabda4116e3ccb9dc491e9fabfda4321a017282"
     },
     "media/cheer.vtt": {
-      "bytes": 330,
-      "sha256": "2e0a3205295c987f9e0dad6e3c44f3785edc35b24c1179e13bf21312e3ac6490"
+      "bytes": 599,
+      "sha256": "2d53357de59f697ee54f81c551f05683804eca4f33cac3e11c05070c683a329b"
     },
     "media/contact.mp4": {
       "bytes": 88725,

@@ -1,6 +1,6 @@
 {
   "author": "JunyoungJung",
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "clips": {
     "p04-add": {
       "title": "같은 제목으로 두 번 추가하기",
@@ -24,8 +24,9 @@
     },
     "p04-compare": {
       "title": "첫 요청은 거절하고 두 번째는 승인하기",
-      "seconds": 28,
-      "note": "Compose와 XML 녹화에 SwiftUI UI 테스트가 남긴 정지 화면 세 장을 이었습니다."
+      "seconds": 40,
+      "note": "Compose와 XML 녹화, SwiftUI 테스트의 정지 화면 세 장을 이어 봅니다. 28초부터 별도로 조회한 Compose 앱의 SQLite 값과 목록을 비교합니다.",
+      "captionSpace": true
     }
   },
   "files": {
@@ -414,12 +415,12 @@
       "sha256": "178e483c8d78a1520381d6d204b478db9273f62e77c77ae2f46e8cb1e13f35ac"
     },
     "media/p04-compare.mp4": {
-      "bytes": 160944,
-      "sha256": "2502471d1a5b09a319eda81f5f8a541ddfa4e21787861d9d92227d643deff9b4"
+      "bytes": 281064,
+      "sha256": "7bfd0327d3067507e9f4285249815a9e0ca66677eb96273078758bbaef809111"
     },
     "media/p04-compare.vtt": {
-      "bytes": 823,
-      "sha256": "a68c4f0062cfc1c3550bda3c925730f26fc33a7dd9eddfd5fd7abd59c914bda1"
+      "bytes": 1087,
+      "sha256": "a23fe46e53b64c5ef20be644464d5c81bf3348a5271970500b1344bee5801ebd"
     },
     "media/p04-filter.mp4": {
       "bytes": 46598,

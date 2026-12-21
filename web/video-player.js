@@ -159,6 +159,7 @@ export function setClip(video, clip) {
   caption.textContent = ''
   for (const old of video.textTracks) old.mode = 'disabled'
   video.replaceChildren()
+  video.parentElement.classList.toggle('aa-separated', Boolean(clip.captionSpace))
   video.dataset.clip = clip.id
   video.dataset.seconds = clip.seconds
   video.style.aspectRatio = clip.ratio

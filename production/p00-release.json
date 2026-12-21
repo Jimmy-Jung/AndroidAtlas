@@ -1,6 +1,6 @@
 {
   "author": "JunyoungJung",
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "clips": {
     "setup": {
       "title": "SDK Platforms에서 36.1 찾기",
@@ -28,7 +28,9 @@
     },
     "debug": {
       "title": "중단점에서 Logcat까지",
-      "seconds": 19
+      "seconds": 28,
+      "note": "디버그 실행 뒤 두 정지 화면을 비교합니다. 왼쪽은 Studio 렌더링, 오른쪽은 완성 코드를 별도로 빌드해 다시 설치한 결과입니다.",
+      "captionSpace": true
     }
   },
   "files": {
@@ -401,12 +403,12 @@
       "sha256": "5553341d5d082e32301a800cb628e41282cd22bd98c32c7835950c33c30d55f6"
     },
     "media/debug.mp4": {
-      "bytes": 647379,
-      "sha256": "daa7e35baed9d43a787968c8bacddeb81f868fb48500f81ef470f38691e88c18"
+      "bytes": 743722,
+      "sha256": "7a4f55dca6b2c89dc66f5eff9f65ad0bb79aff63726abc5d6fe1cefa46544da9"
     },
     "media/debug.vtt": {
-      "bytes": 553,
-      "sha256": "69aa86b609ff62f7972ddb3e1ca59363cfd945fb202004ac656dfab44745e396"
+      "bytes": 741,
+      "sha256": "76b8b77ee102b6ac26ed0a73cc1e3b831ae2eae3c1dfe516a188fedadf43b3e0"
     },
     "media/edit.mp4": {
       "bytes": 101540,

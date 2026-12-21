@@ -99,6 +99,29 @@
 .aa-idle video { cursor: none; }
 .aa-player:fullscreen { display: grid; place-items: center; background: #000; }
 .aa-player:fullscreen video { height: 100%; max-height: none; }
+/* 하단의 입력값과 로그를 읽는 영상은 자막과 조작부에 별도 공간을 둔다. */
+.aa-player.aa-separated {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto var(--bar);
+  grid-template-columns: minmax(0, 1fr); place-items: center;
+}
+.aa-separated video { grid-row: 1; min-height: 0; }
+.aa-separated:not(:fullscreen) video {
+  max-height: clamp(10rem, calc(100svh - var(--bar-height, 60px) - var(--bottom-tabs, 64px) - 12rem), 62vh);
+  scroll-margin-block: var(--bar-height, 60px) calc(var(--bottom-tabs, 64px) + 9rem);
+}
+/* 자막이 잠깐 비어도 두 줄 분량을 남겨 재생바가 움직이지 않게 한다. */
+.aa-separated::after {
+  content: ''; grid-area: 2 / 1; font-size: clamp(15px, 2.6cqw, 28px); height: 3.5em;
+  pointer-events: none;
+}
+.aa-separated .aa-caption {
+  position: static; grid-area: 2 / 1; translate: none; background: transparent;
+  font-size: clamp(15px, 2.6cqw, 28px); padding: .35em .4em;
+}
+.aa-separated .aa-bar { position: relative; grid-row: 3; width: 100%; box-sizing: border-box; }
+.aa-separated .aa-bar::before { inset: 0; background: transparent; }
+.aa-separated.aa-idle:not(:fullscreen) .aa-bar { opacity: 1; pointer-events: auto; }
+.aa-separated.aa-idle:not(:fullscreen) video { cursor: pointer; }
 @media (pointer: coarse) {
   .aa-player { --bar: 3.25rem; }
   .aa-bar button { min-width: 44px; height: 44px; }

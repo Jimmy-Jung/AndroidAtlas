@@ -1,6 +1,6 @@
 {
   "author": "JunyoungJung",
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "clips": {
     "p02-input": {
       "title": "1과 2를 이어서 12 만들기",
@@ -14,8 +14,9 @@
     },
     "p02-turn": {
       "title": "회전 뒤 3을 이어 누르기",
-      "seconds": 11,
-      "note": "rememberSaveable을 적용한 3단계 녹화입니다. 같은 기기에서 가로로 돌린 뒤 세로로 돌아왔습니다."
+      "seconds": 23,
+      "note": "회전 녹화 뒤 두 판본의 정지 화면과 재생성 로그를 비교합니다. 마지막 두 인자는 별도 JDB 실행에서 읽었습니다.",
+      "captionSpace": true
     },
     "p02-compare": {
       "title": "세 화면과 같은 중단점",
@@ -425,12 +426,12 @@
       "sha256": "572176c640ddab5b325766821fb25e1ea8cdf5e898d653256367f2ae557fd4e1"
     },
     "media/p02-turn.mp4": {
-      "bytes": 219732,
-      "sha256": "816285b1c3d4db5cfbd26e567b1089cf09fe6732c6e2ff48d9515dfb9a62eb45"
+      "bytes": 377414,
+      "sha256": "84d7310b40f76ba1f47eeaafd3675a9906e9a5ffd13ded72391225c02991f7e5"
     },
     "media/p02-turn.vtt": {
-      "bytes": 336,
-      "sha256": "47f16cf3520f59c2e76cdc2cb69317c712f75f7435f7a20321a6542cf63dc1a2"
+      "bytes": 614,
+      "sha256": "80a2b1c79f2dd8b66ebe5a487557bd17d634e6f9b037061eddd95988911fdf5b"
     }
   }
 }

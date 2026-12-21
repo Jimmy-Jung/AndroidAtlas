@@ -39,7 +39,7 @@ async page => {
   await checkPlaying('create')
   await video.evaluate(v => { v.playbackRate = 8 })
   await checkPlaying('avd')
-  if (!await playlist.getByText(/^전체 0:2[2-9] \/ 4:26$/).count()) throw Error('2단계 두 번째 장면의 누적 재생 시각 불일치')
+  if (!await playlist.getByText(/^전체 0:2[2-9] \/ 4:35$/).count()) throw Error('2단계 두 번째 장면의 누적 재생 시각 불일치')
   await video.evaluate(v => { v.playbackRate = 8 })
   await checkPlaying('edit')
   const single = page.locator('article[data-book-id="p00-2"] .aa-film video[data-clip="create"]')

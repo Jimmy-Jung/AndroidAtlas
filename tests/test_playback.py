@@ -16,5 +16,5 @@ class PlaybackTest(unittest.TestCase):
         self.assertEqual(lessons["p00-3"]["start"], 36)
         # ffmpeg로 확인한 녹화 길이. 매번 정수로 반올림하면 P03 4단계가 25초가 된다.
         self.assertAlmostEqual(lessons["p03-4"]["start"], 24.792, places=2)
-        self.assertAlmostEqual(lessons["p03-4"]["end"], 51.642, places=2)
+        self.assertAlmostEqual(lessons["p03-4"]["end"], 68.642, places=2)
         self.assertEqual(lessons["p04-1"]["start"], 0)
