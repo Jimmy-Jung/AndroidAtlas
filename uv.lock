@@ -13,21 +13,21 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "atlas-book-engine", path = "vendor/atlas_book_engine-0.5.1-py3-none-any.whl" },
+    { name = "atlas-book-engine", path = "vendor/atlas_book_engine-0.6.3-py3-none-any.whl" },
     { name = "imagesize", specifier = ">=1.4,<2" },
 ]
 
 [[package]]
 name = "atlas-book-engine"
-version = "0.5.1"
-source = { path = "vendor/atlas_book_engine-0.5.1-py3-none-any.whl" }
+version = "0.6.3"
+source = { path = "vendor/atlas_book_engine-0.6.3-py3-none-any.whl" }
 dependencies = [
     { name = "jsonschema" },
     { name = "markdown-it-py" },
     { name = "pyyaml" },
 ]
 wheels = [
-    { filename = "atlas_book_engine-0.5.1-py3-none-any.whl", hash = "sha256:0f834268bee06bc2160d47c479e66aba2eb854534ff3a279d300cfdfcf9cfdda" },
+    { filename = "atlas_book_engine-0.6.3-py3-none-any.whl", hash = "sha256:e07db6bad88d557df9d0e60679db0bce6f4aba7d7158e60f131ba3901d3911bb" },
 ]
 
 [package.metadata]

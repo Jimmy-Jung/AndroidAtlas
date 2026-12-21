@@ -24,7 +24,7 @@ async page => {
     for (const id of ids) {
       await go('book/' + id)
       const result = await article(id).evaluate(node => {
-        if (node.querySelector('.atlas-section-actions, .atlas-article-nav')) {
+        if (node.querySelector('.atlas-section-actions, .atlas-article-nav, .read-toggle, .book-mark')) {
           throw Error(node.dataset.bookId + '에 절 하단 버튼이 남아 있음')
         }
         if (node.dataset.bookId.startsWith('p')) {
@@ -115,12 +115,25 @@ async page => {
   await experiment.locator('[data-atlas-choice]').last().click()
   const feedback = await experiment.innerText()
   check(feedback.includes('반가워 Preview') && feedback.includes('반가워 AndroidAtlas'), '두 화면의 결과')
+  await size(390, 844)
+  await go('book/p00-2')
+  const gradle = article('p00-2').locator('.atlas-code').first()
+  const wrap = gradle.getByRole('button', {name: '줄바꿈'})
+  await wrap.click({timeout: 3000})
+  check(await gradle.locator('pre').evaluate(pre => pre.scrollWidth > pre.clientWidth), '가로 스크롤')
+  await page.keyboard.press('Enter')
+  check(await gradle.locator('pre').evaluate(pre => pre.scrollWidth === pre.clientWidth), '자동 줄바꿈')
+  check(!await gradle.getByRole('button', {name: '넓게 보기'}).count(), '작은 화면의 넓게 보기')
+  await size(1280)
+  await settle()
+  check(await gradle.getByRole('button').count() === 1 &&
+    await gradle.getByRole('button', {name: '복사'}).isVisible(), '짧은 예제의 복사 버튼')
   await go('book/p13-4')
   const code = article('p13-4').locator('pre').first()
   await locate('#type-size').click()
   check(await code.evaluate(n => parseInt(getComputedStyle(n).fontSize) > 14), '큰 글자')
-  await article('p13-4').getByText('넓게 보기', {exact: true}).first().click()
-  check(await locate('.aa-viewer pre').textContent() === await code.textContent(), '넓게 보기 원문')
+  await article('p13-4').getByRole('button', {name: '넓게 보기'}).first().click()
+  check(await locate('.atlas-code-viewer pre').textContent() === await code.textContent(), '넓게 보기 원문')
   await page.keyboard.press('Escape')
   await locate('#type-size').click()
   for (const height of [800, 1729]) {

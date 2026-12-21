@@ -1,6 +1,6 @@
 // 정준영 · 2026-12-18
 import {book} from './book-data.js'
-import {codeTools, imageViewer, readingArea, sectionGuide} from './reading-tools.js'
+import {linkDeclarations, imageViewer, readingArea, sectionGuide} from './reading-tools.js'
 import {studyNavigation} from './study-navigation.js'
 // Atlas가 같은 버전 주소로 묶도록 from을 써서 기본 언어부터 등록한다.
 import {} from './code-block.js'
@@ -45,43 +45,20 @@ hljs.registerLanguage('atlas-output', () => ({
   ]
 }))
 
-const languages = new Map([
-  ['kt', 'kotlin'], ['kts', 'kotlin'], ['kotlin', 'kotlin'], ['swift', 'swift'], ['xml', 'xml'], ['java', 'java'],
-  ['sql', 'sql'], ['text', 'atlas-output']
-])
+hljs.registerAliases(['kt', 'kts'], {languageName: 'kotlin'})
+hljs.registerAliases('text', {languageName: 'atlas-output'})
 
-const captions = new Map([
-  ['bash', '터미널'], ['kotlin', 'Kotlin · 직접 작성할 부분'], ['swift', 'Swift · 비교 코드'],
-  ['sql', 'SQL'], ['text', '실행 기록'], ['xml', 'XML'], ['json', 'JSON'], ['java', 'Java'], ['python', 'Python']
-])
-
-function languageLabel(code) {
-  const label = [...code.classList].find(name => name.startsWith('language-'))
-  return label?.slice('language-'.length).toLowerCase()
-}
-
-// 기초 지식 팝업은 decorateArticle을 거치지 않는다. 두 화면이 공유하는 절을 한 번만 처리한다.
+// 본문을 붙이기 전에 촬영 사진을 영상 위치로 바꿔 중복 이미지 요청을 막는다.
 for (const section of book.sections) {
   const lesson = lessons[section.id]
-  if (!lesson && !section.html.includes('<pre>')) continue
+  if (!lesson) continue
   const template = document.createElement('template')
   template.innerHTML = section.html
-  // 본문을 붙이기 전에 촬영 사진을 영상 위치로 바꿔 중복 이미지 요청을 막는다.
-  if (lesson) {
-    for (const image of template.content.querySelectorAll('img')) {
-      const path = image.getAttribute('src')
-      if (!Object.hasOwn(lesson.shots, path)) continue
-      image.dataset.shot = path
-      image.removeAttribute('src')
-    }
-  }
-  for (const code of template.content.querySelectorAll('pre > code')) {
-    const caption = code.closest('.atlas-code')?.querySelector('figcaption')?.textContent
-    const suffix = caption?.split(' · ')[0].split('.').pop()
-    const language = languages.get(languageLabel(code) ?? suffix?.toLowerCase())
-    if (!language) continue
-    code.classList.add('language-' + language)
-    code.innerHTML = hljs.highlight(code.textContent, {language, ignoreIllegals: true}).value
+  for (const image of template.content.querySelectorAll('img')) {
+    const path = image.getAttribute('src')
+    if (!Object.hasOwn(lesson.shots, path)) continue
+    image.dataset.shot = path
+    image.removeAttribute('src')
   }
   section.html = template.innerHTML
 }
@@ -249,52 +226,17 @@ function player(clip) {
   return panel
 }
 
-function addCopyButton(figure) {
-  const caption = figure.querySelector('figcaption')
-  const code = figure.querySelector('pre code')
-  if (!caption || !code || caption.querySelector('button')) return
-  const source = caption.textContent
-  const name = document.createElement('span')
-  name.title = source
-  const version = source.includes('/starter/') ? '시작 · ' : source.includes('/solution/') ? '완성 · ' : ''
-  name.textContent = version + source.split('/').pop()
-  const copy = document.createElement('button')
-  copy.type = 'button'
-  copy.textContent = '코드 복사'
-  copy.setAttribute('aria-live', 'polite')
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent)
-      copy.textContent = '복사됨'
-    } catch {
-      const range = document.createRange()
-      range.selectNodeContents(code)
-      const selection = window.getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-      copy.textContent = '선택됨 · 직접 복사'
-    }
-    setTimeout(() => { copy.textContent = '코드 복사' }, 2200)
-  })
-  codeTools(figure, name, copy)
-}
-
 export const extension = {
   ...studyNavigation,
+  codeCaption({file, language, title}) {
+    if (file?.includes('/starter/')) return '시작 · ' + title
+    if (file?.includes('/solution/')) return '완성 · ' + title
+    return language === 'text' ? '실행 기록' : title
+  },
   decorateArticle(article, section) {
     const lesson = lessons[section.id]
     if (article.querySelector('.aa-tools')) return
-    for (const code of article.querySelectorAll('pre > code')) {
-      if (code.closest('.atlas-code')) continue
-      const pre = code.parentElement
-      const figure = document.createElement('figure')
-      figure.className = 'atlas-code'
-      const caption = document.createElement('figcaption')
-      caption.textContent = captions.get(languageLabel(code)) ?? '코드'
-      pre.replaceWith(figure)
-      figure.append(caption, pre)
-    }
-    article.querySelectorAll('figure.atlas-code').forEach(addCopyButton)
+    if (section.id === 'p11-3') article.querySelectorAll('.atlas-code').forEach(linkDeclarations)
     if (!lesson) {
       article.querySelectorAll('img').forEach(image => imageViewer(image))
       return

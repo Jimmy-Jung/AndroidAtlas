@@ -7,7 +7,14 @@ async page => {
     return book.sections.flatMap(({id, html}) => {
       const template = document.createElement('template')
       template.innerHTML = html
-      const blocks = [...template.content.querySelectorAll('pre > code')].map(c => c.textContent)
+      const blocks = [...template.content.querySelectorAll('pre > code')].map(code => {
+        const label = code.closest('figure')?.querySelector('figcaption')?.textContent
+        const range = label?.match(/ · (\d+)–(\d+)행$/)
+        const text = code.textContent
+        const start = Number(range?.[1] ?? 1)
+        const end = Number(range?.[2] ?? text.replace(/\n$/, '').split('\n').length)
+        return {text, start, end}
+      })
       return blocks.length ? [{id, blocks}] : []
     })
   })
@@ -24,17 +31,24 @@ async page => {
       try {
         return codes.map((code, i) => {
           const location = section + ' 코드 ' + (i + 1)
-          if (code.textContent !== originals[i]) throw Error(location + ' 원문 불일치')
+          const {text, start, end} = originals[i]
+          if (code.textContent !== text) throw Error(location + ' 원문 불일치')
+          const numbers = [...code.querySelectorAll('[data-line]')]
+          const lineHeight = parseFloat(getComputedStyle(code).lineHeight)
+          if (numbers.length !== end - start + 1 ||
+              numbers.some((el, index) => Number(el.dataset.line) !== start + index ||
+                getComputedStyle(el, '::before').whiteSpace !== 'nowrap' ||
+                parseFloat(getComputedStyle(el, '::before').height) > lineHeight + 1)) {
+            throw Error(location + ' 행 번호 불일치')
+          }
           const ink = getComputedStyle(code).color
-          if (![...code.querySelectorAll('span')].some(s => getComputedStyle(s).color !== ink)) {
+          if (![...code.querySelectorAll('span[class]')].some(s => getComputedStyle(s).color !== ink)) {
             throw Error(location + ' 구문 강조 누락')
           }
-          if (section.startsWith('p')) {
-            let copied
-            navigator.clipboard.writeText = async text => { copied = text }
-            code.closest('.atlas-code')?.querySelector('button')?.click()
-            if (copied !== originals[i]) throw Error(location + ' 복사 불일치')
-          }
+          let copied
+          navigator.clipboard.writeText = async value => { copied = value }
+          code.closest('.atlas-code')?.querySelector('button[aria-live]')?.click()
+          if (copied !== text) throw Error(location + ' 복사 불일치')
           return code.className
         })
       } finally {

@@ -75,31 +75,14 @@ export function imageViewer(image, reference = '') {
   button.append(image)
 }
 
-export function codeTools(figure, name, copy) {
-  const pre = figure.querySelector('pre')
-  // 표시 방식만 바꾸고 코드의 텍스트 노드는 그대로 둔다.
-  function wrapButton(block) {
-    const button = action('줄바꿈', () => {
-      button.setAttribute('aria-pressed', block.classList.toggle('aa-wrap'))
-    })
-    button.setAttribute('aria-pressed', block.classList.contains('aa-wrap'))
-    return button
-  }
-  pre.classList.add('aa-wrap')
-  const expand = action('넓게 보기', () => {
-    const clone = pre.cloneNode(true)
-    clone.tabIndex = 0
-    overlay(name.title, clone, wrapButton(clone))
-  })
-  figure.querySelector('figcaption').replaceChildren(name, copy, wrapButton(pre), expand)
-  // 바로 앞 문단에서 읽어 보라고 한 콜백은 원문을 바꾸지 않고 선언으로 연결한다.
+// 화면 속 화면 실습에서 앞 문단의 콜백 이름을 선언 위치에 연결한다.
+export function linkDeclarations(figure) {
   const prompt = figure.previousElementSibling
-  if (prompt?.matches('p') && pre.closest('[data-book-id="p11-3"]')) {
-    for (const token of prompt.querySelectorAll('code')) {
-      if (!['onPictureInPictureModeChanged', 'onStop'].includes(token.textContent)) continue
-      const declaration = [...pre.querySelectorAll('.hljs-title')].find(el => el.textContent === token.textContent)
-      if (declaration) token.replaceWith(action(token.textContent, () => reveal(declaration)))
-    }
+  if (!prompt?.matches('p')) return
+  for (const token of prompt.querySelectorAll('code')) {
+    if (!['onPictureInPictureModeChanged', 'onStop'].includes(token.textContent)) continue
+    const declaration = [...figure.querySelectorAll('.hljs-title')].find(el => el.textContent === token.textContent)
+    if (declaration) token.replaceWith(action(token.textContent, () => reveal(declaration)))
   }
 }
 

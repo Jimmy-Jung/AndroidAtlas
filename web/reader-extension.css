@@ -48,13 +48,9 @@
 .aa-film video { width: 100%; max-height: 70vh; display: block; background: #16191d; object-fit: contain; }
 .aa-film video:not(:fullscreen)::cue { background: transparent; color: transparent; text-shadow: none; }
 .aa-film p:last-child { margin: 0; padding: .8rem 1rem; color: var(--body); font-size: .85rem; }
-.textbook.reading .atlas-code figcaption {
-  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
-  justify-content: space-between; overflow-wrap: anywhere;
-}
 pre .language-xml .hljs-name { color: var(--keyword); }
-pre .language-kotlin .hljs-attr { color: #8d431b; }
-pre .language-kotlin .hljs-type { color: #086375; }
+pre :is(.language-kotlin, .language-kt, .language-kts) .hljs-attr { color: #8d431b; }
+pre :is(.language-kotlin, .language-kt, .language-kts) .hljs-type { color: #086375; }
 
 /* 단계와 비교 항목은 본문과 기초 지식 팝업에서 같은 폭 규칙을 쓴다. */
 :is(.atlas-steps, .atlas-comparison, .atlas-branch) .drawing {
@@ -120,10 +116,6 @@ pre .language-kotlin .hljs-type { color: #086375; }
   .atlas-steps .ladder li { column-gap: 10px; }
 }
 
-.atlas-code figcaption button {
-  font: inherit; font-weight: 650; background: var(--tint); color: var(--accent);
-  border-radius: 6px; padding: .45rem .8rem; cursor: pointer;
-}
 @media (max-width: 480px) {
   .aa-film > figcaption { gap: .55rem; }
 }
@@ -204,14 +196,17 @@ body:has(.aa-viewer[open]) { overflow: hidden; }
 .aa-photo { overflow: auto; }
 .aa-photo img { display: block; margin-inline: auto; max-width: 100%; max-height: 78dvh; }
 .aa-photo.original img { max-width: none; max-height: none; }
-.aa-viewer pre { padding: 1rem; margin: 0; }
-.textbook.reading pre, .aa-viewer pre { font-size: max(14px, var(--text-size, 17px) - 3px); }
-pre.aa-wrap, pre.aa-wrap code { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; }
-.atlas-code figcaption span { margin-right: auto; }
-:is(.atlas-code figcaption, .aa-viewer) button[aria-pressed=true] { background: var(--accent); color: white; }
 .result:has(.aa-match) { flex-wrap: wrap; gap: .35rem .65rem; }
 .aa-match { flex-basis: 100%; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
 #workspace-rail a span { white-space: nowrap; }
+
+/* 도입부와 학습 경로는 목차에서 선택한다. Atlas의 #path 주소는 유지한다. */
+.book-mode #workspace-pages { display: none; }
+.book-mode .reading-position { margin-inline-end: auto; }
+@media screen and (max-width: 660px) {
+  .book-mode { --bar-height: 50px; }
+  .book-mode #bar { display: flex; }
+}
 @media (max-width: 480px) {
   .aa-timeline button, .aa-timeline a[href] { padding: .6rem .45rem; font-size: .84rem; }
   .aa-viewer header { flex-wrap: wrap; }
@@ -224,7 +219,7 @@ article[data-book-id="p11-3"] p button {
   background: none; color: var(--accent); text-decoration: underline; padding: 0; cursor: pointer;
   font: inherit; overflow-wrap: anywhere;
 }
-.aa-wrap .hljs-title:focus { background: var(--tint); }
+
 
 .book-intro[data-book-id="path"] li { margin-block: .5em; line-height: 1.8; color: var(--body); }
 .book-intro a[href="#book/path"] { font-weight: 650; }

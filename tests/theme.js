@@ -35,8 +35,6 @@ async page => {
     const section = await go('p13-4')
     await check(section, '.aa-guide button')
     await check(section, '.aa-jump')
-    await check(section, '.atlas-code figcaption button:not([aria-pressed])')
-    await check(section, '.atlas-code figcaption [aria-pressed=true]', accent, 'backgroundColor')
     await check(await go('p11-3'), 'p button')
     return accent
   }

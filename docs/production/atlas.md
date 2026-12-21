@@ -14,7 +14,7 @@ AndroidAtlas는 **Atlas의 기본 Markdown 리더와 AndroidAtlas 전용 출판 
 
 ### 확인한 패키지
 
-[프로젝트 설정](../../pyproject.toml)과 [잠금 파일](../../uv.lock)은 Atlas 0.5.1을 사용한다. [실행 스크립트](../../Start.command)는 저장소에 포함된 wheel의 SHA-256을 확인한다. 패키지를 교체할 때는 세 파일을 함께 갱신한다. 인접 Atlas 작업 폴더에 의존하지 않는다.
+[프로젝트 설정](../../pyproject.toml)과 [잠금 파일](../../uv.lock)은 Atlas 0.6.3을 사용한다. [실행 스크립트](../../Start.command)는 저장소에 포함된 wheel의 SHA-256을 확인한다. 패키지를 교체할 때는 세 파일을 함께 갱신한다. 인접 Atlas 작업 폴더에 의존하지 않는다.
 
 ## 파일 배치와 변환 순서
 
@@ -27,7 +27,7 @@ AndroidAtlas/
   skills/android-atlas-author/    집필 규칙과 계획 검사기
   pyproject.toml                  출판 함수 등록과 의존성 고정
   android_atlas/publisher.py      출판 입력 검사와 파일 결합
-  web/reader-extension.js         절별 자료·영상·코드 복사
+  web/reader-extension.js         절별 자료·영상·코드 제목
   web/reader-extension.css        실습 영역의 반응형 배치
   book/atlas.yaml                 교재 ID와 기능 설정
   book/content/                   실습과 지식 원고
@@ -46,7 +46,9 @@ AndroidAtlas/
 
 [교재 설정](../../book/atlas.yaml)의 `front_matter`에 [들어가며](../../book/intro.md)와 [이 책의 구성과 학습 경로](../../book/learning-path.md)를 순서대로 등록한다. Atlas가 두 원고의 링크와 이미지를 검사하고 목차, 통합 검색과 연속 읽기에 연결한다. 두 글의 읽던 위치는 저장하고 절 번호와 진도는 첫 실습부터 센다.
 
-[학습 메뉴](../../web/study-navigation.js)는 `frontMatterTabs: ['path']`로 기존 주소 `#path`를 유지한다. 원고에서 `learning-path.md`로 연결해도 같은 글이 열린다. [브라우저 검사](../../tests/front-matter.js)는 양방향 스크롤, 목차와 탭, 새로고침, 1.1절 번호를 확인한다.
+[학습 메뉴](../../web/study-navigation.js)는 `frontMatterTabs: ['path']`로 기존 주소 `#path`를 유지한다. 읽기 화면에서는 상단 탭을 숨기고 목차에서 들어가며와 학습 경로를 선택한다. 원고에서 `learning-path.md`로 연결해도 같은 글이 열린다. [브라우저 검사](../../tests/front-matter.js)는 양방향 스크롤, 목차 이동, 상단 한 줄 배치, 다른 메뉴의 탭, 새로고침, 1.1절 번호를 확인한다.
+
+[목차 전환 검사](../../tests/outline.js)는 본문을 휠로 스크롤하며 1장에서 2장으로 넘어갔다가 바로 되돌아간다. 현재 절과 주소가 일치하는지, 이전 장의 목록이 남지 않는지, 읽음 수가 그대로인지 확인한다. 시스템의 동작 줄이기 설정을 켠 경우에는 목차를 즉시 전환한다.
 
 ## 한 단계가 한 주소가 되는 원칙
 
@@ -79,9 +81,11 @@ AndroidAtlas/
 
 로컬 교재를 연 Playwright CLI 세션에서 `run-code --filename=tests/playback.js`로 P00의 시간표와 실습 주소를 대조한다. 재생 속도를 높여 같은 단계 안의 장면 전환과 다음 단계 진입, 자막 교체, 영상이 화면을 벗어날 때의 정지, 실습 이동을 확인한다.
 
-**구문 강조**는 본문과 기초 지식 팝업에서 공유한다. 원고의 코드 블록은 언어 표시를, 프로젝트 인용은 파일 확장자(.kt, .kts, .swift, .java, .xml, .sql)를 읽는다. Atlas의 Highlight.js 코어와 같은 버전의 문법 파일을 @highlightjs/cdn-assets 11.11.1의 es/languages에서 가져와 web에 보관한다. 라이선스는 리더의 highlight.LICENSE.md에 포함된다. SQLite의 `PRAGMA`는 SQL 키워드에 추가했다. 실행 로그와 자막을 인용한 `text` 블록에서는 시각, 구간을 잇는 화살표, 필드명, 숫자와 참·거짓 값을 구분한다.
+**코드 블록**은 Atlas 기본 리더가 본문과 기초 지식 팝업에 표시한다. AndroidAtlas는 `codeCaption`으로 시작본과 완성본을 구분하고, 교재에 필요한 언어 문법과 화면 속 화면 실습의 콜백 이동을 추가한다. 원고의 코드 블록은 언어 표시를, 프로젝트 인용은 파일 확장자(.kt, .kts, .swift, .java, .xml, .sql)를 읽는다. Atlas의 Highlight.js 코어와 같은 버전의 문법 파일을 @highlightjs/cdn-assets 11.11.1의 es/languages에서 가져와 web에 보관한다. 라이선스는 리더의 highlight.LICENSE.md에 포함된다. SQLite의 `PRAGMA`는 SQL 키워드에 추가했다. 실행 로그와 자막을 인용한 `text` 블록에서는 시각, 구간을 잇는 화살표, 필드명, 숫자와 참·거짓 값을 구분한다.
 
-실습에서는 파일 인용과 직접 적은 코드 블록 모두에 복사 버튼을 붙인다. 파일 인용은 경로와 파일명을 유지하고 직접 적은 SQL과 로그에는 각각 ‘SQL’, ‘실행 기록’을 표시한다. 로컬 교재를 연 Playwright CLI 세션에서 `run-code --filename=tests/highlighting.js`를 실행하면 본문 전체에서 강조색과 원문을 대조한다. 실습에서는 복사 버튼이 클립보드에 전달하는 문자열도 공백과 줄바꿈까지 확인한다.
+파일에서 인용한 코드는 헤더에 시작본·완성본과 파일명을 표시한다. 파일명에 마우스를 올리면 경로와 인용 범위를 볼 수 있다. 파일 인용에는 원본 행 번호를 표시하고 직접 적은 예제는 1행부터 센다. 화면 폭 때문에 줄이 접혀도 행 번호는 늘어나지 않는다.
+
+모든 코드 블록에 **복사**를 표시한다. 본문 폭을 넘는 줄에는 줄바꿈 전환 버튼을 추가한다. 넓은 화면에서 긴 줄이 있거나 코드가 12행 이상이면 넓게 보기 버튼도 표시한다. 로컬 교재를 연 Playwright CLI 세션에서 `run-code --filename=tests/highlighting.js`를 실행하면 구문 강조와 행 번호를 검사하고 복사할 문자열의 공백과 개행을 원문과 대조한다.
 
 ## 실제로 확인한 동작과 후속 검사
 
