@@ -42,7 +42,8 @@ async page => {
         }
         const videos = [...node.querySelectorAll('.aa-film video')]
         if (node.querySelector('details.aa-film, .aa-film summary, .aa-tools ~ p img[src^="assets/"]') ||
-            videos.some(v => !v.controls || !v.getBoundingClientRect().height || v.autoplay ||
+            videos.some(v => v.controls || !v.parentElement.querySelector('.aa-bar .aa-play') ||
+              !v.getBoundingClientRect().height || v.autoplay ||
               !v.querySelector('track[srclang="ko"]') || v.closest('details') || v.clientWidth > node.clientWidth)) {
           throw Error(node.dataset.bookId + ' 실습 영상 표시 오류')
         }

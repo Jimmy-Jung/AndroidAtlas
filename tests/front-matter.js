@@ -12,8 +12,7 @@ async page => {
     await page.goto(base + '#book/intro')
     await article('intro').waitFor()
     await settle()
-    const count = await page.locator('#book-progress').getAttribute('max')
-    const progress = await page.locator('#book-count').textContent()
+    const count = await page.locator('#book-count').textContent()
     const state = async id => {
       const hash = id === 'path' ? '#path' : '#book/' + id
       await page.waitForFunction(hash => location.hash === hash &&
@@ -21,11 +20,10 @@ async page => {
       check(!await page.locator('#workspace-pages').isVisible(), '읽기 화면에서 중복 탭 제거')
       const bar = await page.locator('#bar').boundingBox()
       check(bar.height <= (width <= 660 ? 50 : 62), '상단에 탭 공간이 남지 않음')
-      check(await page.locator('#book-count').textContent() === progress, '진도 유지')
+      check(await page.locator('#book-count').textContent() === count, '절 수 유지')
       const title = await article(id).locator('h1').first().innerText()
       check((await page.title()).startsWith(title.trim()), '현재 제목 ' + title)
       if (id !== 'p00-1') {
-        check(!await article(id).locator('.read-toggle').count(), '앞부분은 진도 제외')
         check(!await page.locator('#open-tools').isVisible(), '앞부분 학습 도구 숨김')
       }
     }
@@ -72,15 +70,9 @@ async page => {
     if (width < 900) await page.locator('#toc-toggle').click()
     await page.locator('#toc-search').click()
     await page.locator('#toc-query').fill('2장')
-    const read = page.locator('#toc-list .read-toggle').first()
-    const pressed = await read.getAttribute('aria-pressed')
-    const before = await page.evaluate(() => window.scrollY)
-    await read.click()
-    check(await read.getAttribute('aria-pressed') !== pressed, '검색한 절의 읽음 전환')
-    check(await page.locator('#book-count').textContent() !== progress, '읽음 수 반영')
-    check(await page.evaluate(() => window.scrollY) === before && page.url().endsWith('#book/p00-1'), '검색 결과 체크 시 본문 유지')
-    await read.press('Space')
-    check(await read.getAttribute('aria-pressed') === pressed, '키보드로 읽음 상태 복원')
+    await page.locator('#toc-list [data-section="p01-1"]').waitFor()
+    check(!await page.locator('.read-toggle, #book-progress').count(), '읽음 표시 없음')
+    check(page.url().endsWith('#book/p00-1'), '목차 검색 중 본문 유지')
     await page.locator('#toc-search').click()
     if (width < 900) await page.locator('#toc-close').click()
     await state('p00-1')
@@ -95,7 +87,7 @@ async page => {
     await state('path')
     await page.goto(base + '#book/path')
     await state('path')
-    results.push({width, count, progress})
+    results.push({width, count})
   }
   return results
 }

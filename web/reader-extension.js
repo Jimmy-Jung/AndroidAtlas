@@ -1,52 +1,8 @@
-// 정준영 · 2026-12-18
+// 정준영 · 2026-12-21
 import {book} from './book-data.js'
 import {linkDeclarations, imageViewer, readingArea, sectionGuide} from './reading-tools.js'
 import {studyNavigation} from './study-navigation.js'
-// Atlas가 같은 버전 주소로 묶도록 from을 써서 기본 언어부터 등록한다.
-import {} from './code-block.js'
-import hljs from './highlight-core.min.js'
-import kotlin from './highlight-kotlin.min.js'
-import swift from './highlight-swift.min.js'
-import xml from './highlight-xml.min.js'
-import java from './highlight-java.min.js'
-import sql from './highlight-sql.min.js'
-
-// Atlas의 Bash 규칙을 유지하면서 행 첫머리의 실행 파일도 강조한다.
-hljs.getLanguage('bash').contains.unshift({
-  scope: 'built_in', match: /^[ \t]*(?:[./\w-]+\/)?[\w-]+(?=\s|$)/
-})
-
-hljs.registerLanguage('kotlin', api => {
-  const grammar = kotlin(api)
-  // Compose 호출과 이름 있는 인자는 함수 선언 없이 한 줄만 인용할 때도 구분한다.
-  grammar.contains.push(
-    {scope: 'title.function', match: /\b(?!if\b|for\b|while\b|when\b|catch\b)[a-zA-Z_]\w*(?=\s*\()/},
-    {scope: 'attr', match: /\b[a-z_]\w*(?=\s*=(?!=))/},
-    {scope: 'type', match: /\b[A-Z]\w*\b/}
-  )
-  return grammar
-})
-hljs.registerLanguage('swift', swift)
-hljs.registerLanguage('xml', xml)
-hljs.registerLanguage('java', java)
-hljs.registerLanguage('sql', api => {
-  const grammar = sql(api)
-  grammar.keywords.keyword.push('pragma') // SQLite 설정 조회
-  return grammar
-})
-// 실행 로그와 자막에서는 시각, 구간, 필드명과 값만 구분한다.
-hljs.registerLanguage('atlas-output', () => ({
-  contains: [
-    {scope: 'meta', match: /\b(?:\d{2,}:)?\d{2}:\d{2}(?:\.\d{3})?\b/},
-    {scope: 'operator', match: /-->/},
-    {scope: 'attr', match: /\b[a-zA-Z_]\w*(?==)/},
-    {scope: 'literal', match: /\b(?:true|false|null)\b/},
-    {scope: 'number', match: /\b\d+(?:\.\d+)?(?:ms|s)?\b/}
-  ]
-}))
-
-hljs.registerAliases(['kt', 'kts'], {languageName: 'kotlin'})
-hljs.registerAliases('text', {languageName: 'atlas-output'})
+import {attachVideo, clock, setClip} from './video-player.js'
 
 // 본문을 붙이기 전에 촬영 사진을 영상 위치로 바꿔 중복 이미지 요청을 막는다.
 for (const section of book.sections) {
@@ -61,20 +17,6 @@ for (const section of book.sections) {
     image.removeAttribute('src')
   }
   section.html = template.innerHTML
-}
-
-let playing
-const watch = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting && entry.target !== document.pictureInPictureElement) {
-      entry.target.pause()
-    }
-  }
-})
-
-function clock(seconds) {
-  const total = Math.round(seconds)
-  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0')
 }
 
 function film(label, seconds) {
@@ -139,8 +81,7 @@ function projectFilm(lesson) {
       select(start, true)
       const {top, bottom} = readingArea()
       const rect = video.getBoundingClientRect()
-      const end = video.nextElementSibling.getBoundingClientRect().bottom
-      const delta = rect.top < top ? rect.top - top : Math.min(rect.top - top, Math.max(0, end - bottom))
+      const delta = rect.top < top ? rect.top - top : Math.min(rect.top - top, Math.max(0, rect.bottom - bottom))
       if (delta) window.scrollBy({top: delta, behavior: 'instant'})
     })
     const link = document.createElement('a')
@@ -164,54 +105,6 @@ function projectFilm(lesson) {
   })
   select(0, false)
   return panel
-}
-
-function attachVideo(panel) {
-  const video = document.createElement('video')
-  video.controls = true
-  video.playsInline = true
-  const caption = document.createElement('div')
-  caption.className = 'aa-caption'
-  caption.hidden = true
-  panel.append(video, caption)
-  video.addEventListener('play', () => {
-    caption.hidden = false
-    if (playing && playing !== video) playing.pause()
-    playing = video
-    watch.observe(video)
-  })
-  video.addEventListener('pause', () => {
-    watch.unobserve(video)
-    if (playing === video) playing = null
-  })
-  return video
-}
-
-function setClip(video, clip) {
-  // 장면을 바꿀 때 이전 트랙의 늦은 cuechange를 새 자막과 섞지 않는다.
-  const caption = video.nextElementSibling
-  caption.textContent = ''
-  for (const old of video.textTracks) old.mode = 'disabled'
-  video.replaceChildren()
-  video.dataset.clip = clip.id
-  video.style.aspectRatio = clip.ratio
-  video.preload = clip.poster ? 'none' : 'metadata'
-  if (clip.poster) video.poster = clip.poster
-  else video.removeAttribute('poster')
-  video.src = 'media/' + clip.id + '.mp4'
-  video.setAttribute('aria-label', clip.title)
-  const track = document.createElement('track')
-  track.kind = 'captions'
-  track.label = '한국어'
-  track.srclang = 'ko'
-  track.src = 'media/' + clip.id + '.vtt'
-  track.default = true
-  track.track.addEventListener('cuechange', () => {
-    if (track.parentNode !== video) return
-    caption.textContent = [...track.track.activeCues ?? []].map(cue => cue.text).join(' ')
-  })
-  video.append(track)
-  track.track.mode = 'showing'
 }
 
 function player(clip) {

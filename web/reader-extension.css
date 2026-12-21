@@ -1,4 +1,4 @@
-/* 정준영 · 2026-12-18 */
+/* 정준영 · 2026-12-21 */
 .aa-tools, .aa-film {
   color: var(--ink);
   background: var(--surface);
@@ -45,12 +45,68 @@
   margin: 0; color: var(--ink); font-size: inherit; text-align: left;
 }
 .aa-film > figcaption span { font-variant-numeric: tabular-nums; }
-.aa-film video { width: 100%; max-height: 70vh; display: block; background: #16191d; object-fit: contain; }
-.aa-film video:not(:fullscreen)::cue { background: transparent; color: transparent; text-shadow: none; }
+.aa-film video {
+  width: 100%; max-height: 70vh; display: block; background: #16191d; object-fit: contain; cursor: pointer;
+}
+
+/* 재생바와 자막은 영상 위에 겹친다. 재생바가 보이는 동안에는 자막이 그 높이만큼 올라간다. */
+.aa-player { --bar: 3rem; position: relative; container-type: inline-size; background: #16191d; }
+.aa-bar {
+  position: absolute; inset: auto 0 0; isolation: isolate; display: flex; align-items: center; gap: .25rem;
+  height: var(--bar); padding-inline: .5rem; color: #fff;
+  font-size: .82rem; font-variant-numeric: tabular-nums; transition: opacity .12s;
+}
+.aa-bar::before {
+  content: ''; position: absolute; inset: -2rem 0 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(transparent, rgb(0 0 0 / .8));
+}
+.aa-bar button {
+  flex: none; justify-content: center; min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem;
+  border-radius: 6px; color: inherit; font-size: inherit; font-weight: 650;
+}
+.aa-bar button:hover { background: rgb(255 255 255 / .18); }
+.aa-bar :focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.aa-clock { flex: none; padding-inline: .25rem .5rem; white-space: nowrap; }
+/* 재생한 구간은 흰색, 남은 구간은 반투명으로 칠한다. --played는 video-player.js가 갱신한다. */
+.aa-seek {
+  --played: 0%; flex: 1; min-width: 0; height: 1.5rem; margin: 0; padding: 0;
+  appearance: none; background: none; border: 0; cursor: pointer;
+}
+.aa-seek::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, #fff var(--played), rgb(255 255 255 / .35) var(--played));
+}
+.aa-seek::-webkit-slider-thumb {
+  appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff;
+}
+.aa-seek::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(255 255 255 / .35); }
+.aa-seek::-moz-range-progress { height: 4px; border-radius: 2px; background: #fff; }
+.aa-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.aa-cc[aria-pressed=false] { opacity: .6; text-decoration: line-through; }
+.aa-play svg:last-child, .aa-playing .aa-play svg:first-child,
+.aa-full svg:last-child, .aa-player:fullscreen .aa-full svg:first-child { display: none; }
+.aa-playing .aa-play svg:last-child, .aa-player:fullscreen .aa-full svg:last-child { display: block; }
+.aa-caption {
+  position: absolute; inset: auto 0 .6rem; width: fit-content; max-width: 92%; margin-inline: auto;
+  padding: .1em .5em; border-radius: 4px; pointer-events: none;
+  background: rgb(0 0 0 / .78); color: #fff; text-align: center; white-space: pre-line; text-wrap: balance;
+  font-size: clamp(15px, 2.9cqw, 44px); line-height: 1.4;
+  translate: 0 calc(.4rem - var(--bar)); transition: translate .12s ease-out;
+}
+.aa-caption:is([hidden], :empty), .aa-nocaption .aa-caption { display: none; }
+.aa-idle .aa-bar { opacity: 0; pointer-events: none; }
+.aa-idle .aa-caption { translate: none; }
+.aa-idle video { cursor: none; }
+.aa-player:fullscreen { display: grid; place-items: center; background: #000; }
+.aa-player:fullscreen video { height: 100%; max-height: none; }
+@media (pointer: coarse) {
+  .aa-player { --bar: 3.25rem; }
+  .aa-bar button { min-width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aa-bar, .aa-caption { transition: none; }
+}
 .aa-film p:last-child { margin: 0; padding: .8rem 1rem; color: var(--body); font-size: .85rem; }
-pre .language-xml .hljs-name { color: var(--keyword); }
-pre :is(.language-kotlin, .language-kt, .language-kts) .hljs-attr { color: #8d431b; }
-pre :is(.language-kotlin, .language-kt, .language-kts) .hljs-type { color: #086375; }
 
 /* 단계와 비교 항목은 본문과 기초 지식 팝업에서 같은 폭 규칙을 쓴다. */
 :is(.atlas-steps, .atlas-comparison, .atlas-branch) .drawing {
@@ -159,11 +215,6 @@ pre :is(.language-kotlin, .language-kt, .language-kts) .hljs-type { color: #0863
 .aa-timeline button:hover, .aa-timeline a:hover { text-decoration: underline; }
 .aa-timeline button[aria-current] { font-weight: 700; background: var(--tint); }
 
-.aa-caption:not([hidden]) {
-  display: grid; place-items: center; text-align: center; white-space: pre-line;
-  background: #16191d; color: #fff; padding: .4rem 1rem .65rem; min-height: 4em;
-  font-size: var(--text-size); text-wrap: pretty;
-}
 .aa-scene > span:first-child { flex-basis: 100%; font-weight: 650; }
 .aa-scene > span:not(:first-child) { font-variant-numeric: tabular-nums; }
 .aa-timeline button { min-width: 0; gap: .25rem; }
@@ -213,8 +264,6 @@ body:has(.aa-viewer[open]) { overflow: hidden; }
   .aa-viewer strong { flex-basis: 100%; }
 }
 
-/* Chrome은 투명한 cue에도 별도 배경을 그린다. 전체 화면에서는 기본 자막을 사용한다. */
-.aa-film video:not(:fullscreen)::-webkit-media-text-track-container { display: none; }
 article[data-book-id="p11-3"] p button {
   background: none; color: var(--accent); text-decoration: underline; padding: 0; cursor: pointer;
   font: inherit; overflow-wrap: anywhere;
