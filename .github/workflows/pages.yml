@@ -26,6 +26,9 @@ jobs:
       # setup-uv는 주 버전 태그를 제공하지 않아 릴리즈 커밋에 고정한다.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
+      - name: 모의 배포 보류와 수정 판정 확인
+        run: python3 -B labs/diagnostics/gate.py --check
+
       # 저장소에 포함한 Atlas wheel이 잠금 파일의 해시와 같은지 uv가 확인한다.
       - name: 교재 빌드
         run: uv run --locked atlas build . -o _site
