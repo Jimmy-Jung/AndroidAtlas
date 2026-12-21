@@ -1,0 +1,8 @@
+<!-- 정준영 · 2026-12-21 -->
+<resources>
+    <item type="id" name="host"/>
+    <item type="id" name="compose"/>
+    <item type="id" name="readout"/>
+    <item type="id" name="enter"/>
+    <item type="id" name="toggle"/>
+</resources>
