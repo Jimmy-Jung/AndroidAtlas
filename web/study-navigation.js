@@ -20,7 +20,17 @@ function lab(main) {
       `<a class="result" href="#book/${esc(s.id)}/experiment">${esc(s.label)}　${esc(s.title)}</a>`).join('')}</div>`
 }
 
-export const studyNavigation = {groups, frontMatterTabs: ['path'], pages: {lab}}
+// 기존 기초 지식 창을 사용하면 글을 닫아도 실습의 스크롤 위치가 유지된다.
+const byId = new Map(book.sections.map(section => [section.id, section]))
+function basics(section) {
+  const topics = section.related.filter(id => id.startsWith('v') && !section.prerequisites.includes(id))
+    .map(id => byId.get(id)).filter(Boolean)
+  if (!topics.length) return ''
+  return `<nav class="basics-list" aria-label="함께 읽기"><b>함께 읽기</b>
+    ${topics.map(item => `<a href="#book/${esc(item.id)}">${esc(item.label)}　${esc(item.title)}</a>`).join('')}</nav>`
+}
+
+export const studyNavigation = {groups, frontMatterTabs: ['path'], pages: {lab}, basics}
 
 // 공통 검색의 메모·제목 검색을 유지하면서 프로젝트 번호도 같은 색인에 포함한다.
 const paragraphs = new Map()

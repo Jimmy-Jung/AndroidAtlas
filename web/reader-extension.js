@@ -1,8 +1,18 @@
 // 정준영 · 2026-12-21
 import {book} from './book-data.js'
+import hljs from './highlight-core.min.js'
+import c from './highlight-c.min.js'
+import cpp from './highlight-cpp.min.js'
+import cmake from './highlight-cmake.min.js'
+import rust from './highlight-rust.min.js'
 import {linkDeclarations, imageViewer, readingArea, sectionGuide} from './reading-tools.js'
 import {studyNavigation} from './study-navigation.js'
 import {attachVideo, clock, setClip} from './video-player.js'
+
+// Atlas와 같은 Highlight.js 11.11.1 모듈과 라이선스를 사용한다.
+for (const [language, grammar] of Object.entries({c, cpp, cmake, rust})) {
+  hljs.registerLanguage(language, grammar)
+}
 
 // 본문을 붙이기 전에 촬영 사진을 영상 위치로 바꿔 중복 이미지 요청을 막는다.
 for (const section of book.sections) {

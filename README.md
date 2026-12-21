@@ -49,9 +49,9 @@ Swift로 작은 앱을 만들어 봤다면 Android가 처음이어도 시작할 
 | 11~13장 · 재생과 대화 | 음악 플레이어, 동영상 플레이어, AI 채팅 |
 | 14장 · 종합 실습 | 학습 앱 |
 
-**2부 기초 지식 · 18장**
+**2부 기초 지식 · 20장, 100절**
 
-Kotlin과 Compose부터 비동기 처리, 데이터 저장, 미디어, 성능과 배포까지 필요한 주제를 찾아 읽습니다. 계산기에서 식이 사라졌다면 18.3절 ‘화면이 값을 기억하는 동안’을 읽고 같은 입력을 다시 시험해 보세요.
+[지식맵](https://jimmy-jung.github.io/AndroidAtlas/#map)에서 실습과 연결된 원리를 찾아 읽습니다. 계산기에서 식이 사라졌다면 [화면이 값을 기억하는 동안](https://jimmy-jung.github.io/AndroidAtlas/#book/v08-2)을 읽고 같은 입력을 다시 시험해 보세요. 화면 밖에서 일어나는 일이 궁금하면 [앱 프로세스의 시작](https://jimmy-jung.github.io/AndroidAtlas/#book/v05-1)이나 [Kotlin과 C++의 연결](https://jimmy-jung.github.io/AndroidAtlas/#book/v17-2)부터 살펴볼 수 있습니다.
 
 ## 실습 시작하기
 

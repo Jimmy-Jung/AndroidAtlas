@@ -61,6 +61,24 @@ class ReaderTest(unittest.TestCase):
         for project in self.plans:
             self.assertIn(f"{project}-1", links)
 
+    def test_section_ids_match_full_plan_and_return_to_practice(self):
+        volumes = (ROOT / "docs/volumes.md").read_text()
+        topics = re.findall(r'<a id="(v\d+-\d+)"></a>', volumes)
+        self.assertCountEqual(topics, [f"v{volume:02}-{chapter}" for volume in range(1, 21)
+                                      for chapter in range(1, 6)])
+        steps = [step["id"] for plan in self.plans.values() for step in plan["steps"]]
+        self.assertEqual((len(self.plans), len(steps)), (14, 63))
+        sections = self.book["sections"]
+        self.assertCountEqual([s["id"] for s in sections], steps + topics)
+        index = {s["id"]: s for s in sections}
+        for topic in topics:
+            apps = set(index[topic]["applications"]).intersection(steps)
+            self.assertTrue(apps, topic)
+            for key in apps:
+                with self.subTest(topic=topic, step=key):
+                    self.assertIn(topic, index[key]["prerequisites"] + index[key]["related"])
+                    self.assertIn(f'href="#book/{key}"', index[topic]["html"])
+
     def test_planned_topics_link_back_to_each_released_step(self):
         sections = {section["id"]: section for section in self.book["sections"]}
         for plan in self.plans.values():

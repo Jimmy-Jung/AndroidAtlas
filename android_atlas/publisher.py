@@ -165,8 +165,18 @@ def build_site(root: Path) -> dict[str, bytes]:
     expected = {key for key in sections if re.fullmatch(r"p\d+-\d+", key)}
     if expected != playlist.keys():
         raise ValueError(f"실습 원고와 검수 자료가 다릅니다. {expected ^ playlist.keys()}")
+    # 한 실습에 여러 심화 주제가 연결돼도 촬영 순서와 선수 지식은 그대로 둔다.
+    for topic in sections.values():
+        if not topic["id"].startswith("v"):
+            continue
+        for key in topic["applications"]:
+            if key in playlist:
+                step = sections[key]
+                if topic["id"] not in step["prerequisites"] + step["related"]:
+                    step["related"].append(topic["id"])
     web_files = ("reader-extension.js", "reader-extension.css", "reading-tools.js", "study-navigation.js",
-                 "video-player.js")
+                 "video-player.js", "highlight-c.min.js", "highlight-cpp.min.js", "highlight-cmake.min.js",
+                 "highlight-rust.min.js")
     extensions = {name: (root / "web" / name).read_text() for name in web_files}
     extensions["reader-extension.js"] = (
         "const lessons = " + json.dumps(playlist, ensure_ascii=False) + "\n"

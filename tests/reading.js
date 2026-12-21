@@ -15,7 +15,11 @@ async page => {
   }
   await go('concept')
   const ids = await locate('.atlas-concept').evaluateAll(cards => cards.map(card => card.hash.split('/')[1]))
-  check(ids.length === 124, '수록 절 확인')
+  await go('map')
+  const mapped = await locate('.atlas-map-outline a').evaluateAll(links => links.map(a => a.hash.split('/')[1]))
+  check(new Set(ids).size === ids.length && ids.length > 0 &&
+    JSON.stringify([...ids].sort()) === JSON.stringify(mapped.sort()), '개념 사전과 지식맵의 절 누락 또는 중복')
+  check(await locate('.atlas-map-outline > details > details').count() === 14 + 20, '실습 및 기초 지식 장 수')
   const totals = []
   for (const width of [1280, 720]) {
     await size(width)
@@ -103,6 +107,8 @@ async page => {
   const image = article('p05-4').locator('.aa-reference').first()
   await image.click()
   await locate('.aa-viewer').getByText('원본 크기').click()
+  await locate('.aa-photo img').evaluate(img => img.decode())
+  await settle()
   check(await locate('.aa-photo img').evaluate(img => img.width === img.naturalWidth && img.width > 720), '원본 크기')
   await page.keyboard.press('Escape')
   check(await image.evaluate(img => img === document.activeElement), '그림 닫기 후 초점')
