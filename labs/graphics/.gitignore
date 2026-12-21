@@ -1,0 +1,8 @@
+.gradle/
+.kotlin/
+.idea/
+local.properties
+build/
+*.pftrace
+*.apk
+sample.txt

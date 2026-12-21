@@ -1,0 +1,38 @@
+<!-- Author: 정준영 · Created: 2026-12-21 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="444" viewBox="0 0 900 444" role="img" aria-labelledby="title desc">
+  <title id="title">한 프레임에서 측정 시작이 늦어진 이유</title>
+  <desc id="desc">두 앱 프레임의 시작을 각각 0에 맞췄습니다. 두 번째 프레임에서는 6.303밀리초부터 38.433밀리초 동안 MeterCommit이 메인 스레드를 붙잡아 측정 시작이 45.011밀리초로 밀렸습니다.</desc>
+  <rect width="900" height="444" rx="14" fill="#f5f8fc"/>
+  <g font-family="sans-serif" fill="#142c43" font-size="18">
+    <text x="32" y="39" font-size="23" font-weight="bold">정상 33696</text>
+    <text x="214" y="39">재구성 1회 · 1.158 ms</text>
+    <text x="866" y="39" text-anchor="end" fill="#116853" font-weight="bold">앱 10.055 ms</text>
+    <rect x="80" y="67" width="140.77" height="31" rx="4" fill="#c8eee6"/>
+    <rect x="156.22" y="67" width="16.21" height="31" fill="#294fa4"/>
+    <path d="M178.49 63v40" stroke="#116853" stroke-width="3"/>
+    <path d="M303.2 56v60" stroke="#455970" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="317" y="89">예상 종료 15.943 ms</text>
+    <path d="M178.49 103v17" stroke="#116853" stroke-width="2"/>
+    <text x="178.49" y="142" text-anchor="middle" fill="#116853">측정 7.035 ms</text>
+    <path d="M32 162H868" stroke="#cdd7e5"/>
+    <text x="32" y="197" font-size="23" font-weight="bold">지연 35576</text>
+    <text x="214" y="197">재구성 1회 · 2.157 ms</text>
+    <text x="866" y="197" text-anchor="end" fill="#9e353f" font-weight="bold">앱 51.614 ms</text>
+    <text x="322" y="236">예상 종료 16.345 ms</text>
+    <rect x="80" y="251" width="722.6" height="34" rx="4" fill="#fadce0"/>
+    <rect x="133.13" y="251" width="30.2" height="34" fill="#294fa4"/>
+    <rect x="168.24" y="251" width="538.06" height="34" fill="#aa344a"/>
+    <path d="M308.83 219v82" stroke="#455970" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="481" y="274" text-anchor="middle" fill="#fff" font-weight="bold">MeterCommit · 38.433 ms</text>
+    <path d="M710.15 246v59" stroke="#116853" stroke-width="3"/>
+    <text x="710.15" y="327" text-anchor="middle" fill="#116853">측정 45.011 ms</text>
+    <path d="M80 349H850 M80 349v7 M220 349v7 M360 349v7 M500 349v7 M640 349v7 M780 349v7" stroke="#455970" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="80" y="378">0</text><text x="220" y="378">10</text><text x="360" y="378">20</text>
+      <text x="500" y="378">30</text><text x="640" y="378">40</text><text x="780" y="378">50 ms</text>
+    </g>
+    <rect x="33" y="405" width="15" height="15" fill="#294fa4"/>
+    <text x="59" y="419">재구성</text>
+    <text x="867" y="419" text-anchor="end">각 앱 프레임의 실제 시작 시각을 0으로 맞춘 기록</text>
+  </g>
+</svg>
