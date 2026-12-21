@@ -1,0 +1,82 @@
+<!-- 정준영 · 2026-12-21 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">AndroidAtlas</title>
+  <desc id="description">푸른 산 사이에서 지도를 펼쳐 든 Android 로봇</desc>
+  <defs>
+    <path id="pine" d="M0 0 15 35H8L20 61H11L26 92H4V106H-4V92H-26L-11 61H-20L-8 35H-15Z"/>
+    <path id="peak" d="M-120 140 0 0 120 140Z"/>
+    <path id="snow" d="M-44 51 0 0 44 51 16 39 4 56-12 34Z" fill="#fff"/>
+  </defs>
+
+  <!-- 하늘과 능선 -->
+  <path fill="#edf6ff" d="M0 0H1200V320H0Z"/>
+  <g fill="#fff">
+    <circle cx="1067" cy="114" r="90"/>
+    <path d="M627 75a23 23 0 0 1 25-21 31 31 0 0 1 60 6 18 18 0 0 1 22 15Z"/>
+    <path d="M1104 84q3-19 25-18a26 26 0 0 1 50 7q15-2 21 11Z"/>
+  </g>
+  <g transform="translate(817 99)">
+    <use xlink:href="#peak" fill="#90c5ff"/>
+    <path d="M0 0 120 140H39Z" fill="#64a5fa"/>
+    <use xlink:href="#snow"/>
+  </g>
+  <g transform="translate(1157 110) scale(1.2)">
+    <use xlink:href="#peak" fill="#aedaff"/>
+    <path d="M0 0 120 140H27Z" fill="#84bbff"/>
+    <use xlink:href="#snow"/>
+  </g>
+  <path fill="#bfdeff" d="M473 320Q595 300 714 220Q736 205 760 215L902 278V320Z"/>
+  <path fill="#65a9fc" d="M580 320Q706 282 788 219T976 211L1200 165V320Z"/>
+  <path fill="#287af1" d="M624 320C763 281 818 216 939 263S1112 197 1200 209V320Z"/>
+  <g fill="#1355c6">
+    <use xlink:href="#pine" transform="translate(798 216) scale(.8)"/>
+    <use xlink:href="#pine" transform="translate(766 252) scale(.52)"/>
+    <use xlink:href="#pine" transform="translate(1155 161) scale(1.26)"/>
+    <use xlink:href="#pine" transform="translate(1116 212) scale(.83)"/>
+    <path d="M741 320Q850 257 967 284T1200 249V320Z"/>
+  </g>
+
+  <!-- Android 로봇과 접이식 지도 -->
+  <g transform="translate(963 175) rotate(-7)">
+    <path d="M-55-90-82-135M55-90 82-135" stroke="#21cc80" stroke-width="10" stroke-linecap="round"/>
+    <path fill="#3ddc84" d="M-118 0a118 110 0 0 1 236 0Z"/>
+    <g fill="#09243a">
+      <circle cx="-52" cy="-44" r="10"/>
+      <circle cx="52" cy="-44" r="10"/>
+    </g>
+  </g>
+  <rect x="865" y="186" width="196" height="160" rx="48" fill="#12af72"/>
+  <path fill="#fff" d="M832 182 920 206 1000 182 1090 206V347H832Z"/>
+  <path fill="#bcf5dc" d="M844 198 920 219V320H844Z"/>
+  <path fill="#8ce9c3" d="M920 219 1000 195V320H920Z"/>
+  <path fill="#bcf5dc" d="M1000 195 1078 216V320H1000Z"/>
+  <path fill="#6ecaff" d="M844 292 885 271 920 280 1000 235 1078 255V269L1000 249 920 297 885 286 844 308Z"/>
+  <path d="M877 231C933 235 898 313 967 295S990 269 1034 272" stroke="#12324a" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 11" fill="none"/>
+  <circle cx="877" cy="231" r="7" fill="#12324a"/>
+  <path d="M1034 273C1029 267 1013 250 1013 239a21 21 0 0 1 42 0C1055 250 1039 267 1034 273Z" fill="#165cf3"/>
+  <circle cx="1034" cy="239" r="8" fill="#fff"/>
+  <g fill="#3ddc84">
+    <rect x="810" y="235" width="55" height="75" rx="27.5" transform="rotate(-19 838 272)"/>
+    <rect x="1057" y="242" width="55" height="75" rx="27.5" transform="rotate(19 1085 279)"/>
+  </g>
+
+  <!-- 글꼴에 따라 폭이 달라지지 않도록 그린 제호 -->
+  <g transform="translate(62 119) scale(.88)" fill="#102b46" fill-rule="evenodd">
+    <path id="A" d="M0 86 32 2H51L83 86H64L58 68H25L19 86ZM30 53H53L41.5 21Z"/>
+    <path d="M88 86V26H104V34Q111 24 124 24Q146 24 146 50V86H129V53Q129 39 118 39Q105 39 105 55V86Z"/>
+    <path id="d" transform="translate(153)" d="M47 0H64V86H48V79Q42 88 29 88C12 88 0 74 0 56S12 24 29 24Q41 24 47 32ZM17 56C17 79 48 79 48 56S17 33 17 56Z"/>
+    <path d="M228 86V26H244V36Q250 23 267 25V42Q245 38 245 60V86Z"/>
+    <path d="M270 56a32 32 0 1 1 64 0 32 32 0 1 1-64 0M287 56C287 79 317 79 317 56S287 33 287 56Z"/>
+    <path d="M342 26H359V86H342Z"/>
+    <circle cx="350.5" cy="8" r="10"/>
+    <use xlink:href="#d" x="214"/>
+    <g fill="#165fe7" transform="translate(437)">
+      <use xlink:href="#A"/>
+      <path d="M87 41H77V26H87V9H104V26H118V41H104V63Q104 74 118 71V86Q87 92 87 65Z"/>
+      <path d="M128 0H145V86H128Z"/>
+      <path d="M154 43Q159 24 183 24Q210 24 210 50V86H194V79Q187 88 174 88Q152 88 152 69Q152 48 181 48H194Q193 38 182 38Q172 38 169 46ZM194 60H181Q169 60 169 68Q169 75 179 75Q194 75 194 60Z"/>
+      <path d="M216 70 231 65Q234 75 245 75Q254 75 254 69Q254 65 242 62Q218 58 218 43Q218 24 243 24Q263 24 269 40L255 45Q252 37 243 37Q235 37 235 42Q235 46 249 49Q271 54 271 68Q271 88 245 88Q222 88 216 70Z"/>
+    </g>
+  </g>
+</svg>
