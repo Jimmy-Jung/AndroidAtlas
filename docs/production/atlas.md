@@ -16,6 +16,8 @@ AndroidAtlas는 **Atlas의 기본 Markdown 리더와 AndroidAtlas 전용 출판 
 
 [프로젝트 설정](../../pyproject.toml)과 [잠금 파일](../../uv.lock)은 Atlas 0.7.0을 사용한다. [실행 스크립트](../../Start.command)는 저장소에 포함된 wheel의 SHA-256을 확인한다. 패키지를 교체할 때는 세 파일을 함께 갱신한다. 인접 Atlas 작업 폴더에 의존하지 않는다.
 
+[Pages 워크플로](../../.github/workflows/pages.yml)는 `main`에 push될 때 `uv run --locked atlas build . -o _site`로 같은 wheel을 설치해 교재를 빌드하고 GitHub Pages에 배포한다. 잠금 파일의 해시가 wheel과 다르면 빌드가 멈춘다. GitHub Pages는 MP4의 바이트 범위 요청을 지원하므로 [로컬 서버](../../android_atlas/serve.py) 없이도 영상 탐색이 된다.
+
 ## 파일 배치와 변환 순서
 
 다음은 파일럿의 배치다. [출판 함수](../../android_atlas/publisher.py)는 각 프로젝트의 `pNN-release.json`과 대응하는 `pNN.toml`을 대조한다. 단계 번호, 프로젝트 이름과 ZIP 주소는 프로젝트마다 따로 지정한다. 이전 P00의 `downloads/starter.zip` 등은 보존하고 P01부터 `downloads/p01/starter.zip`처럼 구분한다. [P00 검증 기록](p00-result.md)과 [P01 검증 기록](p01-result.md), [P02 검증 기록](p02-result.md)에 실제 확인 범위를 적었다.
